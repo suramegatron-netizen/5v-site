@@ -2025,42 +2025,18 @@ build();window.Rolik.start=startShow;
     phase='free';Sys.go(4);lockPage(false);glide(sysTop()+Sys.reveal(),800);return true;
   }
   window.HomeFlow={phase:function(){return phase}};
-  /* Колесо и тачпад (v35): один жест = один шаг, но новое движение никогда не съедается.
-     Жест кончается паузой > 160 мс. Внутри жеста новый шаг даёт только: смена направления; новый взмах посреди инерции
-     (сглаженная сила 3 события подряд растёт и вдвое выше провала); или долгое ровное ведение пальцем (через 650 мс сила
-     не упала вдвое от пика — инерция так не умеет). Пока идёт анимация шага, новые жесты ждут в очереди (до 2) и выполняются по её концу. */
-  var wg={on:false,dir:0,ema:0,peak:0,trough:0,rise:0,stepAt:0,last:0},wq=[],wqT=0;
-  function wFlush(){wqT=0;if(!wq.length)return;if(blocked()){wq=[];return}
-    if(locked()){wqT=setTimeout(wFlush,Math.max(16,lockUntil-Date.now()+12));return}
-    var it=wq.shift();if(Date.now()-it.t<1600)act(it.d);if(wq.length)wqT=setTimeout(wFlush,Math.max(16,lockUntil-Date.now()+12))}
-  function wStep(d,now){wg.stepAt=now;wg.peak=wg.ema;wg.trough=wg.ema;wg.rise=0;
-    if(locked()||wq.length){if(wq.length<2)wq.push({d:d,t:now});if(!wqT)wqT=setTimeout(wFlush,Math.max(16,lockUntil-now+12));return true}
-    return act(d)}
   window.addEventListener('wheel',function(e){
-    if(blocked()){wq=[];return}
-    var dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1), a=Math.abs(dy), d=dy>0?1:-1, now=Date.now();
-    var gap=now-wg.last;wg.last=now;
-    if(a<2&&!wg.on) return;
-    var prevEma=wg.ema;
-    if(!wg.on||gap>160){ // новый жест
-      wg.on=false;wg.ema=a;wg.dir=d;
-      if(a<2) return;
-      if(phase==='free'&&!wq.length){ if(act(d)){e.preventDefault();wg.on=true;wg.stepAt=now;wg.peak=wg.trough=a;wg.rise=0} return }
-      wg.on=true; if(wStep(d,now)) e.preventDefault(); return;
-    }
-    wg.ema=wg.ema*.6+a*.4;
-    wg.rise=wg.ema>prevEma*1.08?wg.rise+1:0;
-    if(wg.ema>wg.peak&&wg.rise===0&&wg.trough>=wg.peak*.999){wg.peak=wg.ema;wg.trough=wg.ema}
-    if(wg.ema>wg.peak&&now-wg.stepAt<220){wg.peak=wg.ema;wg.trough=wg.ema}
-    if(wg.ema<wg.trough) wg.trough=wg.ema;
-    var again=false;
-    if(d!==wg.dir&&a>=2) again=true;                                                    // повернул в другую сторону
-    else if(now-wg.stepAt>250&&wg.rise>=4&&wg.ema>=8&&wg.ema>=2.4*wg.trough) again=true;    // новый взмах посреди инерции
-    else if(now-wg.stepAt>650&&wg.ema>=4&&wg.trough>=.5*wg.peak) again=true;           // долго ведёт пальцем: сила ни разу не провалилась вдвое
-    if(again){wg.dir=d;if(phase==='free'&&!wq.length&&!act(d)){wg.on=false;return}
-      if(phase!=='free'||wq.length){if(wStep(d,now))e.preventDefault();return}
-      e.preventDefault();wg.stepAt=now;wg.peak=wg.trough=wg.ema;wg.rise=0;return}
-    if(phase!=='free'||locked()) e.preventDefault(); // хвост того же жеста
+    if(blocked()) return;
+    var dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1), a=Math.abs(dy);
+    var now=Date.now(), gap=now-lastWheel; lastWheel=now;
+    var prev=hist.slice(0,3); hist.unshift(a); if(hist.length>6) hist.pop();
+    var fresh=gap>200;
+    // новый взмах посреди инерции: сила резко выросла (инерция только затухает)
+    if(!fresh&&wheelUsed&&now-usedAt>450&&prev.length===3&&a>=6&&a>=2*Math.max(prev[0],prev[1],prev[2])) fresh=true;
+    if(fresh) wheelUsed=false;
+    if(wheelUsed){e.preventDefault();return} // хвост того же взмаха
+    if(a<2) return;
+    if(act(dy>0?1:-1)){e.preventDefault();wheelUsed=true;usedAt=now}
   },{passive:false});
   window.addEventListener('touchstart',function(e){
     if(blocked()||e.touches.length>1){tY=null;return}
@@ -2743,7 +2719,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='35';
+window.APP_VER='36';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
