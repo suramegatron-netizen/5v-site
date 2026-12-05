@@ -882,20 +882,20 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
             <li class="fact"><b>Объясняем доходчиво</b><span>спокойная атмосфера, всё по полочкам</span></li>
             <li class="fact"><b>Индивидуально или в мини-группе</b><span>один на один с преподавателем или в группе до 12 человек</span></li>
             <li class="fact"><b>2 урока в неделю</b><span>домашка с проверкой, отчёт родителям каждый месяц</span></li>
-            <li class="fact"><b>От 900 ₽ за час</b><span>в мини-группе, индивидуально 1&nbsp;750&nbsp;₽</span></li>
+            <li class="fact"><b>От 900 ₽ за час</b><span>в мини-группе, индивидуально 2&nbsp;000&nbsp;₽</span></li>
           </ul>
           <ul class="facts txt">
             <li class="fact"><b>Объясняем доходчиво</b><span>спокойная атмосфера, всё по полочкам</span></li>
             <li class="fact"><b>Индивидуально или в мини-группе</b><span>один на один с преподавателем или в группе до 12 человек</span></li>
             <li class="fact"><b>2 урока в неделю</b><span>домашка с проверкой, отчёт родителям каждый месяц</span></li>
-            <li class="fact"><b>От 900 ₽ за час</b><span>в мини-группе, индивидуально 1&nbsp;750&nbsp;₽</span></li>
+            <li class="fact"><b>От 900 ₽ за час</b><span>в мини-группе, индивидуально 2&nbsp;000&nbsp;₽</span></li>
           </ul>
         </div>
         <ul class="rows">
           <li class="row"><div class="t"><b>Объясняем доходчиво</b><span>спокойная атмосфера, всё по полочкам</span></div><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span></li>
           <li class="row"><div class="t"><b>Индивидуально или в мини-группе</b><span>один на один с преподавателем или в группе до 12 человек</span></div><span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.3 0 4 1.3 4.6 3.9"/></svg></span></li>
           <li class="row"><div class="t"><b>2 урока в неделю</b><span>домашка с проверкой, отчёт родителям каждый месяц</span></div><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span></li>
-          <li class="row"><div class="t"><b>От 900 ₽ за час</b><span>в мини-группе, индивидуально 1&nbsp;750&nbsp;₽</span></div><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M9 20V4h5a4 4 0 0 1 0 8H7"/><path d="M7 16h8"/></svg></span></li>
+          <li class="row"><div class="t"><b>От 900 ₽ за час</b><span>в мини-группе, индивидуально 2&nbsp;000&nbsp;₽</span></div><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M9 20V4h5a4 4 0 0 1 0 8H7"/><path d="M7 16h8"/></svg></span></li>
         </ul>
         <div class="sign" aria-hidden="true"><div class="sign-in"><div class="frame"></div><div class="grade"><span>5</span></div><div class="sq">2</div></div></div>
         
@@ -2752,7 +2752,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='39';
+window.APP_VER='40';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
