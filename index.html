@@ -209,7 +209,7 @@ html:not(.js) .hint{display:none}
   .s4{width:140px;height:140px;left:30%;bottom:-30px}
   .dd{width:80px}
   /* плашка прибита к окну: едет вместе с человеком дальше первого экрана */
-  .bar{position:fixed;left:50%;bottom:calc(16px + clamp(28px,5svh,56px));transform:translateX(-50%);margin:0;padding:8px 8px 8px 28px;gap:6px;z-index:6;white-space:nowrap}
+  .bar{position:fixed;left:50%;bottom:calc(clamp(28px,5svh,56px) - 3px); /* на 19px (≈0,5 см) ниже, по просьбе */transform:translateX(-50%);margin:0;padding:8px 8px 8px 28px;gap:6px;z-index:6;white-space:nowrap}
   .bar .f{padding-right:22px;margin-right:16px;border-right:1px solid var(--hairline)}
   .bar .f b{font-size:18px}
   .bar .f span{font-size:13px}
@@ -2752,7 +2752,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='41';
+window.APP_VER='42';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
