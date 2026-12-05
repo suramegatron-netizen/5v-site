@@ -935,7 +935,7 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
                 <p class="bub t"><small>преподаватель</small>Отличный вопрос. Сейчас разберём на доске</p>
                 <small class="t-ex">Или написать в чат, тоже прямо во время урока. Пример.</small></div></div>
               </div>
-              <div class="st"><small>после урока</small><b>Домашка, которую разбирают</b><p>Не «верно / неверно», а где именно ошибка и что перерешать. Проверяет преподаватель, а не робот.</p>
+              <div class="st"><small>после урока</small><b>Домашка, которую разбирают</b><p>Не «верно / неверно», а где именно ошибка и что перерешать. Проверяет преподаватель.</p>
                 <div class="mock hw"><div class="t-top"><span class="t-app"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M33 46 L30 16 L52 34 Z" fill="#0F1E45"/><path d="M87 46 L90 16 L68 34 Z" fill="#0F1E45"/><rect x="28" y="28" width="64" height="80" rx="30" fill="#0F1E45"/><rect x="34" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><rect x="62" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><path d="M58 53 H62" stroke="#FFD028" stroke-width="4"/><circle cx="47" cy="56" r="5" fill="#0F1E45"/><circle cx="73" cy="56" r="5" fill="#0F1E45"/><path d="M55 70 H65 L60 79 Z" fill="#FFD028"/><path d="M46 88 L53 93 L60 88 L67 93 L74 88" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M46 96 L53 101 L60 96 L67 101 L74 96" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span><b>Домашка № 7</b><span class="t-time">проверена</span></div>
                 <ul class="t-rows"><li><span>Задания 1–11</span><b class="ok">верно</b></li><li><span>Задание 12</span><b class="warn">ошибка</b></li></ul>
                 <p class="cmt">Потерян знак при переносе через «равно». Перереши, проверю ещё раз.</p>
@@ -2752,7 +2752,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='40';
+window.APP_VER='41';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
