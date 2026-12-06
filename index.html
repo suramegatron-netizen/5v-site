@@ -1093,6 +1093,10 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 }
 @media (min-width:960px){.layer header .tel{margin-left:48px!important;margin-right:auto}.layer header .tel+.links{margin-left:auto!important}}
 
+/* v84: галочка вместо «1» у пробника */
+.inc b.tick{display:block;height:1em}
+.inc b.tick svg{height:.82em;width:.82em;margin-top:.1em;display:block;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -2612,17 +2616,17 @@ build();window.Rolik.start=startShow;
       <div data-f="g">
       <ul class="inc" data-reveal>
         <li><b>8</b><span>уроков по 1,5 часа в мини-группе до 12 человек</span></li>
-        <li><b>8</b><span>домашек с проверкой и разбором ошибок</span></li>
-        <li><b>1</b><span>пробник после каждой темы, с разбором</span></li>
-        <li><b>1</b><span>отчёт родителям: посещаемость, домашки, баллы</span></li>
+        <li><b>8</b><span>домашек с&nbsp;проверкой и&nbsp;разбором ошибок</span></li>
+        <li><b class="tick" aria-label="Входит"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 21.5l9.5 9.5L34 9"/></svg></b><span>пробник после каждой темы, с&nbsp;разбором</span></li>
+        <li><b>1</b><span>отчёт родителям в месяц: посещаемость, домашки, баллы</span></li>
       </ul>
       <p class="inc-more" data-reveal>А ещё: вопросы преподавателю в чате между занятиями и записи всех уроков, если ребёнок пропустил. <b>Отдельно за это платить не нужно.</b></p>
       </div>
       <div data-f="i">
       <ul class="inc" data-reveal>
-        <li><b>60</b><span>минут каждый урок, один на один с преподавателем</span></li>
-        <li><b>1</b><span>домашка после каждого урока, с проверкой и разбором ошибок</span></li>
-        <li><b>1</b><span>пробник после каждой темы, с разбором</span></li>
+        <li><b id="inc-n1">8</b><span>уроков за 4 недели, по 60 минут один на&nbsp;один</span></li>
+        <li><b id="inc-n2">8</b><span>домашек с&nbsp;проверкой и&nbsp;разбором ошибок</span></li>
+        <li><b class="tick" aria-label="Входит"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 21.5l9.5 9.5L34 9"/></svg></b><span>пробник после каждой темы, с&nbsp;разбором</span></li>
         <li><b>1</b><span>отчёт родителям в месяц: посещаемость, домашки, баллы</span></li>
       </ul>
       <p class="inc-more" data-reveal>А ещё: вопросы преподавателю в чате между занятиями и записи всех уроков, чтобы пересмотреть сложную тему. <b>Отдельно за это платить не нужно.</b></p>
@@ -3731,7 +3735,7 @@ build();window.Rolik.start=startShow;
   function tween(a,b,cb){if(reduce){cb(b);return}var t0=performance.now();(function st(now){var k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);cb(a+(b-a)*e);if(k<1)raf=requestAnimationFrame(st)})(t0)}
   function upd(anim){
     var v=+rng.value,pr=P[v],n=v*4,tot=pr*n,sav=(2000-pr)*n;
-    box.style.setProperty('--p01',((v-2)/5).toFixed(4));var x0=document.getElementById('wk-x0'),x1=document.getElementById('wk-x1');if(x0&&x1){x0.textContent=n;x1.textContent=n+1}
+    box.style.setProperty('--p01',((v-2)/5).toFixed(4));var x0=document.getElementById('wk-x0'),x1=document.getElementById('wk-x1');if(x0&&x1){x0.textContent=n;x1.textContent=n+1};['inc-n1','inc-n2'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=n})
     for(var i=0;i<stops.length;i++){var sv=+stops[i].dataset.v;stops[i].classList.toggle('on',sv<=v);stops[i].classList.toggle('cur',sv===v)}
     pE.textContent=f(pr)+' ₽';
     if(anim&&v!==prev){pE.classList.remove('wkd');void pE.offsetWidth;pE.classList.add('wkd');
@@ -3772,7 +3776,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='83';
+window.APP_VER='84';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
