@@ -880,6 +880,18 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .duo .kid{left:53.6%}
 .duo .link{left:46.9%;width:6.2%;z-index:1}
 
+/* v50: мальчик живой — моргает, пишет, поворачивается к сове */
+.kidf .khead,.kidf .keyes,.kidf .kpen{transform-box:view-box}
+.kidf .khead{transform-origin:60px 80px;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.kid.look .kidf .khead{transform:translateX(-1.5px) rotate(-8deg)}
+.kidf .keyes{transform-origin:60px 54px;animation:kblink 4.6s infinite}
+.kidf .kpen{animation:kwrite 3.4s ease-in-out infinite}
+.kid.look .kidf .kpen{animation-play-state:paused}
+@keyframes kblink{0%,93%,100%{transform:none}95.5%{transform:scaleY(.08)}}
+@keyframes kwrite{0%,46%,100%{transform:none}8%{transform:translate(-2px,.8px)}16%{transform:translate(-.4px,-.4px)}24%{transform:translate(-2.6px,.6px)}32%{transform:translate(-.8px,-.2px)}40%{transform:translate(-3px,.9px)}}
+@media (prefers-reduced-motion:reduce){.kidf .keyes,.kidf .kpen{animation:none}.kidf .khead{transition:none}}
+@media (min-width:960px){.page[data-page="kak"] .sc-video .rolik{width:min(100%,calc((100svh - 300px)*16/9))}}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -1029,7 +1041,7 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
       </div>
       <div class="seats" data-reveal="seats" aria-label="Мини-группа до 12 мест или один на один">
         <div class="table-c"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g class="ob"><path d="M33 46 L30 16 L52 34 Z" fill="#0F1E45"/><path d="M87 46 L90 16 L68 34 Z" fill="#0F1E45"/><rect x="28" y="28" width="64" height="80" rx="30" fill="#0F1E45"/><rect x="34" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><rect x="62" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><path d="M58 53 H62" stroke="#FFD028" stroke-width="4"/><g class="op"><circle cx="47" cy="56" r="5" fill="#0F1E45"/><circle cx="73" cy="56" r="5" fill="#0F1E45"/></g><g class="lids"><rect x="36" y="46" width="20" height="0" rx="3" fill="#0F1E45"/><rect x="64" y="46" width="20" height="0" rx="3" fill="#0F1E45"/></g><path d="M55 70 H65 L60 79 Z" fill="#FFD028"/><path d="M46 88 L53 93 L60 88 L67 93 L74 88" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M46 96 L53 101 L60 96 L67 101 L74 96" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/></g></svg><b><span class="vg">12 мест</span><span class="vi">преподаватель</span></b></div>
-        <div class="duo" aria-hidden="true"><i class="link"></i><div class="kid"><svg class="kidf" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 120C22 96 38 84 60 84S98 96 98 120Z" fill="#FFD028"/><path d="M46 86Q60 100 74 86L70 84Q60 92 50 84Z" fill="#F2B90F"/><path d="M54 92v12M66 92v12" stroke="#0F1E45" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="105" r="2" fill="#0F1E45"/><circle cx="66" cy="105" r="2" fill="#0F1E45"/><path d="M52 72h16v12q-8 5-16 0Z" fill="#E9B896"/><ellipse cx="35" cy="56" rx="5" ry="6.5" fill="#F2C6A4"/><ellipse cx="85" cy="56" rx="5" ry="6.5" fill="#F2C6A4"/><path d="M36 50Q36 28 60 28Q84 28 84 50Q84 66 76 73Q69 79 60 79Q51 79 44 73Q36 66 36 50Z" fill="#F7D2B4"/><path d="M34 52Q31 30 46 22Q58 15 72 20Q86 25 87 44Q87 50 85 54Q83 42 76 37Q70 41 60 40Q47 39 41 34Q37 42 36 54Z" fill="#2B2D52"/><path d="M47 23Q55 30 70 29" stroke="#3E416E" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M44.5 46.5q4.5-3 9 -1M66.5 45.5q4.5-2 9 1" stroke="#2B2D52" stroke-width="2.4" stroke-linecap="round" fill="none"/><ellipse cx="49.5" cy="54" rx="3.6" ry="4.2" fill="#0F1E45"/><ellipse cx="70.5" cy="54" rx="3.6" ry="4.2" fill="#0F1E45"/><circle cx="50.8" cy="52.4" r="1.3" fill="#fff"/><circle cx="71.8" cy="52.4" r="1.3" fill="#fff"/><ellipse cx="43.5" cy="63" rx="4.5" ry="2.6" fill="#F49A9A" opacity=".45"/><ellipse cx="76.5" cy="63" rx="4.5" ry="2.6" fill="#F49A9A" opacity=".45"/><path d="M60 56q-2 5 1.2 6" stroke="#D99B7A" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M52.5 66.5Q60 73.5 67.5 66.5Q60 69 52.5 66.5Z" fill="#B5474F"/><path d="M54 67.2Q60 69.4 66 67.2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/><g transform="rotate(-3 58 104)"><rect x="34" y="93" width="46" height="22" rx="2.5" fill="#E6E2FF"/><rect x="35.5" y="94.2" width="43" height="19.6" rx="1.8" fill="#fff"/><path d="M57 94.2v19.6" stroke="#C9C3F5" stroke-width="1"/><text x="39.5" y="104" font-family="Caveat,Manrope,sans-serif" font-weight="700" font-size="7.2" fill="#0F1E45" textLength="15" lengthAdjust="spacingAndGlyphs">x²=25</text><text x="60" y="104" font-family="Caveat,Manrope,sans-serif" font-weight="700" font-size="7.2" fill="#0F1E45" textLength="14" lengthAdjust="spacingAndGlyphs">x=±5</text><path d="M60 107.5h13" stroke="#FFD028" stroke-width="1.8" stroke-linecap="round"/></g><ellipse cx="38" cy="113" rx="5.2" ry="4.4" fill="#F2C6A4"/><g transform="rotate(32 80 100)"><rect x="78.4" y="84" width="3.4" height="20" rx="1.5" fill="#0F1E45"/><path d="M78.4 104h3.4l-1.7 4Z" fill="#FFD028"/></g><ellipse cx="83" cy="99" rx="5.2" ry="4.4" fill="#F2C6A4"/></svg><b>ваш ребёнок</b></div></div>
+        <div class="duo" aria-hidden="true"><i class="link"></i><div class="kid"><svg class="kidf" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 120C22 96 38 84 60 84S98 96 98 120Z" fill="#FFD028"/><path d="M46 86Q60 100 74 86L70 84Q60 92 50 84Z" fill="#F2B90F"/><path d="M54 92v12M66 92v12" stroke="#0F1E45" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="105" r="2" fill="#0F1E45"/><circle cx="66" cy="105" r="2" fill="#0F1E45"/><path d="M52 72h16v12q-8 5-16 0Z" fill="#E9B896"/><g class="khead"><ellipse cx="35" cy="56" rx="5" ry="6.5" fill="#F2C6A4"/><ellipse cx="85" cy="56" rx="5" ry="6.5" fill="#F2C6A4"/><path d="M36 50Q36 28 60 28Q84 28 84 50Q84 66 76 73Q69 79 60 79Q51 79 44 73Q36 66 36 50Z" fill="#F7D2B4"/><path d="M34 52Q31 30 46 22Q58 15 72 20Q86 25 87 44Q87 50 85 54Q83 42 76 37Q70 41 60 40Q47 39 41 34Q37 42 36 54Z" fill="#2B2D52"/><path d="M47 23Q55 30 70 29" stroke="#3E416E" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M44.5 46.5q4.5-3 9 -1M66.5 45.5q4.5-2 9 1" stroke="#2B2D52" stroke-width="2.4" stroke-linecap="round" fill="none"/><g class="keyes"><ellipse cx="49.5" cy="54" rx="3.6" ry="4.2" fill="#0F1E45"/><ellipse cx="70.5" cy="54" rx="3.6" ry="4.2" fill="#0F1E45"/><circle cx="50.8" cy="52.4" r="1.3" fill="#fff"/><circle cx="71.8" cy="52.4" r="1.3" fill="#fff"/></g><ellipse cx="43.5" cy="63" rx="4.5" ry="2.6" fill="#F49A9A" opacity=".45"/><ellipse cx="76.5" cy="63" rx="4.5" ry="2.6" fill="#F49A9A" opacity=".45"/><path d="M60 56q-2 5 1.2 6" stroke="#D99B7A" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M52.5 66.5Q60 73.5 67.5 66.5Q60 69 52.5 66.5Z" fill="#B5474F"/><path d="M54 67.2Q60 69.4 66 67.2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/></g><g transform="rotate(-3 58 104)"><rect x="34" y="93" width="46" height="22" rx="2.5" fill="#E6E2FF"/><rect x="35.5" y="94.2" width="43" height="19.6" rx="1.8" fill="#fff"/><path d="M57 94.2v19.6" stroke="#C9C3F5" stroke-width="1"/><text x="39.5" y="104" font-family="Caveat,Manrope,sans-serif" font-weight="700" font-size="7.2" fill="#0F1E45" textLength="15" lengthAdjust="spacingAndGlyphs">x²=25</text><text x="60" y="104" font-family="Caveat,Manrope,sans-serif" font-weight="700" font-size="7.2" fill="#0F1E45" textLength="14" lengthAdjust="spacingAndGlyphs">x=±5</text><path d="M60 107.5h13" stroke="#FFD028" stroke-width="1.8" stroke-linecap="round"/></g><ellipse cx="38" cy="113" rx="5.2" ry="4.4" fill="#F2C6A4"/><g class="kpen"><g transform="rotate(32 80 100)"><rect x="78.4" y="84" width="3.4" height="20" rx="1.5" fill="#0F1E45"/><path d="M78.4 104h3.4l-1.7 4Z" fill="#FFD028"/></g><ellipse cx="83" cy="99" rx="5.2" ry="4.4" fill="#F2C6A4"/></g></svg><b>ваш ребёнок</b></div></div>
         <span class="seat" style="--a:0deg;--i:0">1</span><span class="seat" style="--a:30deg;--i:1">2</span><span class="seat" style="--a:60deg;--i:2">3</span><span class="seat" style="--a:90deg;--i:3">4</span><span class="seat" style="--a:120deg;--i:4">5</span><span class="seat" style="--a:150deg;--i:5">6</span><span class="seat" style="--a:180deg;--i:6">7</span><span class="seat" style="--a:210deg;--i:7">8</span><span class="seat" style="--a:240deg;--i:8">9</span><span class="seat" style="--a:270deg;--i:9">10</span><span class="seat" style="--a:300deg;--i:10">11</span><span class="seat" style="--a:330deg;--i:11">12</span>
       </div>
     </div>
@@ -1044,7 +1056,7 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
       <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
     <div class="sc-in">
       <h2 class="h2" data-reveal>Пять вопросов, которые задают все родители</h2>
-      <p class="p-lead" data-reveal>Ответы за полторы минуты. Со звуком лучше.</p>
+      <p class="p-lead" data-reveal>Ответы за полторы минуты.</p>
       <div class="rolik" data-reveal><iframe class="rk" title="Ролик «Пять вопросов»" srcdoc="<!doctype html>
 <html lang=&quot;ru&quot;>
 <head>
@@ -2763,7 +2775,7 @@ build();window.Rolik.start=startShow;
         var ind=tc.closest('.page').classList.contains('ind'),i;if(ind)i=3;else{do{i=Math.random()*seats.length|0}while(i===last)}last=i;
         var a=i*30*Math.PI/180; /* место 1 сверху, дальше по часовой */
         tgt={r:Math.sin(a)*8,x:Math.sin(a)*4,y:-Math.cos(a)*3,tx:Math.sin(a)*3,ty:-Math.cos(a)*2};
-        lastSeat=seats[i];lastSeat.classList.add('on');
+        lastSeat=seats[i];lastSeat.classList.add('on');if(ind){var kd=tc.parentNode.querySelector('.duo .kid');if(kd){setTimeout(function(){kd.classList.add('look')},250);setTimeout(function(){kd.classList.remove('look')},1500)}}
         setTimeout(back,1600);
       };
       (function blinks(){setTimeout(function(){if(awake()&&!busy)blink();blinks()},2600+Math.random()*2600)})();
@@ -2796,7 +2808,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='49';
+window.APP_VER='50';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
