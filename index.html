@@ -1097,6 +1097,11 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .inc b.tick{display:block;height:1em}
 .inc b.tick svg{height:.82em;width:.82em;margin-top:.1em;display:block;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
+/* v87: анимированный фон по всем «Ценам», как на «Программе» */
+.page[data-page="cena"] .block.sky>:not(.sphere):not(.dd){position:relative;z-index:2}
+/* v87: оценка в квадратике — по центру строки */
+.lvl-out .gq{display:inline-block;line-height:32px;text-align:center;vertical-align:middle;position:relative;top:-2px}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -2501,7 +2506,7 @@ build();window.Rolik.start=startShow;
           <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>2</span><b>Алгебра</b><small>Задания 6–14</small><p>Уравнения, неравенства, вероятность, графики и остальная алгебра первой части. По баллу за задание, учим до автоматизма.</p><em>Цель: уверенно решать задания 6–14</em></li>
           <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>3</span><b>Геометрия</b><small>Задания 15–19</small><p>Треугольники, окружности, площади, задачи на клетчатой бумаге. Без двух баллов по геометрии не будет даже «тройки», поэтому её не откладываем.</p><em>Цель: 8 и больше баллов, это «тройка»</em></li>
           <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>4</span><b>Практические задачи</b><small>Задания 1–5</small><p>Задачи «из жизни»: план участка, тарифы, шины. В них нужно всё, что прошли раньше, поэтому они идут после алгебры и геометрии.</p><em>Цель: 15 и больше, это «четвёрка»</em></li>
-          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>5</span><b>Вторая часть и полные варианты</b><small>Задания 20–25</small><p>Задачи с решением: уравнения, текстовые, графики с модулем, доказательства. Оформляем по критериям и пишем полные варианты на время.</p><em>Цель: 22 и больше, это «пятёрка»</em></li>
+          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>5</span><b>Вторая часть и полные варианты</b><small>Задания 20–25</small><p>Задачи с решением: сложные уравнения, текстовые, графики с модулем, доказательства. Оформляем по критериям и пишем полные варианты на время.</p><em>Цель: 22 и больше, это «пятёрка»</em></li>
         </ol>
       </div>
     </section>
@@ -2557,7 +2562,7 @@ build();window.Rolik.start=startShow;
       <a class="btn cta-s" href="#zapis" data-go="zapis">Пробный урок<span class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
       <button class="menu" type="button" aria-label="Меню"><svg class="ico" viewBox="0 0 24 24"><path d="M5 9h14"/><path d="M5 15h14"/></svg></button>
     </header>
-    <section class="intro2 sky">
+    <section class="intro2 sky" data-sky="3,5">
       <div class="sphere fly" aria-hidden="true"></div>
       <div class="sphere fly" aria-hidden="true"></div>
       <div class="sphere fly" aria-hidden="true"></div>
@@ -2611,7 +2616,13 @@ build();window.Rolik.start=startShow;
         </div>
       </div>
     </section>
-    <section class="block">
+    <section class="block sky" data-sky="3,2">
+      <div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div>
+      <svg class="dd d1" viewBox="0 0 60 48" aria-hidden="true"><path d="M3 28 Q7 25 9 26 Q12 33 15 41 Q19 24 24 7 Q40 6 57 8"/><path d="M30 18 Q38 27 47 38"/><path d="M46 17 Q39 26 31 39"/></svg>
+      <svg class="dd d2" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 19 Q14 29 23 41"/><path d="M22 18 Q14 28 6 41"/><path d="M31 12 Q34 5 40 7 Q45 10 40 16 Q36 20 31 23 Q38 22 45 23"/></svg>
+      <svg class="dd d3" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 13 Q28 8 55 11"/><path d="M20 12 Q21 28 15 41"/><path d="M38 12 Q37 30 45 40 Q48 42 51 38"/></svg>
+      <svg class="dd d4" viewBox="0 0 60 48" aria-hidden="true"><path d="M8 41 Q19 24 30 7 Q42 24 54 41 Q31 43 8 41"/><path d="M17 41 Q18 35 13 32"/></svg>
+      <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <h2 class="h2" data-reveal>Что входит в <span data-f="g">10 800 ₽</span><span data-f="i">стоимость</span></h2>
       <div data-f="g">
       <ul class="inc" data-reveal>
@@ -2632,7 +2643,13 @@ build();window.Rolik.start=startShow;
       <p class="inc-more" data-reveal>А ещё: вопросы преподавателю в чате между занятиями и записи всех уроков, чтобы пересмотреть сложную тему. <b>Отдельно за это платить не нужно.</b></p>
       </div>
     </section>
-    <section class="block">
+    <section class="block sky" data-sky="3,2">
+      <div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div>
+      <svg class="dd d1" viewBox="0 0 60 48" aria-hidden="true"><path d="M3 28 Q7 25 9 26 Q12 33 15 41 Q19 24 24 7 Q40 6 57 8"/><path d="M30 18 Q38 27 47 38"/><path d="M46 17 Q39 26 31 39"/></svg>
+      <svg class="dd d2" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 19 Q14 29 23 41"/><path d="M22 18 Q14 28 6 41"/><path d="M31 12 Q34 5 40 7 Q45 10 40 16 Q36 20 31 23 Q38 22 45 23"/></svg>
+      <svg class="dd d3" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 13 Q28 8 55 11"/><path d="M20 12 Q21 28 15 41"/><path d="M38 12 Q37 30 45 40 Q48 42 51 38"/></svg>
+      <svg class="dd d4" viewBox="0 0 60 48" aria-hidden="true"><path d="M8 41 Q19 24 30 7 Q42 24 54 41 Q31 43 8 41"/><path d="M17 41 Q18 35 13 32"/></svg>
+      <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <h2 class="h2" data-reveal>Вопросы, которые задают перед оплатой</h2>
       <dl class="qa">
         <div data-reveal data-f="g"><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за следующий месяц занятий. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
@@ -3776,7 +3793,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='86';
+window.APP_VER='87';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
