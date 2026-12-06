@@ -1002,6 +1002,49 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 /* v68: формулы на внутренних страницах такие же бледные, как на главной */
 .sky .dd.on,.sc-video .dd.on{opacity:.09}
 
+/* v70: «Цены» — переключатель формата и ползунок уроков в неделю */
+.page[data-page="cena"]:not(.ind) [data-f="i"],.page[data-page="cena"].ind [data-f="g"]{display:none!important}
+.page[data-page="cena"] [data-f]{animation:vfade .4s ease}
+.sky>.calc{position:relative;z-index:2}
+.calc{width:min(100%,460px);margin:0 auto}
+.fmt.wide{display:flex;width:100%;margin:0 0 16px;padding:5px}
+.fmt.wide button{flex:1;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 10px}
+.fmt.wide button b{font:800 16px/1 var(--sans)}
+.fmt.wide button small{font:600 12px/1 var(--sans);opacity:.7}
+.wk{background:var(--surface);border-radius:var(--r-l);padding:20px 20px 14px;margin-bottom:14px;box-shadow:0 0 0 1px rgba(15,30,69,.06),0 14px 34px -18px rgba(15,30,69,.35)}
+.wk-lab{font:800 18px/1.2 var(--sans);letter-spacing:-.02em;margin:0}
+.wk-hint{font:600 13px/1.35 var(--sans);color:var(--ink-muted);margin:4px 0 0}
+.wk-track{position:relative;height:100px;margin-top:6px}
+.wk-rail{position:absolute;left:22px;right:22px;top:46px;height:8px;border-radius:8px;background:var(--hairline);pointer-events:none}
+.wk-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p01,0)*100%);border-radius:8px;background:var(--yellow-500);transition:width .25s cubic-bezier(.2,.9,.3,1)}
+.wk-stops{position:absolute;left:22px;right:22px;top:0;bottom:0;pointer-events:none}
+.wk-stops span{position:absolute;left:calc(var(--k)/5*100%);top:0;bottom:0;width:0;display:flex;flex-direction:column;align-items:center}
+.wk-stops b{position:absolute;top:8px;transform:translateX(-50%);font:800 15px/1 var(--sans);color:var(--ink-muted);transition:color .2s}
+.wk-stops i{position:absolute;top:43px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--hairline);transition:box-shadow .2s}
+.wk-stops small{position:absolute;top:72px;transform:translateX(-50%);font:700 12px/1 var(--sans);color:var(--ink-muted);white-space:nowrap;padding:5px 7px;border-radius:8px;transition:background .2s,color .2s}
+.wk-stops span.on b{color:var(--ink)}
+.wk-stops span.on i{box-shadow:inset 0 0 0 3px var(--yellow-500)}
+.wk-stops span.cur small{background:var(--ink);color:#fff}
+.wk-rng{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;top:0;width:100%;height:100px;margin:0;background:transparent;cursor:pointer;z-index:2}
+.wk-rng:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
+.wk-rng::-webkit-slider-runnable-track{height:100px;background:transparent}
+.wk-rng::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:28px;border-radius:50%;border:4px solid #fff;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5'/%3E%3Cpath d='M15 7l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 6px 16px -4px rgba(15,30,69,.5);cursor:grab}
+.wk-rng::-moz-range-track{height:100px;background:transparent}
+.wk-rng::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:4px solid #fff;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5'/%3E%3Cpath d='M15 7l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 6px 16px -4px rgba(15,30,69,.5);cursor:grab}
+.sum-i .ln{position:relative}
+.sum-i #wk-p{display:inline-block}
+.sum-i #wk-p.wkd{animation:wkdrop .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes wkdrop{0%{transform:translateY(-14px);opacity:.2}100%{transform:none;opacity:1}}
+.wk-drop{position:absolute;right:0;top:4px;font:800 14px/1 var(--sans);font-style:normal;color:#0E7A4F;background:#DDF5E8;padding:6px 9px;border-radius:999px;opacity:0;transform:translateY(6px);pointer-events:none}
+.wk-drop.show{animation:wkchip 1.6s ease forwards}
+@keyframes wkchip{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.wk-save{margin:14px 0 0;text-align:center;font:600 15px/1.3 var(--sans);color:var(--ink-soft);transition:opacity .25s,transform .25s}
+.wk-save b{font:800 20px/1 var(--sans);color:var(--ink);background:var(--yellow-300);padding:4px 8px;border-radius:8px}
+.wk-save.zero{opacity:0;transform:translateY(4px)}
+.wk-note{margin:14px 0 0;font:500 14px/1.5 var(--sans);color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){.page[data-page="cena"] [data-f],.sum-i #wk-p.wkd,.wk-drop.show{animation:none}.wk-fill{transition:none}}
+.wk-stops b,.wk-stops small{transform:none}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -2471,31 +2514,67 @@ build();window.Rolik.start=startShow;
         <h1 class="h1" data-reveal>Платите за месяц. Смотрите на результат. <span class="w hl">Решаете<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="u1" d="M3 13 C 45 7, 95 6, 135 9 S 188 14, 197 7" stroke-width="5"/><path class="u2" d="M22 20 C 62 15, 112 14, 172 17" stroke-width="3"/></svg></span></h1>
         <p class="p-lead" data-reveal>Один платёж в месяц, без договора на год и без доплат. Цену считаем открыто, как задачу в тетради.</p>
       </div>
-      <div class="sum" data-reveal="count" aria-label="900 рублей за час, 12 часов в месяц, итого 10 800 рублей в месяц">
-        <div class="ln"><i></i><b>900 ₽</b><span>за час с преподавателем</span></div>
-        <div class="ln"><i>×</i><b data-count="12">12</b><span>часов в месяц: 8 уроков по 1,5 часа</span></div>
-        <div class="ln res"><i>=</i><b data-count="10800" data-suffix=" ₽">10 800 ₽</b><span>в месяц, это 360 ₽ в день</span></div>
+      <div class="calc" data-reveal>
+        <div class="fmt wide" role="group" aria-label="Формат занятий"><button type="button" data-fmt="ind" aria-pressed="false"><b>Индивидуально</b><small>один на один</small></button><button type="button" data-fmt="grp" aria-pressed="true"><b>Мини-группа</b><small>до 12 человек</small></button></div>
+        <div data-f="g">
+          <div class="sum" data-reveal="count" aria-label="900 рублей за час, 12 часов в месяц, итого 10 800 рублей в месяц">
+            <div class="ln"><i></i><b>900 ₽</b><span>за час с преподавателем</span></div>
+            <div class="ln"><i>×</i><b data-count="12">12</b><span>часов в месяц: 8 уроков по 1,5 часа</span></div>
+            <div class="ln res"><i>=</i><b data-count="10800" data-suffix=" ₽">10 800 ₽</b><span>в месяц, это 360 ₽ в день</span></div>
+          </div>
+        </div>
+        <div data-f="i" class="ind-calc">
+          <div class="wk">
+            <p class="wk-lab">Сколько уроков в неделю</p>
+            <p class="wk-hint">Чем больше уроков в неделю, тем дешевле каждый</p>
+            <div class="wk-track">
+              <div class="wk-rail" aria-hidden="true"><i class="wk-fill"></i></div>
+              <div class="wk-stops" aria-hidden="true"><span style="--k:0" data-v="2"><b>2</b><i></i><small>2 000</small></span><span style="--k:1" data-v="3"><b>3</b><i></i><small>1 800</small></span><span style="--k:2" data-v="4"><b>4</b><i></i><small>1 700</small></span><span style="--k:3" data-v="5"><b>5</b><i></i><small>1 650</small></span><span style="--k:4" data-v="6"><b>6</b><i></i><small>1 600</small></span><span style="--k:5" data-v="7"><b>7</b><i></i><small>1 550</small></span></div>
+              <input class="wk-rng" id="wk" type="range" min="2" max="7" step="1" value="2" aria-label="Уроков в неделю" aria-valuetext="2 урока в неделю">
+            </div>
+          </div>
+          <div class="sum sum-i" aria-live="polite">
+            <div class="ln"><i></i><b id="wk-p">2 000 ₽</b><span>за урок, 60 минут один на один</span><em class="wk-drop" id="wk-d" aria-hidden="true"></em></div>
+            <div class="ln"><i>×</i><b id="wk-n">8</b><span id="wk-ns">уроков в месяц: 2 в неделю × 4 недели</span></div>
+            <div class="ln res"><i>=</i><b id="wk-t">16 000 ₽</b><span>в месяц</span></div>
+          </div>
+          <p class="wk-save" id="wk-s"><span>Выгода</span> <b id="wk-sv">0 ₽</b> <span>в месяц</span></p>
+          <p class="wk-note">Дни и время выбираете комфортные для себя. Не получится прийти? Предупредите нас не позже чем за сутки, и мы перенесём урок. Позже, урок считается проведённым. Если случилось что-то серьёзное и перенести никак не выходит, напишите, решим по-человечески.</p>
+        </div>
       </div>
     </section>
     <section class="block">
-      <h2 class="h2" data-reveal>Что входит в 10 800 ₽</h2>
+      <h2 class="h2" data-reveal>Что входит в <span data-f="g">10 800 ₽</span><span data-f="i">цену</span></h2>
+      <div data-f="g">
       <ul class="inc" data-reveal>
         <li><b>8</b><span>уроков по 1,5 часа в мини-группе до 12 человек</span></li>
         <li><b>8</b><span>домашек с проверкой и разбором ошибок</span></li>
-        <li><b>1</b><span>пробник ОГЭ в формате экзамена, с разбором</span></li>
+        <li><b>1</b><span>пробник после каждой темы, с разбором</span></li>
         <li><b>1</b><span>отчёт родителям: посещаемость, домашки, баллы</span></li>
       </ul>
       <p class="inc-more" data-reveal>И без счёта: вопросы в чате с преподавателем между уроками и записи всех уроков, если пропустил. <b>Доплат нет.</b></p>
+      </div>
+      <div data-f="i">
+      <ul class="inc" data-reveal>
+        <li><b>60</b><span>минут каждый урок, один на один с преподавателем</span></li>
+        <li><b>1</b><span>домашка после каждого урока, с проверкой и разбором ошибок</span></li>
+        <li><b>1</b><span>пробник после каждой темы, с разбором</span></li>
+        <li><b>1</b><span>отчёт родителям в месяц: посещаемость, домашки, баллы</span></li>
+      </ul>
+      <p class="inc-more" data-reveal>И без счёта: вопросы в чате с преподавателем между уроками. <b>Доплат нет.</b></p>
+      </div>
     </section>
     <section class="block">
       <h2 class="h2" data-reveal>Вопросы, которые задают перед оплатой</h2>
       <dl class="qa">
-        <div data-reveal><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за следующий месяц занятий. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
+        <div data-reveal data-f="g"><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за следующий месяц занятий. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
+        <div data-reveal data-f="i"><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за уроки, которые выбрали на месяц. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
         <div data-reveal><dt>За пробный урок платить нужно?</dt><dd>Нет. Пробный урок бесплатный, и после него вы ничего не должны.</dd></div>
-        <div data-reveal><dt>Ребёнок пропустил урок?</dt><dd>Запись урока и домашка остаются, вопрос можно задать в чате. Место в группе никуда не девается.</dd></div>
-        <div data-reveal><dt>Заболел на пару недель?</dt><dd>Напишите нам, договоримся о переносе оплаты. Платить за уроки, на которых ребёнок не мог быть, не придётся.</dd></div>
+        <div data-reveal data-f="g"><dt>Ребёнок пропустил урок?</dt><dd>Запись урока и домашка остаются, вопрос можно задать в чате. Место в группе никуда не девается.</dd></div>
+        <div data-reveal data-f="g"><dt>Заболел на пару недель?</dt><dd>Напишите нам, договоримся о переносе оплаты. Платить за уроки, на которых ребёнок не мог быть, не придётся.</dd></div>
+        <div data-reveal data-f="i"><dt>Заболел?</dt><dd>Напишите нам, и уроки перенесём. Деньги за них не пропадут.</dd></div>
         <div data-reveal><dt>Не подошло?</dt><dd>Просто не продлеваете следующий месяц. Без штрафов, звонков и объяснений.</dd></div>
-        <div data-reveal><dt>А если за первый месяц ничего не изменилось?</dt><dd>Вернём деньги за этот месяц. Прогресс меряем пробником: баллы в начале месяца и в конце.</dd></div>
+        <div data-reveal data-f="g"><dt>А если за первый месяц ничего не изменилось?</dt><dd>Вернём деньги за этот месяц. Прогресс меряем пробником: баллы в начале месяца и в конце.</dd></div>
       </dl>
     </section>
     <a class="next" href="#zapis" data-go="zapis" data-reveal>Далее: <b>Запись на пробный урок</b><span class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
@@ -3459,8 +3538,8 @@ build();window.Rolik.start=startShow;
     if(!rm)setInterval(function(){if(hand||document.hidden)return;var st=c.closest('.st');if(st&&!st.classList.contains('on'))return;var r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;set(!c.classList.contains('solo'))},3600);
   });
   /* «Как учимся»: переключатель формата; выбор помним до закрытия вкладки */
-  (function(){var pg=document.querySelector('.page[data-page="kak"]');if(!pg)return;var bs=pg.querySelectorAll('.fmt button');
-    function set(f){pg.classList.toggle('ind',f==='ind');[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',b.dataset.fmt===f?'true':'false')});try{sessionStorage.setItem('5v-fmt',f)}catch(e){}}
+  (function(){var pgs=[].slice.call(document.querySelectorAll('.page')).filter(function(p){return p.querySelector('.fmt')});if(!pgs.length)return;var bs=document.querySelectorAll('.page .fmt button');
+    function set(f){pgs.forEach(function(pg){pg.classList.toggle('ind',f==='ind')});[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',b.dataset.fmt===f?'true':'false')});try{sessionStorage.setItem('5v-fmt',f)}catch(e){}}
     [].forEach.call(bs,function(b){b.addEventListener('click',function(){set(b.dataset.fmt)})});
     var f0='grp';try{f0=sessionStorage.getItem('5v-fmt')||'grp'}catch(e){}set(f0);})();
   /* v68: фон внутренних страниц как на главной: запускаем, только когда секцию видно (иначе он думает, что он на телефоне),
@@ -3576,11 +3655,42 @@ build();window.Rolik.start=startShow;
   ask();
 })();
 
+/* v70: «Цены», индивидуально: ползунок «Сколько уроков в неделю» — цена урока падает со ступеньками */
+(function(){
+  var rng=document.getElementById('wk');if(!rng)return;
+  var P={2:2000,3:1800,4:1700,5:1650,6:1600,7:1550};
+  var box=rng.closest('.ind-calc'),stops=box.querySelectorAll('.wk-stops span'),pE=document.getElementById('wk-p'),dE=document.getElementById('wk-d'),
+      nE=document.getElementById('wk-n'),nsE=document.getElementById('wk-ns'),tE=document.getElementById('wk-t'),sE=document.getElementById('wk-s'),svE=document.getElementById('wk-sv');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function f(n){return Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')}
+  var prev=2,curT=16000,curS=0,raf=0;
+  function tween(a,b,cb){if(reduce){cb(b);return}var t0=performance.now();(function st(now){var k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);cb(a+(b-a)*e);if(k<1)raf=requestAnimationFrame(st)})(t0)}
+  function upd(anim){
+    var v=+rng.value,pr=P[v],n=v*4,tot=pr*n,sav=(2000-pr)*n;
+    box.style.setProperty('--p01',((v-2)/5).toFixed(4));
+    for(var i=0;i<stops.length;i++){var sv=+stops[i].dataset.v;stops[i].classList.toggle('on',sv<=v);stops[i].classList.toggle('cur',sv===v)}
+    pE.textContent=f(pr)+' ₽';
+    if(anim&&v!==prev){pE.classList.remove('wkd');void pE.offsetWidth;pE.classList.add('wkd');
+      if(P[prev]>pr){dE.textContent='−'+f(P[prev]-pr)+' ₽';dE.classList.remove('show');void dE.offsetWidth;dE.classList.add('show')}}
+    nE.textContent=n;
+    nsE.textContent='уроков в месяц: '+(v===7?'каждый день':v+' в неделю')+' × 4 недели';
+    rng.setAttribute('aria-valuetext',v===7?'каждый день':v+(v<5?' урока':' уроков')+' в неделю');
+    cancelAnimationFrame(raf);
+    var a=curT,as=curS;
+    if(anim){tween(0,1,function(k){var tt=a+(tot-a)*k,ss=as+(sav-as)*k;tE.textContent=f(tt)+' ₽';svE.textContent=f(ss)+' ₽'})}
+    else{tE.textContent=f(tot)+' ₽';svE.textContent=f(sav)+' ₽'}
+    sE.classList.toggle('zero',sav===0);
+    curT=tot;curS=sav;prev=v;
+  }
+  rng.addEventListener('input',function(){upd(true)});
+  upd(false);
+})();
+
 </script>
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='69';
+window.APP_VER='70';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
