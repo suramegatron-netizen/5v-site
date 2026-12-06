@@ -927,6 +927,13 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
   .stick .menu{display:none}
 }
 @media (prefers-reduced-motion:reduce){.stick,.stick.on{transition:none}}
+/* v59: закреплённое меню по центру, размером как плашка «Пробный урок» */
+@media (min-width:960px){
+  .stick{width:min(598px,calc(100vw - 32px));height:76px;padding:0 8px 0 24px;gap:10px}
+  .stick .logo svg{height:40px}
+  .stick .links{background:var(--surface-soft);border-radius:999px;padding:5px}
+  .stick .links a{font-size:15px;padding:13px 14px}
+}
 
 </style>
 
@@ -3439,12 +3446,14 @@ build();window.Rolik.start=startShow;
 })();
 
 /* v58: закреплённое меню: видно, когда верхнее меню страницы уехало; на главной — только после колеса */
-(function(){var st=document.querySelector('.stick');if(!st)return;var q=false;
+(function(){var st=document.querySelector('.stick');if(!st)return;var q=false,lastY=scrollY,up=false,lastPg='';
   function upd(){q=false;var pg=document.body.dataset.page||'home',vis=false;
+    /* v59: при листании вниз прячется, чуть вверх — появляется */
+    var y=scrollY,dy=y-lastY;if(pg!==lastPg){up=false;lastPg=pg;lastY=y}else if(Math.abs(dy)>6){up=dy<0;lastY=y}
     if(pg==='home'){var hc=document.querySelector('.home-more .sys-card');if(hc&&hc.offsetHeight){vis=hc.getBoundingClientRect().bottom<innerHeight-120}}
     else{var t=document.querySelector('.page[data-page="'+pg+'"] .top');if(t&&t.offsetHeight){vis=t.getBoundingClientRect().bottom<0}}
     var ms=document.querySelector('.menu-sheet');if(ms&&!ms.hidden)vis=false;
-    st.classList.toggle('on',vis)}
+    st.classList.toggle('on',vis&&up)}
   function ask(){if(!q){q=true;requestAnimationFrame(upd)}}
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
   if(window.MutationObserver)new MutationObserver(ask).observe(document.body,{attributes:true,attributeFilter:['data-page']});
@@ -3455,7 +3464,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='58';
+window.APP_VER='59';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
