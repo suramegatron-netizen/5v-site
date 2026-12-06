@@ -904,6 +904,11 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .duo .kid{border-radius:26%}
 .page[data-page="kak"].ind .table-c b{position:relative;top:5.8%}
 .duo .link{left:47%;width:5%}
+/* v56: полоска урока без слов — названия частей только в описаниях ниже */
+.tl .seg i{display:none}
+.tl{height:18px;gap:6px}
+.tl .seg{border-radius:9px;min-width:18px}
+@media (min-width:960px){.tl{height:20px;gap:8px}.tl .seg{border-radius:10px}}
 
 </style>
 
@@ -2196,12 +2201,12 @@ build();window.Rolik.start=startShow;
     <div class="sc-in">
       <div class="fmt-row" data-reveal><div class="fmt" role="group" aria-label="Формат занятий"><button type="button" data-fmt="ind" aria-pressed="false">Индивидуально</button><button type="button" data-fmt="grp" aria-pressed="true">Мини-группа</button></div></div>
       <h2 class="h2" data-reveal>Как устроены <span class="w hl">занятия<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="u1" d="M3 13 C 45 7, 95 6, 135 9 S 188 14, 197 7" stroke-width="5"/><path class="u2" d="M22 20 C 62 15, 112 14, 172 17" stroke-width="3"/></svg></span></h2>
-      <p class="p-lead" data-reveal>Лекций «в пустоту» нет. Объяснили на заданиях из ОГЭ, и сразу решаем вместе: <span class="vg">преподаватель видит каждого и знает, кто где застрял.</span><span class="vi">преподаватель видит каждую строчку решения и сразу замечает, где ребёнок сбился.</span></p>
+      <p class="p-lead" data-reveal>Лекций «в пустоту» нет. Объяснили тему и сразу отрабатываем её на заданиях из ОГЭ: <span class="vg">преподаватель видит каждого и знает, кто где застрял.</span><span class="vi">преподаватель видит каждую строчку решения и сразу замечает, где ребёнок сбился.</span></p>
       <div class="lesson" data-reveal>
         <div class="tl" aria-hidden="true"><span class="seg k1" style="--w:10"><i>Домашка</i></span><span class="seg k2" style="--w:30"><i>Новая тема</i></span><span class="seg k3" style="--w:35"><i>Решаем вместе</i></span><span class="seg k4" style="--w:15"><i>Самостоятельная</i></span></div>
         <ol class="parts">
             <li class="k1"><b>Разбор домашки</b><p><span class="vg">Только типичные ошибки группы, без имён. Свои ошибки каждый уже получил письменно, поэтому общее время на них не тратим.</span><span class="vi">Только его ошибки. Разбираем каждую, пока не станет ясно, почему так, а не иначе.</span></p></li>
-            <li class="k2"><b>Новая тема</b><p><span class="vg">Объяснение на двух-трёх заданиях из ОГЭ, с вопросами в группу по ходу. Как только понятно, переходим к задачам.</span><span class="vi">Объяснение на двух-трёх заданиях из ОГЭ. Не понял, объясним по-другому, хоть в третий раз. Как только понятно, переходим к задачам.</span></p></li>
+            <li class="k2"><b>Новая тема</b><p><span class="vg">Объясняем тему и по ходу проверяем вопросами, всё ли ясно. Как только понятно всем, переходим к заданиям из ОГЭ.</span><span class="vi">Объясняем тему. Не понял, объясним по-другому, хоть в десятый раз. Как только понятно, переходим к заданиям из ОГЭ.</span></p></li>
             <li class="k3"><b>Решаем вместе</b><p><span class="vg">Каждый решает сам, преподаватель смотрит решения и спрашивает по ходу. Кто застрял, получает подсказку сразу, а не через неделю.</span><span class="vi">Ребёнок решает, преподаватель следит за каждой строчкой. Застрял, и подсказка приходит сразу, а не через неделю.</span></p></li>
             <li class="k4"><b>Самостоятельная</b><p>Короткая самостоятельная по теме урока: так мы отслеживаем, кто понял, а кому необходимо объяснить ещё раз. Домашка на два дня.</p></li>
           </ol>
@@ -3414,7 +3419,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='55';
+window.APP_VER='56';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
