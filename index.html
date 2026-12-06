@@ -996,6 +996,8 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 
 /* v64: анимированный фон по всей «Программе» */
 .page[data-page="programma"] .block.sky>:not(.sphere):not(.dd){position:relative;z-index:2}
+/* v67: «Цены» шире «Цена» — пункты закреплённого меню не переносим */
+@media (min-width:960px){.stick .links a{white-space:nowrap;padding:13px 12px}.stick .logo{flex:none}}
 
 </style>
 
@@ -3563,7 +3565,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='66';
+window.APP_VER='67';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
