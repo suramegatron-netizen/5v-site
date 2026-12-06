@@ -937,6 +937,15 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 /* v60: тень заметнее, тонкая обводка — плашка не сливается с белой страницей */
 .stick{background:#fff;box-shadow:0 0 0 1px rgba(15,30,69,.10),0 18px 40px -14px rgba(15,30,69,.45),0 4px 10px rgba(15,30,69,.08)}
 
+/* v62: пункты меню при наведении чуть приподнимаются */
+@media (hover:hover) and (pointer:fine){
+  .links a{transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s ease,background-color .2s ease}
+  .links a:not(.on):hover{transform:translateY(-2px);box-shadow:0 6px 14px -6px rgba(15,30,69,.35)}
+  .links a.on:hover{transform:translateY(-2px)}
+  .stick .links a:not(.on):hover{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){.links a,.links a:hover{transition:none;transform:none}}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -2240,7 +2249,7 @@ build();window.Rolik.start=startShow;
             <li class="k1"><b>Разбор домашки</b><p><span class="vg">Только типичные ошибки группы, без имён. Свои ошибки каждый уже получил письменно, поэтому общее время на них не тратим.</span><span class="vi">Только ошибки ребёнка. Разбираем каждую, пока не станет ясно, почему так, а не иначе.</span></p></li>
             <li class="k2"><b>Новая тема</b><p><span class="vg">Объясняем тему и по ходу проверяем вопросами, всё ли ясно. Как только понятно всем, переходим к заданиям из ОГЭ.</span><span class="vi">Объясняем тему. Не понял, объясним по-другому, хоть в десятый раз. Как только понятно, переходим к заданиям из ОГЭ.</span></p></li>
             <li class="k3"><b>Решаем вместе</b><p><span class="vg">Каждый решает сам, преподаватель смотрит решения и спрашивает по ходу. Кто застрял, получает подсказку сразу, а не через неделю.</span><span class="vi">Ребёнок решает, преподаватель следит за каждой строчкой. Застрял, и подсказка приходит сразу, а не через неделю.</span></p></li>
-            <li class="k4"><b>Самостоятельная</b><p>Короткая самостоятельная по теме урока: так мы отслеживаем, кто понял, а кому необходимо объяснить ещё раз. Домашка на два дня.</p></li>
+            <li class="k4"><b>Самостоятельная</b><p><span class="vg">Короткая самостоятельная по теме урока: так мы отслеживаем, кто понял, а кому необходимо объяснить ещё раз. Домашка на два дня.</span><span class="vi">Короткая самостоятельная по теме урока: ученик решает сам, без подсказок. Так видно, действительно ли тема понята или её нужно разобрать ещё раз. Домашка до следующего урока.</span></p></li>
           </ol>
       </div>
       <div class="after">
@@ -3467,7 +3476,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='61';
+window.APP_VER='62';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
