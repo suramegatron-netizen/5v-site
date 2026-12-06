@@ -946,6 +946,54 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 }
 @media (prefers-reduced-motion:reduce){.links a,.links a:hover{transition:none;transform:none}}
 
+/* v63: пять ступеней */
+.js .stair.in .s5 li:nth-child(5)::before{transition-delay:3.8s}
+.js .stair.in .s5 li:nth-child(4)::after{transition-delay:3.45s}
+.js .stair.in .s5 li:nth-child(5) .num path{transition-delay:3.8s}
+@media (min-width:960px){
+  .stair:has(.s5){--rise:60px}
+  .steps4.s5{grid-template-columns:repeat(5,1fr);gap:0 26px}
+  .steps4.s5 li::before{left:-13px;right:-13px}
+  .steps4.s5 li:first-child::before{left:0}.steps4.s5 li:last-child::before{right:0}
+  .steps4.s5 li::after{right:-13px}
+  .steps4.s5 li:nth-child(1){margin-top:calc(4*var(--rise))}.steps4.s5 li:nth-child(2){margin-top:calc(3*var(--rise))}.steps4.s5 li:nth-child(3){margin-top:calc(2*var(--rise))}.steps4.s5 li:nth-child(4){margin-top:var(--rise)}
+  .steps4.s5 b{font-size:19px}
+}
+/* v63: ползунок «где ребёнок сейчас» — видно, что его надо тянуть */
+.lvl-r{background:var(--surface);border-radius:var(--r-l);padding:24px 22px 22px;box-shadow:0 0 0 1px rgba(15,30,69,.06),0 14px 34px -18px rgba(15,30,69,.35)}
+.lvl-val b{font-weight:800;font-size:56px}
+.lvl-track{position:relative;margin-top:18px;height:56px}
+.lvl-cells{position:absolute;left:22px;right:22px;top:50%;height:22px;transform:translateY(-50%);display:flex;gap:3px;pointer-events:none}
+.lvl-cells i{flex:1;border-radius:5px;background:var(--hairline);transition:background-color .25s ease,transform .25s var(--spring)}
+.lvl-cells i:first-child{border-radius:11px 5px 5px 11px}.lvl-cells i:last-child{border-radius:5px 11px 11px 5px}
+.lvl-cells i.f{background:var(--yellow-500)}
+.lvl-cells i.f.g3{background:#FFC93C}.lvl-cells i.f.g4{background:#FFB21E}
+.lvl-cells i.t{transform:scaleY(1.25)}
+.lvl-track .lvl-rng{position:absolute;inset:0;height:56px;margin:0;z-index:2}
+.lvl-track .lvl-rng::-webkit-slider-runnable-track{height:56px;background:transparent}
+.lvl-track .lvl-rng::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:6px;border-radius:50%;border:4px solid #fff;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5'/%3E%3Cpath d='M15 7l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 6px 16px -4px rgba(15,30,69,.5);cursor:grab;transition:transform .2s var(--spring)}
+.lvl-track .lvl-rng:active::-webkit-slider-thumb{cursor:grabbing;transform:scale(1.1)}
+.lvl-track .lvl-rng::-moz-range-track{height:56px;background:transparent}
+.lvl-track .lvl-rng::-moz-range-progress{background:transparent}
+.lvl-track .lvl-rng::-moz-range-thumb{width:36px;height:36px;border-radius:50%;border:4px solid #fff;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5'/%3E%3Cpath d='M15 7l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 6px 16px -4px rgba(15,30,69,.5);cursor:grab}
+.lvl-hint{position:absolute;top:-30px;left:calc(22px + (100% - 44px)*var(--p01,.3));transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/1 var(--sans);white-space:nowrap;pointer-events:none;transition:opacity .3s ease,left .15s linear;animation:lvlbob 1.6s ease-in-out infinite}
+.lvl-hint .ico{width:14px;height:14px;stroke:#fff}
+.lvl-hint::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.lvl-r.used .lvl-hint{opacity:0}
+@keyframes lvlbob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.lvl-marks{position:relative;height:40px;margin:4px 22px 0}
+.lvl-marks span{position:absolute;left:calc(var(--k)/19*100%);transform:translateX(-50%);font:700 12px/1 var(--sans);color:var(--ink-muted);display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.lvl-marks span:first-child{transform:none}.lvl-marks span:last-child{transform:translateX(-100%)}
+.lvl-marks .m b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--surface-soft);color:var(--ink);font:800 13px/1 var(--sans)}
+.lvl-marks .m::before{content:"";position:absolute;top:-30px;left:50%;width:2px;height:10px;border-radius:2px;background:var(--ink);opacity:.35}
+.lvl-out{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--surface-soft);min-height:0}
+@media (min-width:960px){.lvl-r{padding:30px 32px 26px}}
+@media (prefers-reduced-motion:reduce){.lvl-hint{animation:none}}
+.lvl-track{margin-top:44px}
+.lvl-marks .m::before{display:none}
+@media (max-width:600px){.lvl-cells{gap:2px}}
+.lvl-val b{min-width:0}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -2324,8 +2372,8 @@ build();window.Rolik.start=startShow;
       <svg class="dd d4" viewBox="0 0 60 48" aria-hidden="true"><path d="M8 41 Q19 24 30 7 Q42 24 54 41 Q31 43 8 41"/><path d="M17 41 Q18 35 13 32"/></svg>
       <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <div class="txt2">
-        <h1 class="h1" data-reveal>Четыре ступени: от первых баллов до <span class="w hl">«пятёрки»<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="u1" d="M3 13 C 45 7, 95 6, 135 9 S 188 14, 197 7" stroke-width="5"/><path class="u2" d="M22 20 C 62 15, 112 14, 172 17" stroke-width="3"/></svg></span></h1>
-        <p class="p-lead" data-reveal>В ОГЭ 25 заданий и 31 балл. На «тройку» нужно 8 баллов, на «четвёрку» 15, на «пятёрку» 22. Мы идём по заданиям в том порядке, в каком они приносят баллы, и каждую ступень закрываем до автоматизма.</p>
+        <h1 class="h1" data-reveal>Пять ступеней: от первых баллов до <span class="w hl">«пятёрки»<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="u1" d="M3 13 C 45 7, 95 6, 135 9 S 188 14, 197 7" stroke-width="5"/><path class="u2" d="M22 20 C 62 15, 112 14, 172 17" stroke-width="3"/></svg></span></h1>
+        <p class="p-lead" data-reveal>В ОГЭ 25 заданий и 31 балл. На «тройку» нужно 8 баллов, на «четвёрку» 15, на «пятёрку» 22. Идём от простого к сложному: база, алгебра, геометрия, практические задачи и вторая часть. Каждую ступень закрываем до автоматизма.</p>
       </div>
       <div class="grades" data-reveal="grades" aria-label="Шкала ОГЭ: «3» от 8 баллов, «4» от 15, «5» от 22 из 31">
         <div class="gr g2" style="--h:.32"><b>2</b><span>до 7 баллов</span></div>
@@ -2338,11 +2386,12 @@ build();window.Rolik.start=startShow;
       <h2 class="h2" data-reveal>Каждая ступень опирается на предыдущую</h2>
       <p class="p-lead" data-reveal>Перепрыгивать нельзя: без базы не решаются задания первой части, а без первой части нет смысла во второй. Поэтому порядок такой.</p>
       <div class="stair" data-reveal>
-        <ol class="steps4">
-          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>1</span><b>База</b><small>Программа 5–8 классов</small><p>Дроби, проценты, степени, уравнения. То, без чего дальше не решается ничего. Что из этого уже есть, видно на пробном уроке.</p><em>Цель: считать без ошибок</em></li>
-          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>2</span><b>Первая часть на «тройку»</b><small>Задания 1–14</small><p>Практические задачи, вычисления, уравнения, неравенства, графики. По баллу за задание, учим до автоматизма.</p><em>Цель: 8 и больше баллов на пробнике</em></li>
-          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>3</span><b>Геометрия и «четвёрка»</b><small>Задания 15–19</small><p>Треугольники, окружности, площади, задачи на клетчатой бумаге. Без двух баллов по геометрии экзамен не засчитают, поэтому её не откладываем.</p><em>Цель: 15 и больше баллов</em></li>
-          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>4</span><b>Вторая часть и полные варианты</b><small>Задания 20–25</small><p>Задачи с решением: уравнения, текстовые, графики с модулем, доказательства. Оформляем по критериям и пишем полные варианты на время.</p><em>Цель: 22 и больше, это «пятёрка»</em></li>
+        <ol class="steps4 s5">
+          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>1</span><b>База</b><small>Программа 5–8 классов</small><p>Дроби, корни и степени. То, без чего дальше не решается ничего. Что из этого уже есть, видно на пробном уроке.</p><em>Цель: считать без ошибок</em></li>
+          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>2</span><b>Алгебра</b><small>Задания 6–14</small><p>Уравнения, неравенства, вероятность, графики и остальная алгебра первой части. По баллу за задание, учим до автоматизма.</p><em>Цель: уверенно решать задания 6–14</em></li>
+          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>3</span><b>Геометрия</b><small>Задания 15–19</small><p>Треугольники, окружности, площади, задачи на клетчатой бумаге. Без двух баллов по геометрии не будет даже «тройки», поэтому её не откладываем.</p><em>Цель: 8 и больше баллов, это «тройка»</em></li>
+          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>4</span><b>Практические задачи</b><small>Задания 1–5</small><p>Задачи «из жизни»: план участка, тарифы, шины. В них нужно всё, что прошли раньше, поэтому они идут после алгебры и геометрии.</p><em>Цель: 15 и больше, это «четвёрка»</em></li>
+          <li><span class="num"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 C45 4 56 14 55 30 C54 46 44 56 29 55 C14 54 5 44 6 29 C7 14 18 7 30 6"/></svg>5</span><b>Вторая часть и полные варианты</b><small>Задания 20–25</small><p>Задачи с решением: уравнения, текстовые, графики с модулем, доказательства. Оформляем по критериям и пишем полные варианты на время.</p><em>Цель: 22 и больше, это «пятёрка»</em></li>
         </ol>
       </div>
     </section>
@@ -2350,22 +2399,26 @@ build();window.Rolik.start=startShow;
       <div class="lvl" data-reveal>
         <div class="lvl-l">
           <h2 class="h2">Где ребёнок сейчас</h2>
-          <p class="p-lead">Прикиньте грубо: сколько заданий первой части он решает уверенно? Точный уровень узнаем на пробном уроке.</p>
-          <p class="note">Считаем по баллу за задание. На экзамене ещё нужно минимум два балла по геометрии.</p>
+          <p class="p-lead">Прикиньте грубо: сколько заданий первой части ребёнок решает уверенно? Потяните ползунок. Точный уровень узнаем на пробном уроке.</p>
+          <p class="note">Считаем по баллу за задание. Для любой положительной оценки ещё нужно минимум два балла по геометрии.</p>
         </div>
         <div class="lvl-r">
-          <label class="lvl-lab" for="lvl">Решает заданий первой части из 19</label>
-          <div class="lvl-val"><b id="lvl-n">6</b><span>заданий</span></div>
-          <input class="lvl-rng" id="lvl" type="range" min="0" max="19" value="6" step="1" aria-describedby="lvl-out">
-          <div class="lvl-scale" aria-hidden="true"><span>0</span><span>19</span></div>
+          <label class="lvl-lab" for="lvl">Решает уверенно</label>
+          <div class="lvl-val"><b id="lvl-n">6</b><span>из 19 заданий</span></div>
+          <div class="lvl-track">
+            <div class="lvl-cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <input class="lvl-rng" id="lvl" type="range" min="0" max="19" value="6" step="1" aria-describedby="lvl-out">
+            <span class="lvl-hint" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6"/><path d="M15 6l6 6-6 6"/></svg>Потяните</span>
+          </div>
+          <div class="lvl-marks" aria-hidden="true"><span style="--k:0">0</span><span class="m" style="--k:8"><b>3</b>от 8</span><span class="m" style="--k:15"><b>4</b>от 15</span><span style="--k:19">19</span></div>
           <p class="lvl-out" id="lvl-out" aria-live="polite"></p>
         </div>
       </div>
     </section>
     <section class="block">
       <div class="pg-notes" data-reveal>
-        <div><b>Пробник раз в месяц</b><p>Все 25 заданий, по времени, как на экзамене. Видно, какие задания уже приносят баллы, а какие пока нет. Результат в баллах приходит родителям в отчёте за месяц.</p></div>
-        <div><b>Начать можно с любого месяца</b><p>Группы собираем по уровню, поэтому ребёнок встаёт на свою ступень, а не в начало очереди. Самое ценное для «пятёрки» идёт в конце пути, так что бросать на полдороге жалко.</p></div>
+        <div><b>Пробники после каждой темы</b><p>Прошли тему, решаем её задания из настоящих вариантов ОГЭ. Дальше пробник на блок тем, на целую часть и полный вариант на время, как на экзамене. Видно, какие задания уже приносят баллы, а какие пока нет. Результаты приходят родителям в отчёте за месяц.</p></div>
+        <div><b>Начать можно с любого месяца</b><p>В мини-группе ребёнок попадает в группу своего уровня, а индивидуально начинаем ровно с пробелов ребёнка. Самое ценное для «пятёрки» идёт в конце пути, так что бросать на полдороге жалко.</p></div>
       </div>
     </section>
     <a class="next" href="#cena" data-go="cena" data-reveal>Далее: <b>Цена и оплата</b><span class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
@@ -3395,20 +3448,33 @@ build();window.Rolik.start=startShow;
   var first=fromHash(); show(first); enter(first);
 })();
 
-/* программа: «где ребёнок сейчас», грубая прикидка по первой части */
+/* программа: «где ребёнок сейчас», грубая прикидка по первой части (v63: клетки-задания, подсказка «потяните») */
 (function(){
   var rng=document.getElementById('lvl'), out=document.getElementById('lvl-out'), num=document.getElementById('lvl-n'); if(!rng||!out||!num) return;
+  var box=rng.closest('.lvl-r'), cells=box?box.querySelectorAll('.lvl-cells i'):[], hint=box?box.querySelector('.lvl-hint'):null;
   function pl(n,f){var a=n%10,b=n%100;return f[(b>=11&&b<=19)?2:(a===1?0:(a>=2&&a<=4?1:2))]}
   var Z=['задание','задания','заданий'];
   function upd(){
     var n=+rng.value, t;
     num.textContent=n; rng.style.setProperty('--p',(n/19*100).toFixed(1)+'%');
-    if(n<8){var d=8-n;t='Сейчас это <b class="gq">2</b>. До «тройки» не хватает '+d+' '+pl(d,Z)+' первой части. Начинаем с базы и первой части: это ступени 1 и 2.'}
-    else if(n<15){var d2=15-n;t='Сейчас это <b class="gq">3</b>. До «четвёрки» ещё '+d2+' '+pl(d2,Z)+'. Следующая ступень: геометрия, она же даёт обязательные баллы.'}
-    else{t='Сейчас это <b class="gq">4</b>. Первая часть почти закрыта. Дальше вторая часть: каждое её задание даёт два балла, это путь к «пятёрке».'}
+    if(box)box.style.setProperty('--p01',(n/19).toFixed(4));
+    for(var i=0;i<cells.length;i++){var c=cells[i];c.classList.toggle('f',i<n);c.classList.toggle('g3',i>=7);c.classList.toggle('g4',i>=14);c.classList.toggle('t',i===n-1)}
+    if(n<8){var d=8-n;t='Сейчас это <b class="gq">2</b>. До «тройки» не хватает '+d+' '+pl(d,Z)+'. Начинаем с базы и алгебры: это ступени 1 и 2.'}
+    else if(n<15){var d2=15-n;t='Сейчас это <b class="gq">3</b>. До «четвёрки» ещё '+d2+' '+pl(d2,Z)+'. Дальше геометрия и задания 1–5: ступени 3 и 4.'}
+    else{t='Сейчас это <b class="gq">4</b>. Первая часть почти закрыта. Дальше вторая часть, ступень 5: каждое её задание даёт два балла, это путь к «пятёрке».'}
     out.innerHTML=t;
   }
-  rng.addEventListener('input',upd); upd();
+  function used(){if(box)box.classList.add('used')}
+  rng.addEventListener('input',function(){used();upd()});
+  rng.addEventListener('pointerdown',used);rng.addEventListener('keydown',used);
+  upd();
+  /* при первом появлении ползунок сам «проезжает» 0 → 6, чтобы было видно, что он двигается */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window&&box){var done=false;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!done){done=true;io.disconnect();
+      var to=+rng.value,t0=0;rng.value=0;upd();
+      setTimeout(function(){function step(ts){if(box.classList.contains('used'))return;if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900),e2=1-Math.pow(1-k,3);rng.value=Math.round(to*e2);upd();if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)},350)}})},{threshold:.5});
+    io.observe(box)}
 })();
 
 /* «Как учимся»: сова у стола в основном стоит и моргает, изредка выглядывает на чьё-то место (атрибуты SVG, без CSS-трансформаций); точка бежит между уроками */
@@ -3476,7 +3542,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='62';
+window.APP_VER='63';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
