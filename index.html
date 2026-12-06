@@ -2612,7 +2612,7 @@ build();window.Rolik.start=startShow;
       </div>
     </section>
     <section class="block">
-      <h2 class="h2" data-reveal>Что входит в <span data-f="g">10 800 ₽</span><span data-f="i">цену</span></h2>
+      <h2 class="h2" data-reveal>Что входит в <span data-f="g">10 800 ₽</span><span data-f="i">стоимость</span></h2>
       <div data-f="g">
       <ul class="inc" data-reveal>
         <li><b>8</b><span>уроков по 1,5 часа в мини-группе до 12 человек</span></li>
@@ -3776,7 +3776,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='84';
+window.APP_VER='85';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
