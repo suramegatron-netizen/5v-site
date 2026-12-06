@@ -3455,8 +3455,8 @@ build();window.Rolik.start=startShow;
     if(pg==='home'){var hc=document.querySelector('.home-more .sys-card');if(hc&&hc.offsetHeight){vis=hc.getBoundingClientRect().bottom<innerHeight-120}}
     else{var t=document.querySelector('.page[data-page="'+pg+'"] .top');if(t&&t.offsetHeight){vis=t.getBoundingClientRect().bottom<0}}
     var ms=document.querySelector('.menu-sheet');if(ms&&!ms.hidden)vis=false;
-    var wide=innerWidth>=960; /* v60: на компьютере видно всегда, на телефоне только при прокрутке вверх */
-    st.classList.toggle('on',vis&&(wide||up))}
+    /* v61: и на компьютере, и на телефоне — только при прокрутке вверх */
+    st.classList.toggle('on',vis&&up)}
   function ask(){if(!q){q=true;requestAnimationFrame(upd)}}
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
   if(window.MutationObserver)new MutationObserver(ask).observe(document.body,{attributes:true,attributeFilter:['data-page']});
@@ -3467,7 +3467,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='60';
+window.APP_VER='61';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
