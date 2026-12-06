@@ -2555,6 +2555,11 @@ build();window.Rolik.start=startShow;
           <li>Позже&nbsp;— урок считается проведённым.</li>
           <li>Случилось что-то серьёзное и перенести никак не выходит? Напишите нам, решим по-человечески.</li>
         </ul></div>
+        <div class="moves" data-f="g" data-reveal><b>А если ребёнок не сможет прийти?</b><ul>
+          <li>Урок идёт по расписанию группы, перенести его не получится: в группе до 12 человек.</li>
+          <li>Ничего не потеряется: запись урока сохранится, ребёнок посмотрит её в удобное время. Домашка та же.</li>
+          <li>Остались вопросы по теме? Преподаватель ответит в чате. Отстать от группы не дадим.</li>
+        </ul></div>
       </div>
       <div class="calc" data-reveal>
         <div class="fmt wide" role="group" aria-label="Формат занятий"><button type="button" data-fmt="ind" aria-pressed="false"><b>Индивидуально</b><small>один на один</small></button><button type="button" data-fmt="grp" aria-pressed="true"><b>Мини-группа</b><small>до 12 человек</small></button></div>
@@ -2562,8 +2567,9 @@ build();window.Rolik.start=startShow;
           <div class="sum" data-reveal="count" aria-label="900 рублей за час, 12 часов в месяц, итого 10 800 рублей в месяц">
             <div class="ln"><i></i><b>900 ₽</b><span>за час с преподавателем</span></div>
             <div class="ln"><i>×</i><b data-count="12">12</b><span>часов в месяц: 8 уроков по 1,5 часа</span></div>
-            <div class="ln res"><i>=</i><b data-count="10800" data-suffix=" ₽">10 800 ₽</b><span>в месяц, это 360 ₽ в день</span></div>
+            <div class="ln res"><i>=</i><b data-count="10800" data-suffix=" ₽">10 800 ₽</b><span>в месяц</span></div>
           </div>
+          <p class="wk-note">Иногда в месяце выпадает 9 уроков. Платите всё равно 10 800 ₽.</p>
         </div>
         <div data-f="i" class="ind-calc">
           <div class="wk">
@@ -2613,9 +2619,8 @@ build();window.Rolik.start=startShow;
         <div data-reveal data-f="g"><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за следующий месяц занятий. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
         <div data-reveal data-f="i"><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за уроки, которые выбрали на месяц. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
         <div data-reveal><dt>За пробный урок платить нужно?</dt><dd>Нет. Пробный урок бесплатный, и после него вы ничего не должны.</dd></div>
-        <div data-reveal data-f="g"><dt>Ребёнок пропустил урок?</dt><dd>Запись урока и домашка остаются, вопрос можно задать в чате. Место в группе никуда не девается.</dd></div>
-        <div data-reveal data-f="g"><dt>Заболел на пару недель?</dt><dd>Напишите нам, договоримся о переносе оплаты. Платить за уроки, на которых ребёнок не мог быть, не придётся.</dd></div>
-        <div data-reveal data-f="i"><dt>Заболел?</dt><dd>Напишите нам, и уроки перенесём. Деньги за них не пропадут.</dd></div>
+        <div data-reveal data-f="g"><dt>Ребёнок пропустил урок?</dt><dd>Ничего страшного: запись урока сохранится, домашка та же, а вопросы преподаватель разберёт в чате.</dd></div>
+        <div data-reveal data-f="i"><dt>Заболел?</dt><dd>Предупредите нас за сутки, и урок перенесём. Заболел внезапно? Напишите, решим по-человечески.</dd></div>
         <div data-reveal><dt>Не подошло?</dt><dd>Просто не продлеваете следующий месяц. Без штрафов, звонков и объяснений.</dd></div>
         <div data-reveal data-f="g"><dt>А если за первый месяц ничего не изменилось?</dt><dd>Вернём деньги за этот месяц. Прогресс меряем пробником: баллы в начале месяца и в конце.</dd></div>
       </dl>
@@ -3751,7 +3756,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='79';
+window.APP_VER='80';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
