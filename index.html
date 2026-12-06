@@ -862,6 +862,18 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .fmt-top{margin-bottom:22px}.fmt-top .fmt{margin-top:0}
 @media (max-width:959px){.fmt-top{margin-bottom:16px}}
 
+/* «Как учимся», индивидуальный вид: преподаватель (сова) и ученик рядом */
+.seats .duo{display:none}
+.page[data-page="kak"].ind .seat{opacity:0;transform:rotate(var(--a)) translateY(-40%) rotate(calc(var(--a) * -1)) scale(.2);pointer-events:none}
+.page[data-page="kak"].ind .table-c{transform:translate(-104%,-50%)}
+.page[data-page="kak"] .table-c{transition:transform .7s var(--spring),opacity .4s}
+.page[data-page="kak"].ind .seats .duo{display:block;position:absolute;inset:0;animation:vfade .5s ease}
+.duo .kid{position:absolute;left:52%;top:50%;width:46%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--lilac) 75%);box-shadow:var(--shadow-card);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.duo .kid svg{width:62%;height:auto;margin-top:6%}
+.duo .kid b{font:800 15px/1 var(--sans);margin:4px 0 14%}
+.duo .link{position:absolute;left:44%;top:50%;width:12%;border-top:3px dashed var(--ink);opacity:.35}
+@media (min-width:960px){.page[data-page="kak"] .sc-intro .intro2{padding-top:22px}}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -1006,11 +1018,12 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
     <div class="intro2">
       <div class="txt2">
         <div class="fmt-top" data-reveal><div class="fmt" role="group" aria-label="Формат занятий"><button type="button" data-fmt="ind" aria-pressed="false">Индивидуально</button><button type="button" data-fmt="grp" aria-pressed="true">Мини-группа</button></div></div>
-        <h1 class="h1" data-reveal>Не вебинар на 500 человек. <span class="vg">Мини‑группа, где видят каждого</span><span class="vi">Один на один, всё внимание вашему ребёнку</span></h1>
+        <h1 class="h1" data-reveal><span class="vg">Не вебинар на 500 человек. Мини‑группа, где видят каждого</span><span class="vi">Один на один. Всё внимание только вашему ребёнку</span></h1>
         <p class="p-lead" data-reveal><span class="vg">До 12 человек в группе. Преподаватель знает каждого по имени и видит, где он застрял. Группы собираем по уровню, а уровень узнаём на пробном уроке.</span><span class="vi">Преподаватель занимается только с вашим ребёнком: идёт в его темпе, начинает с его пробелов и не идёт дальше, пока не станет понятно. Преподавателя подбираем под ребёнка, уровень узнаём на пробном уроке.</span></p>
       </div>
       <div class="seats" data-reveal="seats" aria-label="Мини-группа до 12 мест или один на один">
-        <div class="table-c"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g class="ob"><path d="M33 46 L30 16 L52 34 Z" fill="#0F1E45"/><path d="M87 46 L90 16 L68 34 Z" fill="#0F1E45"/><rect x="28" y="28" width="64" height="80" rx="30" fill="#0F1E45"/><rect x="34" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><rect x="62" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><path d="M58 53 H62" stroke="#FFD028" stroke-width="4"/><g class="op"><circle cx="47" cy="56" r="5" fill="#0F1E45"/><circle cx="73" cy="56" r="5" fill="#0F1E45"/></g><g class="lids"><rect x="36" y="46" width="20" height="0" rx="3" fill="#0F1E45"/><rect x="64" y="46" width="20" height="0" rx="3" fill="#0F1E45"/></g><path d="M55 70 H65 L60 79 Z" fill="#FFD028"/><path d="M46 88 L53 93 L60 88 L67 93 L74 88" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M46 96 L53 101 L60 96 L67 101 L74 96" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/></g></svg><b><span class="vg">12 мест</span><span class="vi">Один на один</span></b></div>
+        <div class="table-c"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g class="ob"><path d="M33 46 L30 16 L52 34 Z" fill="#0F1E45"/><path d="M87 46 L90 16 L68 34 Z" fill="#0F1E45"/><rect x="28" y="28" width="64" height="80" rx="30" fill="#0F1E45"/><rect x="34" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><rect x="62" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><path d="M58 53 H62" stroke="#FFD028" stroke-width="4"/><g class="op"><circle cx="47" cy="56" r="5" fill="#0F1E45"/><circle cx="73" cy="56" r="5" fill="#0F1E45"/></g><g class="lids"><rect x="36" y="46" width="20" height="0" rx="3" fill="#0F1E45"/><rect x="64" y="46" width="20" height="0" rx="3" fill="#0F1E45"/></g><path d="M55 70 H65 L60 79 Z" fill="#FFD028"/><path d="M46 88 L53 93 L60 88 L67 93 L74 88" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M46 96 L53 101 L60 96 L67 101 L74 96" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/></g></svg><b><span class="vg">12 мест</span><span class="vi">преподаватель</span></b></div>
+        <div class="duo" aria-hidden="true"><i class="link"></i><div class="kid"><svg viewBox="9 2 34 30" aria-hidden="true"><path d="M7.5 32C10.5 23.4 18 21.4 26 21.4s15.5 2 18.5 10.6Z" fill="#7FB3FF"/><path d="M21.6 21.6Q26 25.6 30.4 21.6Z" fill="#658fcc"/><rect x="23.1" y="18.6" width="5.8" height="5.4" rx="1.6" fill="#d5b29a"/><circle cx="17.6" cy="15.6" r="1.9" fill="#F3CBB0"/><circle cx="34.4" cy="15.6" r="1.9" fill="#F3CBB0"/><ellipse cx="26" cy="15" rx="8.6" ry="9.4" fill="#F3CBB0"/><ellipse cx="26" cy="21" rx="4.6" ry="1.8" fill="rgba(0,0,0,.05)"/><path d="M21.2 11.7q1.6-.9 3.3-.3M30.8 11.7q-1.6-.9-3.3-.3" stroke="#804124" stroke-width="1.15" stroke-linecap="round" fill="none"/><ellipse cx="22.9" cy="14.5" rx="1.95" ry="1.6" fill="#fff"/><circle cx="23.1" cy="14.6" r="1.1" fill="#1F2A44"/><circle cx="22.75" cy="14.2" r=".35" fill="#fff"/><path d="M27.3 14.7h3.6" stroke="#1F2A44" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M26.2 15.2q-1 2.2.7 2.5" stroke="rgba(0,0,0,.16)" stroke-width=".9" stroke-linecap="round" fill="none"/><path d="M23.3 18.7q2.7 2.6 5.4 0" stroke="#B04A4A" stroke-width="1.2" stroke-linecap="round" fill="none"/><ellipse cx="21.6" cy="17.6" rx="1.5" ry=".85" fill="#F08A8A" opacity=".3"/><ellipse cx="30.4" cy="17.6" rx="1.5" ry=".85" fill="#F08A8A" opacity=".3"/><path d="M17.3 15Q17.6 4.6 26 5Q34.6 4.6 34.7 15Q33.6 9.4 28.6 10Q23.2 10.8 17.3 15Z" fill="#A0522D"/><path d="M20.4 9.6q2.6-2.6 6.6-2.4" stroke="#ca9f8b" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".55"/></svg><b>ваш ребёнок</b></div></div>
         <span class="seat" style="--a:0deg;--i:0">1</span><span class="seat" style="--a:30deg;--i:1">2</span><span class="seat" style="--a:60deg;--i:2">3</span><span class="seat" style="--a:90deg;--i:3">4</span><span class="seat" style="--a:120deg;--i:4">5</span><span class="seat" style="--a:150deg;--i:5">6</span><span class="seat" style="--a:180deg;--i:6">7</span><span class="seat" style="--a:210deg;--i:7">8</span><span class="seat" style="--a:240deg;--i:8">9</span><span class="seat" style="--a:270deg;--i:9">10</span><span class="seat" style="--a:300deg;--i:10">11</span><span class="seat" style="--a:330deg;--i:11">12</span>
       </div>
     </div>
@@ -2741,7 +2754,7 @@ build();window.Rolik.start=startShow;
       var back=function(){tgt={r:0,x:0,y:0,tx:0,ty:0};if(lastSeat){lastSeat.classList.remove('on');lastSeat=null}busy=false;setTimeout(blink,250)};
       var peek=function(){ /* чуть наклониться к месту: поворот не больше 8°, тело сдвигается на пару единиц */
         if(!awake()||busy) return; busy=true;
-        var n=tc.closest('.page').classList.contains('ind')?1:seats.length,i;do{i=Math.random()*n|0}while(n>1&&i===last);last=i;
+        var ind=tc.closest('.page').classList.contains('ind'),i;if(ind)i=3;else{do{i=Math.random()*seats.length|0}while(i===last)}last=i;
         var a=i*30*Math.PI/180; /* место 1 сверху, дальше по часовой */
         tgt={r:Math.sin(a)*8,x:Math.sin(a)*4,y:-Math.cos(a)*3,tx:Math.sin(a)*3,ty:-Math.cos(a)*2};
         lastSeat=seats[i];lastSeat.classList.add('on');
@@ -2777,7 +2790,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='46';
+window.APP_VER='47';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
