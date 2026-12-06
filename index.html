@@ -2582,7 +2582,7 @@ build();window.Rolik.start=startShow;
             <div class="ln res"><i>=</i><b id="wk-t">16 000 ₽</b><span>за 4 недели</span></div>
           </div>
           <p class="wk-save" id="wk-s"><span>Экономия</span> <b id="wk-sv">0 ₽</b> <span>за 4 недели</span></p>
-          <p class="wk-note">В месяце бывает больше 4 недель, тогда и уроков больше. Платите ровно за уроки этого месяца.</p>
+          <p class="wk-note">Это расчёт за 4 недели. В некоторых месяцах уроков выпадает чуть больше, например <span id="wk-x1">9</span> вместо <span id="wk-x0">8</span>: зависит от календаря и выбранных вами дней. Точную сумму на каждый месяц скажем заранее.</p>
         </div>
       </div>
     </section>
@@ -3710,7 +3710,7 @@ build();window.Rolik.start=startShow;
   function tween(a,b,cb){if(reduce){cb(b);return}var t0=performance.now();(function st(now){var k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);cb(a+(b-a)*e);if(k<1)raf=requestAnimationFrame(st)})(t0)}
   function upd(anim){
     var v=+rng.value,pr=P[v],n=v*4,tot=pr*n,sav=(2000-pr)*n;
-    box.style.setProperty('--p01',((v-2)/5).toFixed(4));
+    box.style.setProperty('--p01',((v-2)/5).toFixed(4));var x0=document.getElementById('wk-x0'),x1=document.getElementById('wk-x1');if(x0&&x1){x0.textContent=n;x1.textContent=n+1}
     for(var i=0;i<stops.length;i++){var sv=+stops[i].dataset.v;stops[i].classList.toggle('on',sv<=v);stops[i].classList.toggle('cur',sv===v)}
     pE.textContent=f(pr)+' ₽';
     if(anim&&v!==prev){pE.classList.remove('wkd');void pE.offsetWidth;pE.classList.add('wkd');
@@ -3751,7 +3751,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='77';
+window.APP_VER='78';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
