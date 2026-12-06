@@ -994,6 +994,9 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 @media (max-width:600px){.lvl-cells{gap:2px}}
 .lvl-val b{min-width:0}
 
+/* v64: анимированный фон по всей «Программе» */
+.page[data-page="programma"] .block.sky>:not(.sphere):not(.dd){position:relative;z-index:2}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -2382,7 +2385,13 @@ build();window.Rolik.start=startShow;
         <div class="gr g5" style="--h:1"><b>5</b><span>от 22</span></div>
       </div>
     </section>
-    <section class="block">
+    <section class="block sky" data-sky="3,2">
+      <div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div>
+      <svg class="dd d1" viewBox="0 0 60 48" aria-hidden="true"><path d="M3 28 Q7 25 9 26 Q12 33 15 41 Q19 24 24 7 Q40 6 57 8"/><path d="M30 18 Q38 27 47 38"/><path d="M46 17 Q39 26 31 39"/></svg>
+      <svg class="dd d2" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 19 Q14 29 23 41"/><path d="M22 18 Q14 28 6 41"/><path d="M31 12 Q34 5 40 7 Q45 10 40 16 Q36 20 31 23 Q38 22 45 23"/></svg>
+      <svg class="dd d3" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 13 Q28 8 55 11"/><path d="M20 12 Q21 28 15 41"/><path d="M38 12 Q37 30 45 40 Q48 42 51 38"/></svg>
+      <svg class="dd d4" viewBox="0 0 60 48" aria-hidden="true"><path d="M8 41 Q19 24 30 7 Q42 24 54 41 Q31 43 8 41"/><path d="M17 41 Q18 35 13 32"/></svg>
+      <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <h2 class="h2" data-reveal>Каждая ступень опирается на предыдущую</h2>
       <p class="p-lead" data-reveal>Перепрыгивать нельзя: без базы не решаются задания первой части, а без первой части нет смысла во второй. Поэтому порядок такой.</p>
       <div class="stair" data-reveal>
@@ -2395,7 +2404,13 @@ build();window.Rolik.start=startShow;
         </ol>
       </div>
     </section>
-    <section class="block">
+    <section class="block sky" data-sky="3,2">
+      <div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div>
+      <svg class="dd d1" viewBox="0 0 60 48" aria-hidden="true"><path d="M3 28 Q7 25 9 26 Q12 33 15 41 Q19 24 24 7 Q40 6 57 8"/><path d="M30 18 Q38 27 47 38"/><path d="M46 17 Q39 26 31 39"/></svg>
+      <svg class="dd d2" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 19 Q14 29 23 41"/><path d="M22 18 Q14 28 6 41"/><path d="M31 12 Q34 5 40 7 Q45 10 40 16 Q36 20 31 23 Q38 22 45 23"/></svg>
+      <svg class="dd d3" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 13 Q28 8 55 11"/><path d="M20 12 Q21 28 15 41"/><path d="M38 12 Q37 30 45 40 Q48 42 51 38"/></svg>
+      <svg class="dd d4" viewBox="0 0 60 48" aria-hidden="true"><path d="M8 41 Q19 24 30 7 Q42 24 54 41 Q31 43 8 41"/><path d="M17 41 Q18 35 13 32"/></svg>
+      <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <div class="lvl" data-reveal>
         <div class="lvl-l">
           <h2 class="h2">Где ребёнок сейчас</h2>
@@ -2415,7 +2430,13 @@ build();window.Rolik.start=startShow;
         </div>
       </div>
     </section>
-    <section class="block">
+    <section class="block sky" data-sky="3,2">
+      <div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div><div class="sphere fly" aria-hidden="true"></div>
+      <svg class="dd d1" viewBox="0 0 60 48" aria-hidden="true"><path d="M3 28 Q7 25 9 26 Q12 33 15 41 Q19 24 24 7 Q40 6 57 8"/><path d="M30 18 Q38 27 47 38"/><path d="M46 17 Q39 26 31 39"/></svg>
+      <svg class="dd d2" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 19 Q14 29 23 41"/><path d="M22 18 Q14 28 6 41"/><path d="M31 12 Q34 5 40 7 Q45 10 40 16 Q36 20 31 23 Q38 22 45 23"/></svg>
+      <svg class="dd d3" viewBox="0 0 60 48" aria-hidden="true"><path d="M5 13 Q28 8 55 11"/><path d="M20 12 Q21 28 15 41"/><path d="M38 12 Q37 30 45 40 Q48 42 51 38"/></svg>
+      <svg class="dd d4" viewBox="0 0 60 48" aria-hidden="true"><path d="M8 41 Q19 24 30 7 Q42 24 54 41 Q31 43 8 41"/><path d="M17 41 Q18 35 13 32"/></svg>
+      <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <div class="pg-notes" data-reveal>
         <div><b>Пробники после каждой темы</b><p>Прошли тему, решаем её задания из настоящих вариантов ОГЭ. Дальше пробник на блок тем, на целую часть и полный вариант на время, как на экзамене. Видно, какие задания уже приносят баллы, а какие пока нет. Результаты приходят родителям в отчёте за месяц.</p></div>
         <div><b>Начать можно с любого месяца</b><p>В мини-группе ребёнок попадает в группу своего уровня, а индивидуально начинаем ровно с пробелов ребёнка. Самое ценное для «пятёрки» идёт в конце пути, так что бросать на полдороге жалко.</p></div>
@@ -3542,7 +3563,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='63';
+window.APP_VER='64';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
