@@ -2549,11 +2549,11 @@ build();window.Rolik.start=startShow;
       <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <div class="txt2">
         <h1 class="h1" data-reveal>Платите за месяц. Смотрите на результат. <span class="w hl">Решаете<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path class="u1" d="M3 13 C 45 7, 95 6, 135 9 S 188 14, 197 7" stroke-width="5"/><path class="u2" d="M22 20 C 62 15, 112 14, 172 17" stroke-width="3"/></svg></span></h1>
-        <p class="p-lead" data-reveal>Один платёж в месяц, без оплаты за год вперёд и без доплат. Цену считаем открыто, как задачу в тетради.<span data-f="i"> Дни и время выбираете комфортные для себя.</span></p>
+        <p class="p-lead" data-reveal>Один платёж в месяц, без оплаты за год вперёд. Цену считаем открыто, как задачу в тетради.<span data-f="i"> Дни и время выбираете комфортные для себя.</span></p>
         <div class="moves" data-f="i" data-reveal><b>А если ребёнок не сможет прийти?</b><ul>
           <li>Предупредили нас за сутки или раньше&nbsp;— переносим урок.</li>
           <li>Позже&nbsp;— урок считается проведённым.</li>
-          <li>Случилось что-то серьёзное и перенести никак не выходит? Напишите, решим по-человечески.</li>
+          <li>Случилось что-то серьёзное и перенести никак не выходит? Напишите нам, решим по-человечески.</li>
         </ul></div>
       </div>
       <div class="calc" data-reveal>
@@ -3751,7 +3751,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='78';
+window.APP_VER='79';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
