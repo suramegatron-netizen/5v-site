@@ -898,6 +898,12 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .page[data-page="kak"] .sc-video .p-lead{grid-column:1;grid-row:3;margin-top:14px}
 .page[data-page="kak"] .sc-video .rolik{grid-column:2;grid-row:1/5;width:100%;margin:0!important}
 }
+/* v55: индивидуально — скруглённые квадраты (как окна видеозвонка), подписи на одной высоте, пунктир ровно посередине */
+.page[data-page="kak"] .table-c{transition:transform .7s var(--spring),opacity .4s,border-radius .5s ease}
+.page[data-page="kak"].ind .table-c{border-radius:26%}
+.duo .kid{border-radius:26%}
+.page[data-page="kak"].ind .table-c b{position:relative;top:5.8%}
+.duo .link{left:47%;width:5%}
 
 </style>
 
@@ -3408,7 +3414,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='54';
+window.APP_VER='55';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
