@@ -1804,15 +1804,15 @@ var DEBRIS=['x²','D = b² − 4ac','√','25 заданий','№ 12','ОГЭ',
 // Блоки: q — мысль родителя; hit/soft — ответ; a — фразы через |, строка с + добавляется к предыдущей (мысль из нескольких частей), *слово* — маркер; sc — что в этот момент происходит на экране
 var B=[
   {q:'А кто будет заниматься? Какой-нибудь студент?',hit:'НЕТ',scene:'pro',qp:'who',
-   a:['С ребёнком занимается *профи*.','Каждого преподавателя мы отбираем сами.','Кто не дотягивает до нашей планки, у нас *не работает*.']},
-  {q:'Ребёнок стеснительный, лишний раз не спросит',soft:'Здесь спросит )',scene:'duo',qp:'shy',words:true,
-   a:['На уроке только ученик и преподаватель, *без зрителей*.','Переспросить можно хоть пять раз, и это нормально.','Ребёнок перестаёт бояться ошибки и начинает *решать*.']},
-  {q:'У ребёнка свои пробелы. А программа одна на всех?',hit:'НЕТ',scene:'tower',qp:'holes',
-   a:['Программа *под ребёнка*.','Начинаем с его пробелов, а не с первой страницы учебника.','Пробники показывают, что ещё подтянуть.','Весь урок только про *вашего* ребёнка.']},
+   a:['С ребёнком занимается настоящий *профи*.','Каждый преподаватель проходит *тщательный отбор*.','Берём только тех, кто знает и понимает структуру ОГЭ и умеет объяснять спокойно и *доходчиво*.']},
+  {q:'Ребёнок стеснительный, лишний раз не спросит',soft:'У нас спросит )',scene:'duo',qp:'shy',words:true,
+   a:['На уроке только ученик и преподаватель, *без зрителей*.','Переспросить можно хоть десять раз, пока не станет *понятно*.','Ребёнок перестаёт бояться ошибки и начинает *решать*.']},
+  {q:'У ребёнка свои пробелы. А программа, наверное, одна для всех?',hit:'НЕТ',scene:'tower',qp:'holes',
+   a:['Программа составляется *индивидуально*, под ребёнка.','Начинаем с его пробелов, а не с первой страницы учебника.','Пробники показывают, что ещё подтянуть.','Весь урок только про *вашего* ребёнка.']},
   {q:'А если ребёнку не зайдёт, я просто выброшу деньги?',hit:'НЕТ',scary:true,scene:'pay',qp:'bin',
    a:['Первый урок *бесплатный*.','Если ребёнку понятно, спокойно и интересно, значит, занимаемся дальше.','Оплата *раз в месяц*, а не за год.','Не понравилось, просто не продлеваете.','!Вы платите только за *результат*, который видите.']},
-  {q:'Ребёнку объяснят один раз, а он так и не поймёт?',soft:'Поймёт )',scary:true,scene:'climb1',qp:'lost',words:true,
-   a:['Разбираем, пока ученик *не поймёт*.','Не зашло с первого раза? Объясним по-другому, на другом примере.','Преподаватель весь урок рядом и видит, где ребёнок застрял.','Дальше идём, только когда ученик решает *сам*.','@Да. Мы ведём за руку до экзамена.','^До победы!']}
+  {q:'Ребёнку математика неинтересна, домашку делать не будет',soft:'Это поправимо )',scary:true,scene:'zest',qp:'bored',words:true,
+   a:['Неинтересно обычно то, что *не получается*.','Начинаем с задач, которые ребёнку по силам, и он решает их сам.','Объясняем доходчиво, на понятных примерах.','Когда получается, появляется *азарт*, и домашка уже не каторга.','@Да. Мы ведём за руку до экзамена.','^До победы!']}
 ];
 var stage=document.getElementById('stage');
 var EMBED=(function(){try{return window.self!==window.top}catch(e){return true}})();if(EMBED)document.documentElement.classList.add('embed');var SILENT=EMBED&amp;&amp;window.name==='silent';if(SILENT)document.documentElement.classList.add('silent');var MBASE=EMBED?'rolik/':'';
@@ -1986,7 +1986,20 @@ var PICS={
     t.forEach(function(n,k){var x=20+(k%3)*166,y=30+Math.floor(k/3)*96;if(gap.indexOf(k)>=0)h+='<g class=&quot;el hl hl'+k+'&quot;><rect x=&quot;'+x+'&quot; y=&quot;'+y+'&quot; width=&quot;148&quot; height=&quot;78&quot; rx=&quot;16&quot; class=&quot;hole&quot;/>'+TX(x+74,y+48,'?','t24 mu','middle')+'</g>';else h+='<g class=&quot;el up tl'+k+'&quot;>'+R(x,y,148,78,16,'card')+TX(x+74,y+46,n,'t18','middle')+'</g>'});
     h+=G(260,350,-4,R(-170,-30,340,60,16,'ink')+TX(0,8,'Одна программа на всех','t20 wh','middle'),'el stamp');
     return PIC(h)},
-  // 5 вопрос: объяснили один раз, у ребёнка вопрос
+  // 5 вопрос: скучно — закрытый учебник, «zzz», серые формулы
+  bored:function(){var h='';[['x²',70,90],['√9',160,60],['π',390,70],['a+b',450,150],['%',60,200]].forEach(function(f,i){h+='<g class=&quot;el fm fm'+i+'&quot;>'+TX(f[1],f[2],f[0],'t30 mu','middle','font-size:40px;fill:#C9CDDA')+'</g>'});
+    h+='<g style=&quot;transform:translate(230px,300px)&quot;><g class=&quot;el up bkid&quot;>'+pin('ink')+'</g></g>';
+    h+=G(330,330,-8,R(-60,-22,120,44,8,'ink')+TX(0,8,'Алгебра','t18 wh','middle'),'el up book');
+    h+=G(300,200,0,TX(0,0,'z','t24 mu','middle')+TX(26,-26,'z','t30 mu','middle')+TX(58,-58,'Z','t30 mu','middle','font-size:40px'),'el zz');
+    return PIC(h)},
+  // 5 ответ: задачи ступеньками загораются, растёт «азарт», наверху флаг
+  zest:function(){var n=['№ 1','№ 3','№ 6','№ 9','№ 14'],h='';
+    n.forEach(function(t,k){var x=24+k*92,y=262-k*50;h+='<g class=&quot;el up zc zc'+k+'&quot;>'+R(x,y,84,64,14,'card')+TX(x+42,y+40,t,'t20','middle')+'<g class=&quot;el zk&quot;>'+'<circle cx=&quot;'+(x+76)+'&quot; cy=&quot;'+(y+6)+'&quot; r=&quot;14&quot; class=&quot;yel&quot;/>'+CHK(x+76,y+6,.8).replace('class=&quot;chk&quot;','class=&quot;chk on&quot;')+'</g></g>'});
+    h+=G(470,40,0,'<path class=&quot;ln thin&quot; d=&quot;M0 0V-34&quot;/><g class=&quot;wave&quot;><path d=&quot;M0 -34 H-70 L-60 -17 L-70 0 H0 Z&quot; class=&quot;yel&quot;/>'+TX(-62,-11,'ОГЭ','t18 ink')+'</g>','el flag');
+    h+='<g class=&quot;el gauge&quot;>'+TX(24,352,'азарт','t16 mu')+R(24,362,472,18,9,'pale')+'<rect x=&quot;24&quot; y=&quot;362&quot; width=&quot;472&quot; height=&quot;18&quot; rx=&quot;9&quot; class=&quot;yel zbar&quot; style=&quot;transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.04);transition:transform .9s cubic-bezier(.2,.8,.2,1)&quot;/></g>';
+    h+=sparks(440,40,7,70,40);
+    return PIC(h)},
+  // 5 вопрос (прежний): объяснили один раз, у ребёнка вопрос
   lost:function(){var h=G(0,0,0,R(20,30,330,220,22,'card')+TX(44,74,'Задание 9','t20')+R(44,90,282,2,1,'pale')+TX(185,150,'x² − 5x + 6 = 0','t30','middle')+R(44,184,200,12,6,'pale')+R(44,208,150,12,6,'pale'),'el up board');
     h+=G(250,286,-6,R(-74,-18,148,36,18,'yel')+TX(0,7,'один раз','t18 ink','middle'),'el once');
     h+='<g style=&quot;transform:translate(430px,300px)&quot;><g class=&quot;el up lkid&quot;>'+pin('ink')+'</g></g>';
@@ -2009,7 +2022,7 @@ var PICS={
     for(var c=0;c<7;c++){var x=7+c*74;h+='<g class=&quot;w2 el up&quot;>'+R(x,306,62,70,14,'cell')+TX(x+31,334,days[c],'t16 mu','middle')+((c===1||c===3)?CHK(x+31,360,1.1):'')+'</g>'}
     return PIC(h)},
   // 4. оплата: три строки и полоса месяцев
-  pay:function(){var rows=[['Первый урок','0 ₽',true],['Месяц, 8 уроков','16 000 ₽'],['Следующий месяц','решаете сами']];var h='';
+  pay:function(){var rows=[['Первый урок','0 ₽',true],['Урок, 60 минут','2 000 ₽'],['Следующий месяц','решаете сами']];var h='';
     rows.forEach(function(r,i){var y=22+i*96;h+='<g class=&quot;el up row'+i+'&quot;>'+R(0,y,520,76,20,'card')+TX(26,y+47,r[0],'t20')+TX(r[2]?392:494,y+47,r[1],'t24','end')+(r[2]?G(452,y+38,0,R(-46,-15,92,30,15,'yel')+TX(0,6,'бесплатно','t16 ink','middle','font-size:14px'),'el chip'):'')+'</g>'});
     h+='<g class=&quot;months el up&quot;>';for(var i=0;i<8;i++){var x=i*65;h+='<g class=&quot;mo m'+i+'&quot;>'+R(x,318,57,56,14,'cell')+TX(x+28,342,MONTHS[i],'t16 mu','middle')+CHK(x+28,360,.9)+'</g>'}h+='</g>';
     return PIC(h)},
@@ -2045,6 +2058,7 @@ var QP={
   who:function(){scene('who');setTimeout(function(){on('.badge')},60);setTimeout(function(){on('.av')},500);setTimeout(function(){seq(['.wl0','.wl1','.wl2'],140)},800);setTimeout(function(){on('.qm')},1700)},
   shy:function(){scene('shy');setTimeout(function(){on('.skid')},60);setTimeout(function(){seq(['.vw0 .el','.vw1 .el','.vw2 .el','.vw3 .el'],140)},400);setTimeout(function(){on('.bub')},1100);setTimeout(function(){off('.bub')},2500)},
   holes:function(){scene('holes');setTimeout(function(){seq(['.tl0','.tl2','.tl3','.tl4','.tl7','.tl8'],110)},60);setTimeout(function(){on('.hl')},800);setTimeout(function(){on('.stamp')},1800)},
+  bored:function(){scene('bored');setTimeout(function(){seq(['.fm0','.fm1','.fm2','.fm3','.fm4'],120)},60);setTimeout(function(){on('.bkid');on('.book')},500);setTimeout(function(){on('.zz')},1400)},
   lost:function(){scene('lost');setTimeout(function(){on('.board')},60);setTimeout(function(){on('.lkid')},500);setTimeout(function(){on('.once')},1000);setTimeout(function(){on('.lq')},1700)},
   test:function(){scene('test');setTimeout(function(){on('.sheet')},60);setTimeout(function(){seq(['.ln0','.ln1','.ln2','.ln3','.ln4','.ln5','.ln6','.ln7'],90)},300);setTimeout(function(){on('.two')},1300);setTimeout(function(){on('.leaf')},1900);setTimeout(function(){on('.bellg');on('.leaf .q')},2500)},
   quit:function(){scene('quit');setTimeout(function(){seq(['.nb0','.nb1','.nb2'],200)},60);
@@ -2059,6 +2073,12 @@ var SC={
   pro:[function(){scene('pro');setTimeout(function(){on('.funnel');seq(['.cd0>.el','.cd1>.el','.cd2>.g','.cd3>.el','.cd4>.el','.cd5>.el'],120)},250)},
     function(){[0,1,3,4,5].forEach(function(i,k){setTimeout(function(){off('.cd'+i+'>.el')},k*140)});setTimeout(function(){on('.cd2 .gold');off('.cd2 .g');move('.cd2',[[228,110],[260,210],[260,330]],1300)},800)},
     function(){on('.chip');on('.spark');owlDo('nod',1100)}],
+  zest:[function(){scene('zest');setTimeout(function(){on('.gauge');seq(['.zc0','.zc1','.zc2','.zc3','.zc4'],120)},250)},
+    function(){var b=$('.zbar');on('.zc0 .zk');if(b)b.style.transform='scaleX(.18)';setTimeout(function(){on('.zc1 .zk');if(b)b.style.transform='scaleX(.34)'},700)},
+    function(){on('.zc2 .zk');var b=$('.zbar');if(b)b.style.transform='scaleX(.52)'},
+    function(){var b=$('.zbar');on('.zc3 .zk');if(b)b.style.transform='scaleX(.76)';setTimeout(function(){on('.zc4 .zk');if(b)b.style.transform='scaleX(1)'},700);setTimeout(function(){on('.flag')},1200)},
+    function(){on('.spark')},
+    function(){$$('.zc').forEach(function(e,i){setTimeout(function(){e.classList.add('hop');setTimeout(function(){e.classList.remove('hop')},600)},i*90)});owlDo('nod',1100)}],
   duo:[function(){scene('duo');setTimeout(function(){on('.tbl');on('.dtea');on('.dkid')},250)},
     function(){seq(['.qq0','.qq1','.qq2','.qq3','.qq4'],420)},
     function(){off('.qq0');off('.qq1');off('.qq2');off('.qq3');off('.qq4');setTimeout(function(){on('.dok');on('.spark')},300);owlDo('nod',1100)}],
@@ -3388,7 +3408,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='53';
+window.APP_VER='54';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
