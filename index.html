@@ -891,6 +891,13 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 @keyframes kwrite{0%,46%,100%{transform:none}8%{transform:translate(-2px,.8px)}16%{transform:translate(-.4px,-.4px)}24%{transform:translate(-2.6px,.6px)}32%{transform:translate(-.8px,-.2px)}40%{transform:translate(-3px,.9px)}}
 @media (prefers-reduced-motion:reduce){.kidf .keyes,.kidf .kpen{animation:none}.kidf .khead{transition:none}}
 @media (min-width:960px){.page[data-page="kak"] .sc-video .rolik{width:min(100%,calc((100svh - 150px)*16/9));margin-left:auto;margin-right:auto}}
+/* v52: на широком экране заголовок слева, ролик справа — блок целиком помещается в экран */
+@media (min-width:1200px){
+.page[data-page="kak"] .sc-video .sc-in{display:grid;grid-template-columns:minmax(220px,300px) 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:48px}
+.page[data-page="kak"] .sc-video .h2{grid-column:1;grid-row:2;margin:0}
+.page[data-page="kak"] .sc-video .p-lead{grid-column:1;grid-row:3;margin-top:14px}
+.page[data-page="kak"] .sc-video .rolik{grid-column:2;grid-row:1/5;width:100%;margin:0!important}
+}
 
 </style>
 
@@ -2808,7 +2815,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='51';
+window.APP_VER='52';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
