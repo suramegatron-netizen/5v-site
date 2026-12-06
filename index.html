@@ -2525,7 +2525,7 @@ build();window.Rolik.start=startShow;
       <div class="lvl" data-reveal>
         <div class="lvl-l">
           <h2 class="h2">Где ребёнок сейчас</h2>
-          <p class="p-lead">Прикиньте грубо: сколько заданий первой части ребёнок решает уверенно? Потяните ползунок. Точный уровень узнаем на пробном уроке.</p>
+          <p class="p-lead">Прикиньте грубо: сколько заданий первой части ребёнок уже решает уверенно? Потяните ползунок. Точный уровень узнаем на пробном уроке.</p>
           <p class="note">Считаем по баллу за задание. Для любой положительной оценки ещё нужно минимум два балла по геометрии.</p>
         </div>
         <div class="lvl-r">
@@ -3798,7 +3798,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='89';
+window.APP_VER='90';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
