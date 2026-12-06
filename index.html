@@ -999,6 +999,9 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 /* v67: «Цены» шире «Цена» — пункты закреплённого меню не переносим */
 @media (min-width:960px){.stick .links a{white-space:nowrap;padding:13px 12px}.stick .logo{flex:none}}
 
+/* v68: формулы на внутренних страницах такие же бледные, как на главной */
+.sky .dd.on,.sc-video .dd.on{opacity:.09}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -3461,10 +3464,23 @@ build();window.Rolik.start=startShow;
     function set(f){pg.classList.toggle('ind',f==='ind');[].forEach.call(bs,function(b){b.setAttribute('aria-pressed',b.dataset.fmt===f?'true':'false')});try{sessionStorage.setItem('5v-fmt',f)}catch(e){}}
     [].forEach.call(bs,function(b){b.addEventListener('click',function(){set(b.dataset.fmt)})});
     var f0='grp';try{f0=sessionStorage.getItem('5v-fmt')||'grp'}catch(e){}set(f0);})();
-  [].forEach.call(document.querySelectorAll('.page .sky'),function(sky){
+  /* v68: фон внутренних страниц как на главной: запускаем, только когда секцию видно (иначе он думает, что он на телефоне),
+     значки облетают текст и крупные блоки */
+  (function(){
+    var BOX='.fmt,.seats,.rolik,.tl,.stops,.grades,.lvl,.sum,.lead-form,.steps4 .num,.kit li,.inc li,.why-list li,.zsteps li,.t-card,.disc';
+    var TXT='h1,h2,p,dt,dd,label,li>b,li>small,li>em,li>span,'+BOX;
+    var skies=[].slice.call(document.querySelectorAll('.page .sky'));
+    function boot(){skies=skies.filter(function(sky){
+      if(!window.Flyers||reduce)return false;
+      if(!(sky.offsetHeight>0&&sky.clientWidth>0))return true;
+      [].forEach.call(sky.querySelectorAll(BOX),function(el){el.setAttribute('data-avoid','box')});
       var ds=(sky.dataset.sky||'3,3').split(',');
-      if(window.Flyers&&!reduce) Flyers(sky,function(){var r=sky.getBoundingClientRect();return sky.offsetHeight>0&&r.bottom>0&&r.top<innerHeight},{scale:1,spheres:+ds[0]||3,marks:+ds[1]||3,avoid:''});
-    });
+      Flyers(sky,function(){var r=sky.getBoundingClientRect();return sky.offsetHeight>0&&r.bottom>0&&r.top<innerHeight},{scale:1.25,spheres:+ds[0]||3,marks:+ds[1]||3,avoid:TXT});
+      return false})}
+    boot();
+    if(window.MutationObserver)new MutationObserver(function(){requestAnimationFrame(boot)}).observe(document.body,{attributes:true,attributeFilter:['data-page']});
+    addEventListener('resize',boot);
+  })();
   })();
 
   /* старт */
@@ -3565,7 +3581,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='67';
+window.APP_VER='68';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
