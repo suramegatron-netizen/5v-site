@@ -1114,26 +1114,27 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .pills.how .mi svg{width:22px;height:22px;display:block}
 .pills.how .mi .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .pills.how em{font-style:normal}
-.mpick{position:absolute;left:0;top:calc(100% + 10px);z-index:20;display:grid;gap:10px;pointer-events:none}
+.mpick{position:absolute;left:0;top:0;z-index:20;display:grid;gap:10px;justify-items:start;pointer-events:none}
 .mpick[hidden]{display:none}
 .mpick button{pointer-events:auto;display:flex;align-items:center;gap:10px;height:50px;padding:0 20px 0 12px;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font:800 15px/1 var(--sans);cursor:pointer;
   box-shadow:0 14px 30px -12px rgba(15,30,69,.35),0 0 0 1px rgba(15,30,69,.06);transition:transform .35s var(--spring),box-shadow .25s;white-space:nowrap}
 .mpick button i{width:28px;height:28px;display:block;flex:none}
 .mpick button i svg{width:28px;height:28px;display:block}
-.mpick button:nth-child(1){margin-left:0}
+.mpick button:nth-child(1){margin-left:30px}
 .mpick button:nth-child(2){margin-left:22px}
-.mpick button:nth-child(3){margin-left:30px}
+.mpick button:nth-child(3){margin-left:0}
 .mpick button:hover{transform:translateX(4px)}
 .mpick button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .mpick button.on{box-shadow:0 0 0 2px var(--ink),0 14px 30px -12px rgba(15,30,69,.35)}
 .mpick.open button{animation:mpIn .55s var(--spring) both}
 .mpick.open button:nth-child(2){animation-delay:.06s}
-.mpick.open button:nth-child(3){animation-delay:.12s}
-@keyframes mpIn{from{opacity:0;transform:translate(-14px,-26px) scale(.6)}to{opacity:1;transform:none}}
+.mpick.open button:nth-child(1){animation-delay:.12s}
+@keyframes mpIn{from{opacity:0;transform:translate(-14px,26px) scale(.6)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.mpick.open button{animation:none}}
 .f-body>*{transition:opacity .3s}
 .f-body.mp-open>*:not(.how-f){opacity:.15;pointer-events:none}
-.f-body.mp-open .pills.how>label:not(.msg){opacity:.15;pointer-events:none;transition:opacity .3s}
+.f-body.mp-open .pills.how>label:not(.msg),.f-body.mp-open .how-f legend{opacity:.15;pointer-events:none;transition:opacity .3s}
+.how-f legend{transition:opacity .3s}
 
 </style>
 
@@ -3604,7 +3605,7 @@ build();window.Rolik.start=startShow;
     /* как связаться: подсказка в поле меняется */
     /* мессенджер на выбор: по нажатию вылетают Telegram, WhatsApp, MAX */
     var mIn=form.querySelector('#f-how-msg'),mLab=mIn&&mIn.parentNode,mp=form.querySelector('#f-mpick'),mApp=form.querySelector('#f-app'),MI=mLab?mLab.querySelector('.mi').innerHTML:'';
-    function mOpen(){mp.style.top=(mLab.offsetTop+mLab.offsetHeight+12)+'px';fb.classList.add('mp-open');mp.hidden=false;mp.classList.remove('open');void mp.offsetWidth;mp.classList.add('open');mIn.setAttribute('aria-expanded','true')}
+    function mOpen(){fb.classList.add('mp-open');mp.hidden=false;mp.style.top=(mLab.offsetTop-mp.offsetHeight-12)+'px';mp.classList.remove('open');void mp.offsetWidth;mp.classList.add('open');mIn.setAttribute('aria-expanded','true')}
     function mClose(){fb.classList.remove('mp-open');mp.hidden=true;mp.classList.remove('open');mIn.setAttribute('aria-expanded','false')}
     function setHow(){if(!mLab)return;var b=mApp.value&&mp.querySelector('[data-app="'+mApp.value+'"]');
       mLab.querySelector('em').textContent='Написать в '+(b?b.dataset.name:'мессенджер');
@@ -3854,7 +3855,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='105';
+window.APP_VER='106';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
