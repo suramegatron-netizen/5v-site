@@ -2657,8 +2657,7 @@ build();window.Rolik.start=startShow;
       <svg class="dd d5" viewBox="0 0 60 48" aria-hidden="true"><path d="M7 40 Q30 41 56 40"/><path d="M31 46 Q30 25 31 3"/><path d="M17 7 Q31 66 45 7"/></svg>
       <h2 class="h2" data-reveal>Вопросы, которые задают перед оплатой</h2>
       <dl class="qa">
-        <div data-reveal data-f="g"><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за следующий месяц занятий. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
-        <div data-reveal data-f="i"><dt>Когда и как платить?</dt><dd>Раз в месяц, вперёд, за уроки, которые выбрали на месяц. Напомним за несколько дней. Оплата онлайн, без походов в банк.</dd></div>
+        <div data-reveal><dt>Когда и как проходит оплата?</dt><dd>Раз в месяц, в первых числах. Никуда ходить и ничего искать не нужно: мы сами пришлём ссылку на оплату в любой удобный для вас мессенджер или на почту. Далее всего пара нажатий: картой или через СБП.</dd></div>
         <div data-reveal><dt>За пробный урок платить нужно?</dt><dd>Нет. Пробный урок бесплатный, и после него вы ничего не должны.</dd></div>
         <div data-reveal data-f="g"><dt>Ребёнок пропустил урок?</dt><dd>Ничего страшного: запись урока сохранится, домашка та же, а вопросы преподаватель разберёт в чате.</dd></div>
         <div data-reveal data-f="i"><dt>Заболел?</dt><dd>Предупредите нас за сутки, и урок перенесём. Заболел внезапно? Напишите, решим по-человечески.</dd></div>
@@ -3798,7 +3797,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='90';
+window.APP_VER='91';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
