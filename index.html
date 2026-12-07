@@ -1145,6 +1145,12 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .lead-form .ferr{color:var(--danger,#D64545)!important}
 .fld input.bad:not([type=radio]),.fld input.bad:not([type=radio]):focus{box-shadow:inset 0 0 0 2px var(--danger,#D64545)}
 
+/* v112: варианты в анкете тоньше (были 800 — жирнее вопросов), выбранный чуть жирнее */
+.pills span{font-weight:600}
+.pills input:checked+span{font-weight:700}
+/* v112: на узком экране надпись большой кнопки анкеты переносится, стрелка не пропадает */
+@media (max-width:959px){.lead-form .btn-big{white-space:normal;height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;text-align:left;line-height:1.2;gap:12px}.lead-form .btn-big .dot{flex:none}}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -3872,7 +3878,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='111';
+window.APP_VER='112';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
