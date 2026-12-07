@@ -3900,16 +3900,19 @@ window.APP_VER='111';
 .page[data-page="zapis"] .zsteps li.y .pt{background:#fff!important}
 .page[data-page="zapis"] .zsteps li:not(.y) .pt{background:var(--yellow-500)!important}
 .page[data-page="zapis"] .form-wrap .sphere{opacity:0!important}
-.page[data-page="zapis"] .lead-form{background:var(--surface)!important;box-shadow:0 0 0 1px rgba(15,30,69,.06),0 2px 22px rgba(15,30,69,.08),0 10px 24px -14px rgba(15,30,69,.28)}
-@media (max-width:959px){.page[data-page="zapis"] .lead-form{box-shadow:0 0 0 1px rgba(15,30,69,.06)}}
+.page[data-page="zapis"] .lead-form{background:var(--surface)!important;outline:1px solid rgba(15,30,69,.07);outline-offset:-1px;box-shadow:0 2px 22px rgba(15,30,69,.08),0 10px 24px -14px rgba(15,30,69,.28)}
+@media (min-width:960px){.page[data-page="zapis"] .form-wrap{overflow:clip;overflow-clip-margin:32px}}
+@media (max-width:959px){.page[data-page="zapis"] .lead-form{box-shadow:0 0 0 1px rgba(15,30,69,.06);outline:none}}
 .page[data-page="zapis"] .p-lead,.page[data-page="zapis"] .zsteps p{color:var(--ink)!important}
 .page[data-page="zapis"] .zsteps::before{border-left-color:rgba(15,30,69,.4)}
 </style><script>(function(){
 function box(el,root){var x=0,y=0,e=el;while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{l:x,t:y,r:x+el.offsetWidth,b:y+el.offsetHeight}}
 function fit(){var sh=document.querySelector('.page[data-page="zapis"] .sheet');if(!sh||!sh.offsetWidth)return;
  var d=sh.querySelector(':scope>.yb');if(!d){d=document.createElement('div');d.className='yb';sh.insertBefore(d,sh.firstChild)}
- var l=box(sh.querySelector('.p-lead'),sh),z=box(sh.querySelector('.zsteps'),sh),f=box(sh.querySelector('.lead-form'),sh),side=f.l>l.r;
- var W=side?f.l-40:sh.offsetWidth,H=z.b+(side?56:40);
+ var pl=sh.querySelector('.p-lead'),zs=sh.querySelector('.zsteps');pl.style.maxWidth='';zs.style.maxWidth='';
+ var l=box(pl,sh),f=box(sh.querySelector('.lead-form'),sh),side=f.l>l.l+200;
+ var W=side?f.l-40:sh.offsetWidth;if(side){pl.style.maxWidth=Math.max(240,W-l.l-36)+'px';var zm=Math.max(240,W-l.l-56),zc=parseFloat(getComputedStyle(zs).maxWidth);zs.style.maxWidth=(zc&&zc<zm?zc:zm)+'px'}
+ var z=box(sh.querySelector('.zsteps'),sh),H=z.b+(side?56:40);
  d.style.width=W+'px';d.style.height=H+'px';if(!d.classList.contains('ok')){d.classList.add('ok');play(d)}}
 function play(d){d=d||document.querySelector('.page[data-page="zapis"] .yb');if(!d)return;d.classList.remove('in');void d.offsetWidth;d.classList.add('in')}
 var t;function later(){clearTimeout(t);t=setTimeout(fit,60)}
