@@ -1151,6 +1151,10 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 /* v112: на узком экране надпись большой кнопки анкеты переносится, стрелка не пропадает */
 @media (max-width:959px){.lead-form .btn-big{white-space:normal;height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;text-align:left;line-height:1.2;gap:12px}.lead-form .btn-big .dot{flex:none}}
 
+/* v113: пунктир «Запись» идёт от точки к точке и заканчивается на последней */
+.zsteps::before{content:none}
+.zsteps li:not(:last-child)::before{content:"";position:absolute;left:-19px;top:12px;bottom:-28px;border-left:3px dotted #C9CDDA}
+
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -3878,7 +3882,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='112';
+window.APP_VER='113';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
