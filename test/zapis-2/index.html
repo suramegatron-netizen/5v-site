@@ -1145,9 +1145,6 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .lead-form .ferr{color:var(--danger,#D64545)!important}
 .fld input.bad:not([type=radio]),.fld input.bad:not([type=radio]):focus{box-shadow:inset 0 0 0 2px var(--danger,#D64545)}
 
-/* v110: край листа виден и сверху: тонкий контур + мягкая тень вокруг */
-.sheet,.scene,.sys-card{box-shadow:0 0 0 1px rgba(15,30,69,.06),0 2px 22px rgba(15,30,69,.08),var(--shadow-canvas)}
-
 </style>
 
 <section class="hero" data-step="4" style="--p:1">
@@ -3875,7 +3872,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='110';
+window.APP_VER='111';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
@@ -3903,7 +3900,7 @@ window.APP_VER='110';
 .page[data-page="zapis"] .zsteps li.y .pt{background:#fff!important}
 .page[data-page="zapis"] .zsteps li:not(.y) .pt{background:var(--yellow-500)!important}
 .page[data-page="zapis"] .form-wrap .sphere{opacity:0!important}
-.page[data-page="zapis"] .lead-form{background:var(--surface)!important;box-shadow:0 10px 24px -14px rgba(15,30,69,.28)}
+.page[data-page="zapis"] .lead-form{background:var(--surface)!important;box-shadow:0 0 0 1px rgba(15,30,69,.06),0 2px 22px rgba(15,30,69,.08),0 10px 24px -14px rgba(15,30,69,.28)}
 @media (max-width:959px){.page[data-page="zapis"] .lead-form{box-shadow:0 0 0 1px rgba(15,30,69,.06)}}
 .page[data-page="zapis"] .p-lead,.page[data-page="zapis"] .zsteps p{color:var(--ink)!important}
 .page[data-page="zapis"] .zsteps::before{border-left-color:rgba(15,30,69,.4)}
