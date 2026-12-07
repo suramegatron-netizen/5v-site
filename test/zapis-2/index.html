@@ -3812,26 +3812,32 @@ window.APP_VER='102';
 <style id="ztest">
 .page[data-page="zapis"] .sheet{position:relative;isolation:isolate}
 .page[data-page="zapis"] .sheet>*:not(.yb){position:relative;z-index:2}
-.page[data-page="zapis"] .yb{position:absolute;left:0;top:0;z-index:1;pointer-events:none;background:linear-gradient(160deg,var(--yellow-300),var(--yellow-500) 40%,var(--yellow-600));
+.page[data-page="zapis"] .yb{position:absolute;left:0;top:0;z-index:1;pointer-events:none;visibility:hidden;
+ background:linear-gradient(160deg,var(--yellow-300),var(--yellow-500) 40%,var(--yellow-600));
  border-radius:var(--r-xl,40px);border-top-right-radius:300px 220px;border-bottom-right-radius:26% 42%}
-.page[data-page="zapis"] .sheet.v3>.yb{border-top-right-radius:520px 420px}
-@media (max-width:959px){.page[data-page="zapis"] .yb{border-bottom-right-radius:40% 18%!important;border-top-right-radius:40px!important}}
+.page[data-page="zapis"] .yb.ok{visibility:visible}
+.page[data-page="zapis"] .yb.in{animation:ybIn 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes ybIn{from{clip-path:circle(0% at 0 0)}to{clip-path:circle(160% at 0 0)}}
+@media (max-width:959px){.page[data-page="zapis"] .yb{border-top-right-radius:40px;border-bottom-right-radius:40% 18%}}
+@media (prefers-reduced-motion:reduce){.page[data-page="zapis"] .yb.in{animation:none}}
+.page[data-page="zapis"] .zsteps li.y .pt{background:var(--ink)!important}
 .page[data-page="zapis"] .form-wrap .sphere{opacity:0!important}
 .page[data-page="zapis"] .lead-form{background:var(--surface)!important;box-shadow:0 10px 24px -14px rgba(15,30,69,.28)}
 @media (max-width:959px){.page[data-page="zapis"] .lead-form{box-shadow:0 0 0 1px rgba(15,30,69,.06)}}
-.page[data-page="zapis"] .zsteps p{color:rgba(15,30,69,.82)}
-.page[data-page="zapis"] .zsteps::before{border-left-color:rgba(15,30,69,.35)}
-</style><script>(function(){var V='2';
-function fit(){var sh=document.querySelector('.page[data-page="zapis"] .sheet');if(!sh||sh.closest('[hidden]'))return;
- var d=sh.querySelector(':scope>.yb');if(!d){d=document.createElement('div');d.className='yb';sh.insertBefore(d,sh.firstChild);sh.classList.add('v'+V)}
- var s=sh.getBoundingClientRect(),q=function(x){return sh.querySelector(x).getBoundingClientRect()};
- var l=q('.p-lead'),z=q('.zsteps'),f=q('.lead-form'),side=f.left>l.right,ph=!side,W,H;
- if(V==='2'){W=side?f.left-40-s.left:s.width;H=z.bottom+(ph?40:56)-s.top}
- else{W=side?f.left+110-s.left:s.width;H=side?z.bottom+90-s.top:f.top+90-s.top}
- d.style.width=W+'px';d.style.height=H+'px'}
-var t;function later(){clearTimeout(t);t=setTimeout(fit,120)}
-addEventListener('resize',later);addEventListener('hashchange',function(){setTimeout(fit,50);setTimeout(fit,900)});
-document.addEventListener('click',function(){setTimeout(fit,60);setTimeout(fit,900)});
-if(window.ResizeObserver){var ro=new ResizeObserver(later);var w=function(){var sh=document.querySelector('.page[data-page="zapis"] .sheet');if(sh)ro.observe(sh)};w()}
-setTimeout(fit,100);setTimeout(fit,1200);setInterval(fit,1500);
-if(!location.hash)location.hash='#zapis';})();</script></body></html>
+.page[data-page="zapis"] .p-lead,.page[data-page="zapis"] .zsteps p{color:var(--ink)!important}
+.page[data-page="zapis"] .zsteps::before{border-left-color:rgba(15,30,69,.4)}
+</style><script>(function(){
+function box(el,root){var x=0,y=0,e=el;while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{l:x,t:y,r:x+el.offsetWidth,b:y+el.offsetHeight}}
+function fit(){var sh=document.querySelector('.page[data-page="zapis"] .sheet');if(!sh||!sh.offsetWidth)return;
+ var d=sh.querySelector(':scope>.yb');if(!d){d=document.createElement('div');d.className='yb';sh.insertBefore(d,sh.firstChild)}
+ var l=box(sh.querySelector('.p-lead'),sh),z=box(sh.querySelector('.zsteps'),sh),f=box(sh.querySelector('.lead-form'),sh),side=f.l>l.r;
+ var W=side?f.l-40:sh.offsetWidth,H=z.b+(side?56:40);
+ d.style.width=W+'px';d.style.height=H+'px';if(!d.classList.contains('ok')){d.classList.add('ok');play(d)}}
+function play(d){d=d||document.querySelector('.page[data-page="zapis"] .yb');if(!d)return;d.classList.remove('in');void d.offsetWidth;d.classList.add('in')}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,60)}
+addEventListener('resize',later);addEventListener('hashchange',function(){setTimeout(fit,0);setTimeout(fit,300);if(location.hash==='#zapis')setTimeout(function(){play()},50)});
+document.addEventListener('click',function(){setTimeout(fit,0);setTimeout(fit,300)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+if(window.ResizeObserver){var sh=document.querySelector('.page[data-page="zapis"] .sheet');if(sh)new ResizeObserver(later).observe(sh)}
+if(!location.hash)history.replaceState(null,'','#zapis');
+fit();setTimeout(fit,0);})();</script></body></html>
