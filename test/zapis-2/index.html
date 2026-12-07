@@ -593,7 +593,7 @@ html:not(.js) .hint{display:none}
 .fld input:not([type=radio]){height:54px;border:0;border-radius:var(--r-s);background:var(--surface);padding:0 16px;font:500 16px/1 var(--sans);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--hairline);transition:box-shadow .2s}
 .fld input::placeholder{color:#8A91A8}
 .fld input:not([type=radio]):focus{outline:0;box-shadow:inset 0 0 0 2px var(--ink)}
-.fld input.bad{box-shadow:inset 0 0 0 2px var(--danger)}
+.fld input.bad{box-shadow:inset 0 0 0 2px var(--danger,#D64545)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills label{position:relative;cursor:pointer}
 .pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -601,7 +601,7 @@ html:not(.js) .hint{display:none}
 .pills input:checked+span{background:var(--yellow-500);box-shadow:var(--shadow-yellow);transform:scale(1.06)}
 .pills input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .marks span{min-width:52px;padding:0;font-size:18px}
-.err{color:var(--danger);font:600 14px/1.4 var(--sans)}
+.err{color:var(--danger,#D64545);font:600 14px/1.4 var(--sans)}
 .btn-big{height:60px;justify-content:space-between;padding:0 8px 0 24px;border:0;cursor:pointer;width:100%}
 .btn-white{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--hairline);border:0;cursor:pointer;padding:0 22px}
 .f-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-block:24px}
@@ -1135,6 +1135,15 @@ body:is([data-page="home"],[data-page="zapis"]) .sbar,body.over-video .sbar{tran
 .f-body.mp-open>*:not(.how-f){opacity:.15;pointer-events:none}
 .f-body.mp-open .pills.how>label:not(.msg),.f-body.mp-open .how-f legend{opacity:.15;pointer-events:none;transition:opacity .3s}
 .how-f legend{transition:opacity .3s}
+
+/* v108: подсказка под конкретным полем, где ошибка */
+.ferr{display:block;font:600 13px/1.35 var(--sans);font-style:normal;color:var(--danger,#D64545);margin-top:2px}
+.ferr[hidden]{display:none}
+.ferr:not([hidden]){animation:ferrIn .35s var(--spring) both}
+@keyframes ferrIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.how-f.bad .msg span{box-shadow:0 0 0 2px var(--danger,#D64545)}
+.lead-form .ferr{color:var(--danger,#D64545)!important}
+.fld input.bad:not([type=radio]),.fld input.bad:not([type=radio]):focus{box-shadow:inset 0 0 0 2px var(--danger,#D64545)}
 
 </style>
 
@@ -2727,9 +2736,9 @@ build();window.Rolik.start=startShow;
       <form class="lead-form" id="lead-form" novalidate data-reveal>
         <span class="f-owl" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g class="ob"><path d="M33 46 L30 16 L52 34 Z" fill="#0F1E45"/><path d="M87 46 L90 16 L68 34 Z" fill="#0F1E45"/><rect x="28" y="28" width="64" height="80" rx="30" fill="#0F1E45"/><rect x="34" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><rect x="62" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><path d="M58 53 H62" stroke="#FFD028" stroke-width="4"/><g class="op"><circle cx="47" cy="56" r="5" fill="#0F1E45"/><circle cx="73" cy="56" r="5" fill="#0F1E45"/></g><g class="lids"><rect x="36" y="46" width="20" height="0" rx="3" fill="#0F1E45"/><rect x="64" y="46" width="20" height="0" rx="3" fill="#0F1E45"/></g><path d="M55 70 H65 L60 79 Z" fill="#FFD028"/><path d="M46 88 L53 93 L60 88 L67 93 L74 88" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M46 96 L53 101 L60 96 L67 101 L74 96" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/></g></svg></span>
         <div class="f-body">
-          <label class="fld"><span>Как вас зовут</span><input id="f-name" name="name" autocomplete="name" placeholder="Имя" required></label>
-          <label class="fld"><span id="f-contact-l">Телефон</span><input id="f-contact" name="contact" type="text" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" maxlength="34" required></label>
-          <fieldset class="fld how-f"><legend>Как удобнее связаться</legend><div class="pills how" role="radiogroup"><label class="msg"><input type="radio" name="how" value="msg" id="f-how-msg" checked aria-haspopup="true" aria-controls="f-mpick"><span><i class="mi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></i><em>Написать в мессенджер</em></span></label><label><input type="radio" name="how" value="call" id="f-how-call"><span>Позвонить</span></label><input type="hidden" name="app" id="f-app" value=""><div class="mpick" id="f-mpick" role="group" aria-label="Мессенджер" hidden><button type="button" data-app="tg" data-name="Telegram"><i><svg viewBox="0 0 24 24"><defs><linearGradient id="gtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37BBFE"/><stop offset="1" stop-color="#1D93D2"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#gtg)"/><path fill="#fff" d="M5.4 11.7l11.3-4.4c.5-.2 1 .1.8 1l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9z"/></svg></i>Telegram</button><button type="button" data-app="wa" data-name="WhatsApp"><i><svg viewBox="0 0 24 24"><defs><linearGradient id="gwa" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#20B038"/><stop offset="1" stop-color="#60D66A"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#gwa)"/><path transform="translate(5.1 4.9) scale(.58)" fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></i>WhatsApp</button><button type="button" data-app="max" data-name="MAX"><i><svg viewBox="0 0 24 24"><defs><linearGradient id="gmx" gradientUnits="userSpaceOnUse" x1="2" y1="22" x2="24" y2="6"><stop offset="0" stop-color="#5BB0D8"/><stop offset=".45" stop-color="#1F56C8"/><stop offset="1" stop-color="#6B3FB2"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#gmx)"/><path fill="#fff" d="M12.6 5.2a6.3 6.3 0 1 1-3.5 11.55c-.7.5-1.6.75-2.5.6.6-.7.85-1.5.8-2.35A6.3 6.3 0 0 1 12.6 5.2z"/><circle cx="12.65" cy="11.5" r="3.5" fill="url(#gmx)"/><path fill="url(#gmx)" d="M10.2 13.4l-.75 1.35 1.6-.55z"/></svg></i>MAX</button></div></div></fieldset>
+          <label class="fld"><span>Как вас зовут</span><input id="f-name" name="name" autocomplete="name" placeholder="Имя" required><em class="ferr" id="e-name" hidden></em></label>
+          <label class="fld"><span id="f-contact-l">Телефон</span><input id="f-contact" name="contact" type="text" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" maxlength="34" required><em class="ferr" id="e-contact" hidden></em></label>
+          <fieldset class="fld how-f"><legend>Как удобнее связаться</legend><div class="pills how" role="radiogroup"><label class="msg"><input type="radio" name="how" value="msg" id="f-how-msg" checked aria-haspopup="true" aria-controls="f-mpick"><span><i class="mi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></i><em>Написать в мессенджер</em></span></label><label><input type="radio" name="how" value="call" id="f-how-call"><span>Позвонить</span></label><input type="hidden" name="app" id="f-app" value=""><div class="mpick" id="f-mpick" role="group" aria-label="Мессенджер" hidden><button type="button" data-app="tg" data-name="Telegram"><i><svg viewBox="0 0 24 24"><defs><linearGradient id="gtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37BBFE"/><stop offset="1" stop-color="#1D93D2"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#gtg)"/><path fill="#fff" d="M5.4 11.7l11.3-4.4c.5-.2 1 .1.8 1l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9z"/></svg></i>Telegram</button><button type="button" data-app="wa" data-name="WhatsApp"><i><svg viewBox="0 0 24 24"><defs><linearGradient id="gwa" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#20B038"/><stop offset="1" stop-color="#60D66A"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#gwa)"/><path transform="translate(5.1 4.9) scale(.58)" fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></i>WhatsApp</button><button type="button" data-app="max" data-name="MAX"><i><svg viewBox="0 0 24 24"><defs><linearGradient id="gmx" gradientUnits="userSpaceOnUse" x1="2" y1="22" x2="24" y2="6"><stop offset="0" stop-color="#5BB0D8"/><stop offset=".45" stop-color="#1F56C8"/><stop offset="1" stop-color="#6B3FB2"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#gmx)"/><path fill="#fff" d="M12.6 5.2a6.3 6.3 0 1 1-3.5 11.55c-.7.5-1.6.75-2.5.6.6-.7.85-1.5.8-2.35A6.3 6.3 0 0 1 12.6 5.2z"/><circle cx="12.65" cy="11.5" r="3.5" fill="url(#gmx)"/><path fill="url(#gmx)" d="M10.2 13.4l-.75 1.35 1.6-.55z"/></svg></i>MAX</button></div></div><em class="ferr" id="e-app" hidden></em></fieldset>
           <fieldset class="fld"><legend>Класс</legend><div class="pills" role="radiogroup"><label><input type="radio" name="grade" value="8" id="f-g8"><span>8 класс</span></label><label><input type="radio" name="grade" value="9" id="f-g9" checked><span>9 класс</span></label></div></fieldset>
           <fieldset class="fld"><legend>Оценка по математике сейчас</legend><div class="pills marks" role="radiogroup"><label><input type="radio" name="mark" value="2" id="f-m2"><span>2</span></label><label><input type="radio" name="mark" value="3" id="f-m3"><span>3</span></label><label><input type="radio" name="mark" value="4" id="f-m4"><span>4</span></label><label><input type="radio" name="mark" value="5" id="f-m5"><span>5</span></label></div></fieldset>
           <p class="err" id="f-err" hidden>Напишите имя и телефон, чтобы мы могли связаться.</p>
@@ -3591,10 +3600,15 @@ build();window.Rolik.start=startShow;
     form.addEventListener('submit',function(e){
       e.preventDefault();
       var n=form.querySelector('#f-name'), c=form.querySelector('#f-contact'), ok=true;
-      var cv=c.value.trim(),cOk=/^@[A-Za-z0-9_]{5,32}$/.test(cv)||cv.replace(/\D/g,'').length===11;
-      var nBad=!n.value.trim(),cBad=!cOk;n.classList.toggle('bad',nBad);c.classList.toggle('bad',cBad);ok=!nBad&&!cBad;
-      err.textContent=(!nBad&&cv&&cBad)?(cv.charAt(0)==='@'?'Проверьте ник: в нём должно быть не меньше 5 символов.':'Проверьте номер: после +7 должно быть 10 цифр.'):ERR0;
-      err.hidden=ok; if(!ok){(nBad?n:c).focus();return}
+      var cv=c.value.trim(),isNick=cv.charAt(0)==='@',digits=cv.replace(/\D/g,''),first=null;
+      function fe(id,el,msg){var e=document.getElementById(id);if(!e)return;e.textContent=msg||'';e.hidden=!msg;if(el)el.classList.toggle('bad',!!msg);if(msg&&!first)first=el||e}
+      fe('e-name',n,n.value.trim()?'':'Напишите, как вас зовут');
+      fe('e-contact',c,!cv?(c.dataset.nick?'Напишите телефон или ник в Telegram':'Напишите телефон'):isNick?(/^@[A-Za-z0-9_]{5,32}$/.test(cv)?'':'Ник в Telegram: от 5 символов, латиницей'):(digits.length===11?'':'В номере не хватает цифр'));
+      var hf=form.querySelector('.how-f'),needApp=mIn&&mIn.checked&&!mApp.value;
+      fe('e-app',null,needApp?'Выберите мессенджер':'');if(hf)hf.classList.toggle('bad',needApp);if(needApp&&!first)first=hf;
+      ok=!first;err.hidden=true;
+      if(!ok){var fr=first.closest('.fld')||first;fr.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+        if(first===hf){setTimeout(mOpen,reduce?0:350)}else first.focus({preventScroll:true});return}
       var swap=function(){fb.hidden=true;fd.hidden=false;
         if(fd.animate&&!reduce){fd.animate([{opacity:0,transform:'scale(.9)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:700,easing:getComputedStyle(root).getPropertyValue('--spring').trim()||'ease'});
           fd.querySelector('.owl-big').animate([{transform:'scale(0) rotate(-30deg)'},{transform:'none'}],{duration:1000,delay:120,easing:getComputedStyle(root).getPropertyValue('--spring').trim()||'ease',fill:'backwards'})}};
@@ -3618,8 +3632,8 @@ build();window.Rolik.start=startShow;
     if(mLab){
       mLab.addEventListener('click',function(e){if(e.target!==mIn)return;setTimeout(function(){mp.hidden?mOpen():mClose()},0)});
       mIn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mIn.checked=true;mOpen();var f=mp.querySelector('button');if(f)f.focus()}});
-      [].forEach.call(mp.querySelectorAll('button'),function(b){b.addEventListener('click',function(){mApp.value=b.dataset.app;mIn.checked=true;setHow();mClose();mIn.focus({preventScroll:true})})});
-      form.querySelector('#f-how-call').addEventListener('change',function(){mClose();setHow()});
+      [].forEach.call(mp.querySelectorAll('button'),function(b){b.addEventListener('click',function(){mApp.value=b.dataset.app;var e=document.getElementById('e-app');if(e)e.hidden=true;form.querySelector('.how-f').classList.remove('bad');mIn.checked=true;setHow();mClose();mIn.focus({preventScroll:true})})});
+      form.querySelector('#f-how-call').addEventListener('change',function(){mClose();setHow();var e=document.getElementById('e-app');if(e)e.hidden=true;form.querySelector('.how-f').classList.remove('bad')});
       mIn.addEventListener('change',setHow);
       document.addEventListener('click',function(e){if(!mp.hidden&&!e.target.closest('.pills.how'))mClose()});
       document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mp.hidden){mClose();mIn.focus()}});
@@ -3633,9 +3647,10 @@ build();window.Rolik.start=startShow;
         if(e.inputType&&e.inputType.indexOf('delete')===0){var ld=last.replace(/\D/g,'');if(d===ld&&d.length)d=d.slice(0,-1)}
         if(d.charAt(0)==='8')d='7'+d.slice(1);else if(d&&d.charAt(0)!=='7')d='7'+d;
         d=d.slice(0,11);if(d==='7'&&e.inputType&&e.inputType.indexOf('delete')===0)d='';
-        c.value=fmt(d);last=c.value;c.classList.remove('bad')});
+        c.value=fmt(d);last=c.value;c.classList.remove('bad');var e=document.getElementById('e-contact');if(e)e.hidden=true});
     })();
-    var _reset=form.reset.bind(form);form.reset=function(){_reset();if(mApp)mApp.value='';if(mp)mClose();setHow()};
+    form.querySelector('#f-name').addEventListener('input',function(){if(this.value.trim()){this.classList.remove('bad');document.getElementById('e-name').hidden=true}});
+    var _reset=form.reset.bind(form);form.reset=function(){_reset();if(mApp)mApp.value='';if(mp)mClose();setHow();[].forEach.call(form.querySelectorAll('.ferr'),function(e){e.hidden=true});[].forEach.call(form.querySelectorAll('.bad'),function(e){e.classList.remove('bad')})};
   }
 
   /* сова в логотипе живёт своей жизнью: постоит, подпрыгнет, оглядится, ненадолго спрячется */
@@ -3856,7 +3871,7 @@ build();window.Rolik.start=startShow;
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='107';
+window.APP_VER='108';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
