@@ -2759,7 +2759,7 @@ build();window.Rolik.start=startShow;
         <div class="f-done" hidden>
           <div class="owl-big"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M33 46 L30 16 L52 34 Z" fill="#0F1E45"/><path d="M87 46 L90 16 L68 34 Z" fill="#0F1E45"/><rect x="28" y="28" width="64" height="80" rx="30" fill="#0F1E45"/><rect x="34" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><rect x="62" y="44" width="24" height="22" rx="4" fill="#FFFFFF" stroke="#FFD028" stroke-width="4"/><path d="M58 53 H62" stroke="#FFD028" stroke-width="4"/><circle cx="47" cy="56" r="5" fill="#0F1E45"/><circle cx="73" cy="56" r="5" fill="#0F1E45"/><path d="M55 70 H65 L60 79 Z" fill="#FFD028"/><path d="M46 88 L53 93 L60 88 L67 93 L74 88" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M46 96 L53 101 L60 96 L67 101 L74 96" stroke="#FFD028" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></div>
           <b>Заявка принята</b>
-          <p>Напишем или позвоним в течение дня и договоримся о времени пробного урока. Пока это черновик сайта, поэтому заявка никуда не отправилась.</p>
+          <p>Свяжемся с вами в течение дня и подберём удобное время для пробного урока.</p>
           <button class="btn btn-white" type="button" id="f-again">Заполнить ещё раз</button>
         </div>
       </form>
@@ -3879,10 +3879,27 @@ build();window.Rolik.start=startShow;
 })();
 
 </script>
+<script>(function(){
+var EP="https://script.google.com/macros/s/AKfycbxq_DQy-mQzj8h6E_uhskrn_JFNDoGBalTPQDgIDsGay1ynNb7J6RJ43vpjfESkBJ9Y/exec",K='5v_src';
+try{var q=new URLSearchParams(location.search),u={},has=false;['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v){u[k]=v;has=true}});
+ var old=JSON.parse(localStorage.getItem(K)||'null');var ext=document.referrer&&document.referrer.indexOf(location.host)<0?document.referrer:'';
+ var stale=old&&old.t&&Date.now()-old.t>2592e6;
+ if(has||!old||stale){u.ref=ext;u.page=location.pathname+location.search;u.t=Date.now();localStorage.setItem(K,JSON.stringify(u))}}catch(e){}
+var form=document.getElementById('lead-form');if(!form)return;
+var hp=document.createElement('input');hp.name='website';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';form.appendChild(hp);
+var fd=form.querySelector('.f-done'),p=fd&&fd.querySelector('p'),AP={tg:'Telegram',wa:'WhatsApp',max:'MAX'};function txt(){if(!p)return;var how=val('how'),app=val('app'),t=' в течение дня и подберём удобное время для пробного урока.';p.textContent=how==='call'?'Позвоним вам'+t:(AP[app]?'Напишем вам в '+AP[app]+t:'Свяжемся с вами'+t)}form.addEventListener('submit',txt);
+function val(n){var e=form.querySelector('[name="'+n+'"]:checked')||form.querySelector('input[name="'+n+'"]:not([type=radio])');return e?e.value:''}
+function send(){var src={};try{src=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+ var d={name:val('name'),contact:val('contact'),how:val('how'),app:val('app'),format:val('format'),grade:val('grade'),mark:val('mark'),website:hp.value,
+  utm_source:src.utm_source||'',utm_medium:src.utm_medium||'',utm_campaign:src.utm_campaign||'',utm_content:src.utm_content||'',utm_term:src.utm_term||'',ref:src.ref||'',page:src.page||location.pathname};
+ var body=JSON.stringify(d),tries=0;
+ (function go(){tries++;fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok&&tries<2)setTimeout(go,1500)}).catch(function(){if(tries<2)setTimeout(go,1500)})})()}
+if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.dataset.sent='1';txt();send()}if(fd.hidden)delete fd.dataset.sent}).observe(fd,{attributes:true,attributeFilter:['hidden']});
+})();</script>
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='115';
+window.APP_VER='116';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
@@ -3931,21 +3948,4 @@ document.addEventListener('click',function(){setTimeout(fit,0);setTimeout(fit,30
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 if(window.ResizeObserver){var sh=document.querySelector('.page[data-page="zapis"] .sheet');if(sh)new ResizeObserver(later).observe(sh)}
 if(!location.hash)history.replaceState(null,'','#zapis');
-fit();setTimeout(fit,0);})();</script><script>(function(){
-var EP="https://script.google.com/macros/s/AKfycbxq_DQy-mQzj8h6E_uhskrn_JFNDoGBalTPQDgIDsGay1ynNb7J6RJ43vpjfESkBJ9Y/exec",K='5v_src';
-try{var q=new URLSearchParams(location.search),u={},has=false;['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v){u[k]=v;has=true}});
- var old=JSON.parse(localStorage.getItem(K)||'null');var ext=document.referrer&&document.referrer.indexOf(location.host)<0?document.referrer:'';
- var stale=old&&old.t&&Date.now()-old.t>2592e6;
- if(has||!old||stale){u.ref=ext;u.page=location.pathname+location.search;u.t=Date.now();localStorage.setItem(K,JSON.stringify(u))}}catch(e){}
-var form=document.getElementById('lead-form');if(!form)return;
-var hp=document.createElement('input');hp.name='website';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';form.appendChild(hp);
-var fd=form.querySelector('.f-done'),p=fd&&fd.querySelector('p');if(p)p.textContent='Напишем или позвоним в течение дня и договоримся о времени пробного урока.';
-function val(n){var e=form.querySelector('[name="'+n+'"]:checked')||form.querySelector('input[name="'+n+'"]:not([type=radio])');return e?e.value:''}
-function send(){var src={};try{src=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
- var d={name:val('name'),contact:val('contact'),how:val('how'),app:val('app'),format:val('format'),grade:val('grade'),mark:val('mark'),website:hp.value,
-  utm_source:src.utm_source||'',utm_medium:src.utm_medium||'',utm_campaign:src.utm_campaign||'',utm_content:src.utm_content||'',utm_term:src.utm_term||'',ref:src.ref||'',page:src.page||location.pathname};
- var body=JSON.stringify(d),tries=0;
- (function go(){tries++;fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok&&tries<2)setTimeout(go,1500)}).catch(function(){if(tries<2)setTimeout(go,1500)})})()}
-if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.dataset.sent='1';send()}if(fd.hidden)delete fd.dataset.sent}).observe(fd,{attributes:true,attributeFilter:['hidden']});
-})();</script>
-</body></html>
+fit();setTimeout(fit,0);})();</script></body></html>
