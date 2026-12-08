@@ -3900,7 +3900,7 @@ var css='.f-done .f-wait,.f-done .f-oops{display:none}'+
 '.f-done.st-wait>b,.f-done.st-wait>p,.f-done.st-wait>#f-again{display:none}.f-done.st-wait>.f-wait{display:block}'+
 '.f-done.st-err>*{display:none}.f-done.st-err>.f-oops{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:oopsIn .45s ease both}'+
 '.f-wait i{font-style:normal;display:inline-block;animation:oopsDot 1.2s infinite both}.f-wait i:nth-child(2){animation-delay:.2s}.f-wait i:nth-child(3){animation-delay:.4s}'+
-'.f-oops .btn-big{margin-top:6px}'+
+'.f-oops .btn-big{margin-top:6px}.f-oops .f-call{font-size:15px;margin-top:2px}.f-oops .f-tel{color:var(--ink);font-weight:700;white-space:nowrap}'+
 '.oops-owl{width:84px;height:84px;overflow:visible}.oops-owl *{transform-box:view-box}'+
 '.wl2{transform-origin:34px 64px;transform:'+H+'}.wr2{transform-origin:86px 64px;transform:'+HR+'}.ob2{transform-origin:60px 108px}'+
 '.f-oops.go .wl2{animation:oopsWl 2s ease-in-out .35s both}.f-oops.go .wr2{animation:oopsWr 2s ease-in-out .35s both}.f-oops.go .ob2{animation:oopsBod 2s ease-in-out .35s both}.f-oops.go .hd{animation:oopsHd 2s ease-in-out .35s both}.f-oops.go .op2{animation:oopsEye 2s ease-in-out .35s both}'+
@@ -3915,7 +3915,7 @@ var stl=document.createElement('style');stl.textContent=css;document.head.append
 var wait,oops,last='';
 if(fd){wait=document.createElement('b');wait.className='f-wait';wait.setAttribute('role','status');wait.innerHTML='Отправляем заявку<i>.</i><i>.</i><i>.</i>';fd.insertBefore(wait,fd.querySelector('b'));
  oops=document.createElement('div');oops.className='f-oops';oops.setAttribute('role','alert');
- oops.innerHTML='<div class="owl-big">'+OWL+'</div><b>Ой, не получилось отправить</b><p>Проверьте подключение к интернету.</p><button class="btn btn-big" type="button">Отправить ещё раз<span class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>';
+ oops.innerHTML='<div class="owl-big">'+OWL+'</div><b>Ой, не получилось отправить</b><p>Проверьте подключение к интернету и попробуйте ещё раз.</p><button class="btn btn-big" type="button">Отправить повторно<span class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button><p class="f-call">Или позвоните нам: <span class="f-tel">8 800 000-00-00</span></p>';
  fd.appendChild(oops);
  oops.querySelector('button').addEventListener('click',function(){go(last)})}
 function state(s){fd.classList.remove('st-wait','st-ok','st-err');fd.classList.add('st-'+s);
@@ -3930,7 +3930,7 @@ if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.datase
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='117';
+window.APP_VER='118';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
