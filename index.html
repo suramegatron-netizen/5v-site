@@ -3892,14 +3892,45 @@ function val(n){var e=form.querySelector('[name="'+n+'"]:checked')||form.querySe
 function send(){var src={};try{src=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
  var d={name:val('name'),contact:val('contact'),how:val('how'),app:val('app'),format:val('format'),grade:val('grade'),mark:val('mark'),website:hp.value,
   utm_source:src.utm_source||'',utm_medium:src.utm_medium||'',utm_campaign:src.utm_campaign||'',utm_content:src.utm_content||'',utm_term:src.utm_term||'',ref:src.ref||'',page:src.page||location.pathname};
- var body=JSON.stringify(d),tries=0;
- (function go(){tries++;fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok&&tries<2)setTimeout(go,1500)}).catch(function(){if(tries<2)setTimeout(go,1500)})})()}
-if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.dataset.sent='1';txt();send()}if(fd.hidden)delete fd.dataset.sent}).observe(fd,{attributes:true,attributeFilter:['hidden']});
+ return JSON.stringify(d)}
+/* v117: ждём ответа; не ушло — «Ой, не получилось отправить» и сова пожимает плечами */
+var N='#0F1E45',Y='#FFD028',OWL='<svg class="oops-owl" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ob2"><path class="wl2" d="M34 60 C20 62 11 78 16 95 C25 91 31 83 35 74 Z" fill="'+N+'"/><path class="wr2" d="M86 60 C100 62 109 78 104 95 C95 91 89 83 85 74 Z" fill="'+N+'"/><g class="hd"><path d="M33 46 L30 16 L52 34 Z" fill="'+N+'"/><path d="M87 46 L90 16 L68 34 Z" fill="'+N+'"/><rect x="28" y="28" width="64" height="80" rx="30" fill="'+N+'"/><rect x="34" y="44" width="24" height="22" rx="4" fill="#fff" stroke="'+Y+'" stroke-width="4"/><rect x="62" y="44" width="24" height="22" rx="4" fill="#fff" stroke="'+Y+'" stroke-width="4"/><path d="M58 53 H62" stroke="'+Y+'" stroke-width="4"/><g class="op2"><circle cx="47" cy="56" r="5" fill="'+N+'"/><circle cx="73" cy="56" r="5" fill="'+N+'"/></g><path d="M55 70 H65 L60 79 Z" fill="'+Y+'"/><path d="M46 88 L53 93 L60 88 L67 93 L74 88" stroke="'+Y+'" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M46 96 L53 101 L60 96 L67 101 L74 96" stroke="'+Y+'" stroke-width="3" fill="none" stroke-linejoin="round"/></g></g></svg>';
+var H='translate(14px,0) rotate(0deg) scale(.4)',HR='translate(-14px,0) rotate(0deg) scale(.4)',SH='translate(3px,-9px) rotate(22deg) scale(.8)',SHR='translate(-3px,-9px) rotate(-22deg) scale(.8)';
+var css='.f-done .f-wait,.f-done .f-oops{display:none}'+
+'.f-done.st-wait>b,.f-done.st-wait>p,.f-done.st-wait>#f-again{display:none}.f-done.st-wait>.f-wait{display:block}'+
+'.f-done.st-err>*{display:none}.f-done.st-err>.f-oops{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:oopsIn .45s ease both}'+
+'.f-wait i{font-style:normal;display:inline-block;animation:oopsDot 1.2s infinite both}.f-wait i:nth-child(2){animation-delay:.2s}.f-wait i:nth-child(3){animation-delay:.4s}'+
+'.f-oops .btn-big{margin-top:6px}'+
+'.oops-owl{width:84px;height:84px;overflow:visible}.oops-owl *{transform-box:view-box}'+
+'.wl2{transform-origin:34px 64px;transform:'+H+'}.wr2{transform-origin:86px 64px;transform:'+HR+'}.ob2{transform-origin:60px 108px}'+
+'.f-oops.go .wl2{animation:oopsWl 2s ease-in-out .35s both}.f-oops.go .wr2{animation:oopsWr 2s ease-in-out .35s both}.f-oops.go .ob2{animation:oopsBod 2s ease-in-out .35s both}.f-oops.go .hd{animation:oopsHd 2s ease-in-out .35s both}.f-oops.go .op2{animation:oopsEye 2s ease-in-out .35s both}'+
+'@keyframes oopsWl{0%,10%{transform:'+H+'}35%,65%{transform:'+SH+'}90%,100%{transform:'+H+'}}'+
+'@keyframes oopsWr{0%,10%{transform:'+HR+'}35%,65%{transform:'+SHR+'}90%,100%{transform:'+HR+'}}'+
+'@keyframes oopsBod{0%,10%{transform:rotate(0deg)}35%,65%{transform:rotate(-7deg)}90%,100%{transform:rotate(0deg)}}'+
+'@keyframes oopsHd{0%,10%{transform:translateY(0)}35%,65%{transform:translateY(2.5px)}90%,100%{transform:translateY(0)}}'+
+'@keyframes oopsEye{0%,10%{transform:translate(0,0)}35%,65%{transform:translate(-1.5px,-2px)}90%,100%{transform:translate(0,0)}}'+
+'@keyframes oopsIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}@keyframes oopsDot{0%,80%,100%{opacity:.2}40%{opacity:1}}'+
+'@media (prefers-reduced-motion:reduce){.f-oops.go *{animation:none!important}.f-done.st-err>.f-oops{animation:none}}';
+var stl=document.createElement('style');stl.textContent=css;document.head.appendChild(stl);
+var wait,oops,last='';
+if(fd){wait=document.createElement('b');wait.className='f-wait';wait.setAttribute('role','status');wait.innerHTML='Отправляем заявку<i>.</i><i>.</i><i>.</i>';fd.insertBefore(wait,fd.querySelector('b'));
+ oops=document.createElement('div');oops.className='f-oops';oops.setAttribute('role','alert');
+ oops.innerHTML='<div class="owl-big">'+OWL+'</div><b>Ой, не получилось отправить</b><p>Проверьте подключение к интернету.</p><button class="btn btn-big" type="button">Отправить ещё раз<span class="dot"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>';
+ fd.appendChild(oops);
+ oops.querySelector('button').addEventListener('click',function(){go(last)})}
+function state(s){fd.classList.remove('st-wait','st-ok','st-err');fd.classList.add('st-'+s);
+ if(s==='err'){oops.classList.remove('go');void oops.offsetWidth;oops.classList.add('go');try{oops.querySelector('button').focus({preventScroll:true})}catch(e){}}}
+function post(body){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},20000);
+ return fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow',signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+function go(body){last=body;state('wait');var t0=Date.now();
+ function done(s){setTimeout(function(){if(!fd.hidden)state(s)},Math.max(0,800-(Date.now()-t0)))}
+ post(body).then(function(){done('ok')},function(){setTimeout(function(){post(body).then(function(){done('ok')},function(){done('err')})},1500)})}
+if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.dataset.sent='1';txt();go(send())}if(fd.hidden){delete fd.dataset.sent;fd.classList.remove('st-wait','st-ok','st-err')}}).observe(fd,{attributes:true,attributeFilter:['hidden']});
 })();</script>
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='116';
+window.APP_VER='117';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
