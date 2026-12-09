@@ -3978,5 +3978,5 @@ addEventListener('resize',later);addEventListener('hashchange',function(){setTim
 document.addEventListener('click',function(){setTimeout(fit,0);setTimeout(fit,300)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 if(window.ResizeObserver){var sh=document.querySelector('.page[data-page="zapis"] .sheet');if(sh)new ResizeObserver(later).observe(sh)}
-if(!location.hash)history.replaceState(null,'','#zapis');
+
 fit();setTimeout(fit,0);})();</script></body></html>
