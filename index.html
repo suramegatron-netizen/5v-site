@@ -600,7 +600,7 @@ html:not(.js) .hint{display:none}
 .pills input:checked+span{background:var(--yellow-500);box-shadow:var(--shadow-yellow);transform:scale(1.06)}
 .pills input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .marks span{min-width:52px;padding:0;font-size:18px}
-.err{color:var(--danger,#D64545);font:600 14px/1.4 var(--sans)}
+.err{font:600 14px/1.4 var(--sans)}.err:not(.mock){color:var(--danger,#D64545)}
 .btn-big{height:60px;justify-content:space-between;padding:0 8px 0 24px;border:0;cursor:pointer;width:100%}
 .btn-white{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--hairline);border:0;cursor:pointer;padding:0 22px}
 .f-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-block:24px}
@@ -3925,7 +3925,7 @@ if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.datase
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='119';
+window.APP_VER='120';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
