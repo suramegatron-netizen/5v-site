@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Подпись для почты</title>
+<style>body{margin:0;background:#f3f4f6;font:15px/1.5 Arial,Helvetica,sans-serif;color:#222}.w{max-width:640px;margin:0 auto;padding:24px 16px}.card{background:#fff;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.1);margin:14px 0;overflow-x:auto}button{font:600 15px Arial;background:#0F1E45;color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer}.ok{color:#1a7f37;margin-left:10px}</style></head>
+<body><div class="w">
+<p><b>Подпись для info@5vkvadrate.ru</b><br>Нажмите кнопку, затем вставьте в Яндекс Почте: Настройки → Все настройки → Личные данные, подпись, портрет → поле подписи (Ctrl+V).</p>
+<button id="b">Скопировать подпись</button><span class="ok" id="ok"></span>
+<div class="card"><div id="sig"><div style="font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:15px;line-height:22px;color:#0F1E45;margin:0 0 10px">С уважением,<br>команда</div><table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;border-collapse:collapse"><tr><td style="vertical-align:middle;padding:0 16px 0 0"><img src="https://5vkvadrate.ru/mail/logo-podpis.png" width="211" height="52" alt="5 в квадрате — онлайн-школа подготовки к ОГЭ" style="display:block;border:0;width:211px;height:52px"></td><td style="vertical-align:middle;border-left:2px solid #FFD028;padding:2px 0 2px 14px;white-space:nowrap;font-size:13px;line-height:22px;color:#0F1E45"><a href="https://5vkvadrate.ru" style="color:#0F1E45;text-decoration:underline">5vkvadrate.ru</a><br><a href="https://5vkvadrate.ru/#zapis" style="color:#0F1E45;text-decoration:underline">Пробный урок</a></td></tr></table></div></div>
+</div>
+<script>
+document.getElementById('b').onclick=async function(){var el=document.getElementById('sig'),ok=document.getElementById('ok');
+try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);ok.textContent='Скопировано';}
+catch(e){var r=document.createRange();r.selectNode(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok.textContent='Скопировано';}catch(_){ok.textContent='Выделено: нажмите Ctrl+C';}}};
+</script></body></html>
