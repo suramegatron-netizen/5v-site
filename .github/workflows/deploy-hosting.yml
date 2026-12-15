@@ -81,19 +81,21 @@ jobs:
         run: |
           echo "DNS Google:"; dig +short 5vkvadrate.ru @8.8.8.8; dig +short www.5vkvadrate.ru @8.8.8.8
           echo "DNS Яндекс:"; dig +short 5vkvadrate.ru @77.88.8.8 || true
-          echo "Сайт по домену:"; curl -sS --max-time 15 "http://5vkvadrate.ru/api/lead.php?check=1" -o - -w "  [%{http_code}]\n" | head -c 300 || true
-          echo "https:"; curl -sS --max-time 15 -o /dev/null -w "%{http_code}\n" "https://5vkvadrate.ru/" || true
+          echo "http (должен быть 301 на https):"; curl -sS --max-time 15 -o /dev/null -w "%{http_code} -> %{redirect_url}\n" "http://5vkvadrate.ru/" || true
+          for u in / /api/lead.php?check=1 /zayavki/ "/zayavki/?id=2" /zayavki/index.php; do
+            printf "https %s: " "$u"; curl -sS --max-time 15 -o /tmp/b -w "%{http_code}" "https://5vkvadrate.ru$u" || true; echo; head -c 200 /tmp/b | tr '\n' ' '; echo
+          done
 
       - name: Проверяю приёмщик на хостинге
         if: steps.check.outputs.ok == '1'
         run: |
-          curl -sS --max-time 20 --resolve 5vkvadrate.ru:80:31.31.196.9 "http://5vkvadrate.ru/api/lead.php?check=1" || true
+          curl -sS --max-time 20 "https://5vkvadrate.ru/api/lead.php?check=1" || true
           echo
 
       - name: Тестовая заявка
         if: steps.check.outputs.ok == '1' && github.event.inputs.test_lead == 'да'
         run: |
-          curl -sS --max-time 30 --resolve 5vkvadrate.ru:80:31.31.196.9 -X POST -H 'Content-Type: text/plain;charset=utf-8' \
+          curl -sS --max-time 30 -X POST -H 'Content-Type: text/plain;charset=utf-8' \
             --data '{"name":"Тест (проверка)","contact":"+7 (900) 000-00-00","how":"","app":"wa","format":"group","grade":"9","mark":"4","utm_source":"test","utm_campaign":"proverka","ref":"","page":"/"}' \
-            "http://5vkvadrate.ru/api/lead.php" || true
+            "https://5vkvadrate.ru/api/lead.php" || true
           echo
