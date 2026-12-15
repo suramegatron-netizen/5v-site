@@ -2829,9 +2829,6 @@ build();window.Rolik.start=startShow;
       <a class="pv-tel" href="tel:+74993500093">+7&nbsp;(499)&nbsp;350-00-93</a>
       <a class="pv-mail" href="mailto:info@5vkvadrate.ru">info@5vkvadrate.ru</a>
       <p class="pv-hours">Ежедневно 10:00–22:00 по&nbsp;Москве</p>
-      <div class="pv-msg" aria-label="Мессенджеры">
-        <a href="#" data-soon="мессенджеры">Telegram</a><a href="#" data-soon="мессенджеры">WhatsApp</a><a href="#" data-soon="мессенджеры">MAX</a>
-      </div>
     </div>
     <nav class="pv-col pv-nav" aria-label="Разделы сайта">
       <a href="#" data-go="home">Главная</a>
@@ -2850,7 +2847,6 @@ build();window.Rolik.start=startShow;
     <p><span>ИП Суровцев Андрей Антонович</span> <i>·</i> <span>ИНН 771574518986</span> <i>·</i> <span>ОГРНИП 326774600708195</span></p>
     <p>© 2026 «5 в квадрате»</p>
   </div>
-  <div class="pv-soon" role="status" aria-live="polite" hidden></div>
 </footer>
 
 <div class="sbar" aria-hidden="false">
@@ -3963,7 +3959,9 @@ build();window.Rolik.start=startShow;
 
 </script>
 <script>(function(){
-var EP="https://script.google.com/macros/s/AKfycbxq_DQy-mQzj8h6E_uhskrn_JFNDoGBalTPQDgIDsGay1ynNb7J6RJ43vpjfESkBJ9Y/exec",K='5v_src';
+var c=document.getElementById('f-consent');if(c)c.addEventListener('change',function(){if(c.checked){var e=document.getElementById('e-consent');if(e)e.hidden=true;c.classList.remove('bad')}});
+})();</script><script>(function(){
+var K='5v_src';
 try{var q=new URLSearchParams(location.search),u={},has=false;['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=q.get(k);if(v){u[k]=v;has=true}});
  var old=JSON.parse(localStorage.getItem(K)||'null');var ext=document.referrer&&document.referrer.indexOf(location.host)<0?document.referrer:'';
  var stale=old&&old.t&&Date.now()-old.t>2592e6;
@@ -4003,11 +4001,10 @@ if(fd){wait=document.createElement('b');wait.className='f-wait';wait.setAttribut
  oops.querySelector('button').addEventListener('click',function(){go(last)})}
 function state(s){fd.classList.remove('st-wait','st-ok','st-err');fd.classList.add('st-'+s);
  if(s==='err'){oops.classList.remove('go');void oops.offsetWidth;oops.classList.add('go');try{oops.querySelector('button').focus({preventScroll:true})}catch(e){}}}
-/* v123: сначала наш сервер в России (/api/lead.php); если его тут нет (старый хостинг отвечает 404/405) — как раньше, в таблицу */
+/* v124: заявки только на наш сервер в России (/api/lead.php). Старый запасной путь в Google-таблицу убран:
+   политика обещает, что имя и телефон не уходят в Google и Telegram. Не ответил сервер — «Ой, не получилось» + телефон. */
 function post(body){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},20000),sg=c?c.signal:undefined;
- function old(){return fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow',signal:sg})}
  return fetch('/api/lead.php',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,signal:sg}).then(function(r){
-   if(r.status===404||r.status===405)return old();
    if(r.ok||r.status===429)return r;throw new Error('lead '+r.status)}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
 function go(body){last=body;state('wait');var t0=Date.now();
  function done(s){setTimeout(function(){if(!fd.hidden)state(s)},Math.max(0,800-(Date.now()-t0)))}
@@ -4017,7 +4014,7 @@ if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.datase
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='123';
+window.APP_VER='124';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
@@ -4031,10 +4028,4 @@ window.APP_VER='123';
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(check,600)});
   addEventListener('pageshow',function(e){if(e.persisted)setTimeout(check,600)});})();
 </script>
-<script>(function(){
-var c=document.getElementById('f-consent');if(c)c.addEventListener('change',function(){if(c.checked){var e=document.getElementById('e-consent');if(e)e.hidden=true;c.classList.remove('bad')}});
-var f=document.querySelector('.foot.pv');if(!f)return;var box=f.querySelector('.pv-soon'),t;
-f.addEventListener('click',function(e){var a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();
- box.textContent='Тестовая версия: сюда встанут ссылки на ваши мессенджеры';
- box.hidden=false;clearTimeout(t);t=setTimeout(function(){box.hidden=true},2600)});
-})();</script></body></html>
+</body></html>
