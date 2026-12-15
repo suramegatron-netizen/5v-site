@@ -23,6 +23,9 @@ jobs:
           U: ${{ secrets.FTP_USERNAME }}
           P: ${{ secrets.FTP_PASSWORD }}
         run: |
+          # Проверка формата без раскрытия значений
+          echo "Логин: длина ${#U}; вид uЦИФРЫ: $([[ "$U" =~ ^u[0-9]+$ ]] && echo да || echo нет); пробелы: $([[ "$U" =~ [[:space:]] ]] && echo есть || echo нет)"
+          echo "Пароль: длина ${#P}; пробелы по краям: $([[ "$P" =~ ^[[:space:]]|[[:space:]]$ ]] && echo есть || echo нет)"
           if [ -n "$U" ] && [ -n "$P" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Секреты не заданы, пропускаю выкладку"; fi
 
       - uses: actions/checkout@v4
