@@ -14,6 +14,16 @@ if (($_GET['check'] ?? '') === '1') {
   exit;
 }
 
+// Для таблицы: удалена ли заявка №N у нас (да/нет, больше ничего).
+if (isset($_GET['gone'])) {
+  $n = (int)$_GET['gone'];
+  $db = v5_db();
+  $a = $db->prepare('SELECT 1 FROM deleted WHERE id = ?'); $a->execute([$n]);
+  $b = $db->prepare('SELECT 1 FROM leads WHERE id = ?'); $b->execute([$n]);
+  v5_json(['gone' => $n > 0 && (bool)$a->fetchColumn() && !$b->fetchColumn()]);
+  exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { v5_json(['ok' => false, 'error' => 'method'], 405); exit; }
 
 try {

@@ -30,6 +30,18 @@ if (empty($_SESSION['ok']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
   } else { v5_hit('login', 900, true); $err = $cfg['admin_hash'] === '' ? 'Пароль ещё не настроен.' : 'Неверный пароль.'; }
 }
 
+if (!empty($_SESSION['ok']) && empty($_SESSION['t'])) $_SESSION['t'] = bin2hex(random_bytes(16));
+
+// Удаление заявки (только после входа, с защитным ключом формы)
+if (!empty($_SESSION['ok']) && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['del'])) {
+  $d = (int)$_POST['del'];
+  if ($d > 0 && hash_equals((string)($_SESSION['t'] ?? ''), (string)($_POST['t'] ?? ''))) {
+    $ok = v5_delete($d);
+    header('Location: /zayavki/?deleted=' . $d . '&s=' . ($ok ? 1 : 0)); exit;
+  }
+  header('Location: /zayavki/'); exit;
+}
+
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 $HOW = ['tg' => 'Telegram', 'wa' => 'WhatsApp', 'max' => 'MAX', 'call' => 'Позвонить'];
 $FMT = ['group' => 'Мини-группа', 'ind' => 'Индивидуально', 'unknown' => 'Пока не знаю'];
@@ -65,6 +77,9 @@ if (!empty($_SESSION['ok'])) {
 }
 
 function card($L, $hl, $HOW, $FMT) {
+  $del = '<form class="del" method="post" action="/zayavki/"><input type="hidden" name="del" value="' . (int)$L['id'] . '">'
+    . '<input type="hidden" name="t" value="' . h($_SESSION['t'] ?? '') . '">'
+    . '<button type="button" class="dl" data-id="' . (int)$L['id'] . '">Удалить заявку</button></form>';
   $when = date('d.m.Y H:i', strtotime($L['created']));
   return '<article class="c' . ($hl ? ' hl' : '') . '" id="z' . (int)$L['id'] . '">'
     . '<div class="top"><b>№' . (int)$L['id'] . '</b><span>' . h($when) . '</span></div>'
@@ -76,7 +91,7 @@ function card($L, $hl, $HOW, $FMT) {
     . '<dt>Оценка сейчас</dt><dd>' . h($L['mark'] ?: '—') . '</dd>'
     . '<dt>Откуда</dt><dd>' . h(src($L)) . '</dd>'
     . (!$L['notified'] ? '<dt>Таблица</dt><dd class="warn">ещё не дошла, пробуем снова</dd>' : '')
-    . '</dl></article>';
+    . '</dl>' . $del . '</article>';
 }
 ?><!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -110,6 +125,20 @@ input{width:100%;height:48px;border:1px solid #CCD2DE;border-radius:14px;padding
 button{margin-top:12px;width:100%;height:48px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 16px Manrope,system-ui,sans-serif;cursor:pointer}
 .e{color:#B4451C;margin-top:10px;font-size:15px}
 .empty{color:var(--mute);text-align:center;padding:40px 0}
+form.del{display:flex;justify-content:flex-end;background:none;padding:0;max-width:none;margin:8px 0 -6px;border-radius:0}
+.dl{all:unset;cursor:pointer;color:#9AA1B5;font-size:13px;font-weight:600;padding:4px 2px}
+.dl:hover{color:#B4451C;text-decoration:underline;text-underline-offset:3px}
+.dl:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.ok{background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:12px;font-size:15px;border-left:4px solid var(--y)}
+dialog{margin:auto;border:0;border-radius:22px;padding:24px;max-width:380px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 20px 60px rgba(15,30,69,.3)}
+dialog::backdrop{background:rgba(15,30,69,.45)}
+dialog h2{font-size:20px;font-weight:800;margin-bottom:8px}
+dialog p{color:var(--soft);font-size:15px}
+dialog .bt{display:flex;gap:10px;margin-top:20px}
+dialog .bt button{margin:0;flex:1}
+dialog .no{background:#EEF0F4;color:var(--ink)}
+dialog .yes{background:#D64545}
+dialog .yes[disabled]{opacity:.7;cursor:default}
 </style></head><body><div class="w">
 <?php if (empty($_SESSION['ok'])): ?>
 <form method="post" action="<?= h($self) ?>"><h1>Заявки</h1>
@@ -118,10 +147,24 @@ button{margin-top:12px;width:100%;height:48px;border:0;border-radius:999px;backg
 <?php else: ?>
 <header><h1>Заявки</h1><a class="out" href="/zayavki/?out=1">Выйти</a></header>
 <?php
+$dn = (int)($_GET['deleted'] ?? 0);
+if ($dn) echo '<p class="ok">' . (($_GET['s'] ?? '') === '1'
+  ? 'Заявка №' . $dn . ' удалена здесь, в таблице и в Telegram.'
+  : 'Заявка №' . $dn . ' удалена здесь. Из таблицы и Telegram она удалится автоматически чуть позже.') . '</p>';
 if ($id && $one) echo card($one, true, $HOW, $FMT) . '<p class="sub">Все заявки</p>';
 elseif ($id) echo '<p class="e">Заявки №' . $id . ' нет.</p>';
 if (!$rows) echo '<p class="empty">Пока заявок нет.</p>';
 foreach ($rows as $L) if (!$one || $L['id'] != $one['id']) echo card($L, false, $HOW, $FMT);
 ?>
+<dialog id="dlg" aria-labelledby="dlg-h"><h2 id="dlg-h">Удалить заявку?</h2>
+<p>Она исчезнет отсюда, из таблицы и из Telegram. Вернуть её будет нельзя.</p>
+<div class="bt"><button type="button" class="no" autofocus>Отмена</button><button type="button" class="yes">Удалить</button></div></dialog>
+<script>(function(){var d=document.getElementById('dlg'),f=null;if(!d||!d.showModal)return;
+document.addEventListener('click',function(e){var b=e.target.closest('.dl');if(!b)return;f=b.form;
+ d.querySelector('h2').textContent='Удалить заявку №'+b.dataset.id+'?';var y=d.querySelector('.yes');y.disabled=false;y.textContent='Удалить';d.showModal()});
+d.querySelector('.no').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.querySelector('.yes').addEventListener('click',function(){if(!f)return;this.disabled=true;this.textContent='Удаляем…';f.submit()});
+})();</script>
 <?php endif; ?>
 </div></body></html>

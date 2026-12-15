@@ -31,6 +31,7 @@ function v5_db() {
     name TEXT, contact TEXT, how TEXT, app TEXT, format TEXT, grade TEXT, mark TEXT,
     utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, utm_content TEXT, utm_term TEXT,
     ref TEXT, page TEXT, notified INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0)');
+  $db->exec('CREATE TABLE IF NOT EXISTS deleted (id INTEGER PRIMARY KEY, at TEXT NOT NULL, synced INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0)');
   $db->exec('CREATE TABLE IF NOT EXISTS hits (k TEXT NOT NULL, t INTEGER NOT NULL)');
   $db->exec('CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)');
   return $db;
@@ -52,6 +53,35 @@ function v5_hit($kind, $sec, $remember = true) {
 }
 
 function v5_link($id) { return rtrim(v5_config()['site'], '/') . '/zayavki/?id=' . (int)$id; }
+
+function v5_post_sheet(array $d) {
+  $ep = v5_config()['sheet_endpoint'];
+  if (!$ep || !function_exists('curl_init')) return null;
+  $ch = curl_init($ep);
+  curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($d, JSON_UNESCAPED_UNICODE),
+    CURLOPT_HTTPHEADER => ['Content-Type: text/plain;charset=utf-8'], CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 25, CURLOPT_CONNECTTIMEOUT => 6]);
+  $r = curl_exec($ch);
+  $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  curl_close($ch);
+  $j = json_decode((string)$r, true);
+  return ($code === 200 && is_array($j)) ? $j : null;
+}
+
+// Удаление заявки: стираем у себя и просим таблицу убрать строку и сообщение в Telegram.
+// Таблица перед удалением сама спрашивает у нас (/api/lead.php?gone=N), что заявка действительно удалена.
+function v5_delete($id) {
+  $db = v5_db();
+  $db->prepare('DELETE FROM leads WHERE id = ?')->execute([(int)$id]);
+  $db->prepare('INSERT OR IGNORE INTO deleted(id, at) VALUES(?, ?)')->execute([(int)$id, date('Y-m-d H:i:s')]);
+  return v5_sync_delete($id);
+}
+function v5_sync_delete($id) {
+  $j = v5_post_sheet(['v' => 3, 'action' => 'delete', 'lead_id' => (int)$id]);
+  $ok = is_array($j) && !empty($j['ok']);
+  v5_db()->prepare('UPDATE deleted SET synced = ?, tries = tries + 1 WHERE id = ?')->execute([$ok ? 1 : 0, (int)$id]);
+  return $ok;
+}
 
 // В таблицу и в Telegram уходит заявка БЕЗ имени и телефона: номер, ссылка, формат, класс, источник.
 function v5_notify(array $L) {
@@ -83,6 +113,9 @@ function v5_flush($limit = 5) {
     $ok = v5_notify($L);
     $db->prepare('UPDATE leads SET notified = ?, tries = tries + 1 WHERE id = ?')->execute([$ok ? 1 : 0, $L['id']]);
   }
+  // и удаления, которые не дошли до таблицы/Telegram
+  $q = $db->query('SELECT id FROM deleted WHERE synced = 0 AND tries < 40 ORDER BY id LIMIT 3');
+  foreach ($q->fetchAll() as $D) v5_sync_delete($D['id']);
 }
 
 function v5_json($a, $code = 200) {
