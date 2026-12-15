@@ -242,7 +242,7 @@ html:not(.js) .hint{display:none}
   .rail hr{width:14px;border:0;border-top:1.5px solid rgba(15,30,69,.25)}
   .stage{position:static;margin:0}
   .facts{display:none}
-  .hint{left:48px;top:auto;bottom:calc(18% + 28px)}
+  .hint{left:48px;top:auto;bottom:calc(18% + 16px)}
   .rows{display:block;position:absolute;right:48px;top:clamp(110px,16svh,150px);width:min(420px,32%);list-style:none;padding:0}
   .row{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--hairline)}
   .row .t{flex:1;min-width:0}
@@ -3962,7 +3962,11 @@ build();window.Rolik.start=startShow;
 })();
 
 </script>
-<script>(function(){
+<script>/* v127: плашка «Листайте до своей пятёрки» на компьютере всегда хотя бы на 14px ниже цифр 2–3–4–5 */
+(function(){var h=document.querySelector('.hint'),r=document.querySelector('.rail');if(!h||!r)return;
+function fit(){h.style.marginBottom='';if(innerWidth<960)return;var a=r.getBoundingClientRect(),c=h.getBoundingClientRect();if(!a.height||!c.height)return;
+ var d=Math.ceil(a.bottom+14-c.top);if(d>0)h.style.marginBottom=(-d)+'px'}
+addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,700);setTimeout(fit,1800)})();</script><script>(function(){
 /* возврат «Назад» с документа: на внутренних страницах ставим прокрутку туда, где человек был */
 addEventListener('pagehide',function(){try{sessionStorage.setItem('5v-y',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}});
 try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],py=JSON.parse(sessionStorage.getItem('5v-y')||'null');
@@ -4022,7 +4026,7 @@ if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.datase
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='126';
+window.APP_VER='127';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
