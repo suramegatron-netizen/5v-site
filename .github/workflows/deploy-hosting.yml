@@ -1,0 +1,46 @@
+# Выкладка сайта на хостинг Рег.ру по FTPS после каждого обновления main.
+# Пароли не хранятся в репозитории: только в GitHub → Settings → Secrets (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD).
+# Пока секретов нет, задача тихо пропускается.
+name: Выкладка на хостинг
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hosting
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Есть ли доступ к хостингу
+        id: check
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -n "$S" ] && [ -n "$U" ] && [ -n "$P" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Секреты не заданы, пропускаю выкладку"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ok == '1'
+
+      - name: Копирую файлы на хостинг
+        if: steps.check.outputs.ok == '1'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ vars.FTP_DIR || 'www/5vkvadrate.ru/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CNAME
+            .nojekyll
+            README.md
