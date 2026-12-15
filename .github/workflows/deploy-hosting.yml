@@ -81,6 +81,7 @@ jobs:
         run: |
           echo "DNS Google:"; dig +short 5vkvadrate.ru @8.8.8.8; dig +short www.5vkvadrate.ru @8.8.8.8
           echo "DNS Яндекс:"; dig +short 5vkvadrate.ru @77.88.8.8 || true
+          for r in 1.1.1.1 9.9.9.9 ns1.reg.ru ns2.reg.ru; do echo "DNS $r:"; dig +noall +answer 5vkvadrate.ru A @$r || true; dig +noall +answer www.5vkvadrate.ru @$r | head -3 || true; done
           echo "http (должен быть 301 на https):"; curl -sS --max-time 15 -o /dev/null -w "%{http_code} -> %{redirect_url}\n" "http://5vkvadrate.ru/" || true
           for u in / /api/lead.php?check=1 /zayavki/ "/zayavki/?id=2" /zayavki/index.php; do
             printf "https %s: " "$u"; curl -sS --max-time 15 -o /tmp/b -w "%{http_code}" "https://5vkvadrate.ru$u" || true; echo; head -c 200 /tmp/b | tr '\n' ' '; echo
