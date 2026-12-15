@@ -45,8 +45,9 @@ jobs:
           protocol: ftps
           server-dir: ${{ vars.FTP_DIR || 'www/5vkvadrate.ru/' }}
           exclude: |
-            **/.git*
-            **/.git*/**
+            **/.git/**
+            **/.github/**
+            **/.gitignore
             .github/**
             CNAME
             .nojekyll

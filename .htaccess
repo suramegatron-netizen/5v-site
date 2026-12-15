@@ -1,0 +1,5 @@
+# Рег.ру (Apache): служебные файлы выкладки не отдаём, списки папок выключены.
+Options -Indexes
+<FilesMatch "^\.ftp-deploy-sync-state\.json$">
+  Require all denied
+</FilesMatch>
