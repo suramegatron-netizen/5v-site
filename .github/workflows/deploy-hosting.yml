@@ -77,6 +77,13 @@ jobs:
           local-dir: ./_private_out/
           server-dir: 5v-private/
 
+      - name: Куда сейчас смотрит домен
+        run: |
+          echo "DNS Google:"; dig +short 5vkvadrate.ru @8.8.8.8; dig +short www.5vkvadrate.ru @8.8.8.8
+          echo "DNS Яндекс:"; dig +short 5vkvadrate.ru @77.88.8.8 || true
+          echo "Сайт по домену:"; curl -sS --max-time 15 "http://5vkvadrate.ru/api/lead.php?check=1" -o - -w "  [%{http_code}]\n" | head -c 300 || true
+          echo "https:"; curl -sS --max-time 15 -o /dev/null -w "%{http_code}\n" "https://5vkvadrate.ru/" || true
+
       - name: Проверяю приёмщик на хостинге
         if: steps.check.outputs.ok == '1'
         run: |
