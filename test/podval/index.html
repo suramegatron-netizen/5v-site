@@ -38,11 +38,6 @@
 main.page .sc-foot{padding-bottom:40px}
 @media (min-width:960px){main.page .sc-foot{padding-bottom:48px}}
 @media (prefers-reduced-motion:reduce){.pv *{transition:none!important}}
-/* Мягкое притяжение к концу страницы (Как учимся / Программа / Цены): встроено в браузер, срабатывает,
-   только когда человек сам остановился рядом с концом; главную и «Запись» не трогает */
-html:has(body:is([data-page="kak"],[data-page="programma"],[data-page="cena"])){scroll-snap-type:y proximity}
-body:is([data-page="kak"],[data-page="programma"],[data-page="cena"]) .foot{scroll-snap-align:end}
-@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none!important}}
 </style><style>[hidden]{display:none!important}</style></head><body><title>5 в квадрате</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">
@@ -4026,4 +4021,28 @@ var f=document.querySelector('.foot.pv');if(!f)return;var box=f.querySelector('.
 f.addEventListener('click',function(e){var a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();
  box.textContent=a.dataset.soon==='документы'?'Тестовая версия: документы появятся вместе с подвалом':'Тестовая версия: сюда встанут ссылки на ваши мессенджеры';
  box.hidden=false;clearTimeout(t);t=setTimeout(function(){box.hidden=true},2600)});
+})();</script><script>(function(){
+/* «Далее» как на главной: человек сам долистал почти до конца и остановился,
+   страница плавно (0,8 с, та же кривая, что на главной) доезжает, и «Далее» встаёт над нижней плашкой.
+   Только Как учимся / Программа / Цены. Любое касание, колесо или клавиша сразу отменяют доводку. */
+var PAGES={kak:1,programma:1,cena:1},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
+var lastY=scrollY,dir=0,timer=0,anim=0,touching=false,done=false;
+function inOut(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
+function stop(){if(anim){cancelAnimationFrame(anim);anim=0}}
+function target(){var pg=document.body.dataset.page;if(!PAGES[pg])return null;
+ var m=document.querySelector('main.page[data-page="'+pg+'"]')||document,nx=m.querySelector('.sc-foot .next')||m.querySelector('a.next[data-go]');
+ if(!nx||!nx.offsetHeight)return null;var r=nx.getBoundingClientRect(),bar=document.querySelector('.sbar'),b=innerHeight-16;
+ if(bar){var br=bar.getBoundingClientRect();if(br.height&&br.top<b)b=br.top}
+ var max=document.documentElement.scrollHeight-innerHeight;return Math.min(max,Math.round(scrollY+r.bottom+24-b))}
+function glide(y,ms){var y0=scrollY,t0=performance.now();stop();
+ (function f(now){var k=Math.min(1,(now-t0)/ms);window.scrollTo(0,Math.round(y0+(y-y0)*inOut(k)));lastY=scrollY;anim=k<1?requestAnimationFrame(f):0})(t0)}
+function settle(){timer=0;if(touching||anim||dir<=0)return;var y=target();if(y==null)return;var d=y-scrollY;
+ if(d>8&&d<innerHeight*.6&&!done){done=true;glide(y,800)}}
+addEventListener('scroll',function(){if(anim)return;var y=scrollY;if(y!==lastY){dir=y>lastY?1:-1;lastY=y}
+ var t=target();if(t!=null&&t-y>innerHeight*.8)done=false; /* ушёл вверх далеко — в следующий раз снова доведём */
+ clearTimeout(timer);timer=setTimeout(settle,160)},{passive:true});
+['wheel','keydown','mousedown'].forEach(function(e){addEventListener(e,stop,{passive:true})});
+addEventListener('touchstart',function(){touching=true;stop()},{passive:true});
+addEventListener('touchend',function(){touching=false;clearTimeout(timer);timer=setTimeout(settle,260)},{passive:true});
+addEventListener('hashchange',function(){stop();done=false;dir=0});
 })();</script></body></html>
