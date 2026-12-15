@@ -3916,8 +3916,12 @@ if(fd){wait=document.createElement('b');wait.className='f-wait';wait.setAttribut
  oops.querySelector('button').addEventListener('click',function(){go(last)})}
 function state(s){fd.classList.remove('st-wait','st-ok','st-err');fd.classList.add('st-'+s);
  if(s==='err'){oops.classList.remove('go');void oops.offsetWidth;oops.classList.add('go');try{oops.querySelector('button').focus({preventScroll:true})}catch(e){}}}
-function post(body){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},20000);
- return fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow',signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+/* v123: сначала наш сервер в России (/api/lead.php); если его тут нет (старый хостинг отвечает 404/405) — как раньше, в таблицу */
+function post(body){var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},20000),sg=c?c.signal:undefined;
+ function old(){return fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,redirect:'follow',signal:sg})}
+ return fetch('/api/lead.php',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,signal:sg}).then(function(r){
+   if(r.status===404||r.status===405)return old();
+   if(r.ok||r.status===429)return r;throw new Error('lead '+r.status)}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
 function go(body){last=body;state('wait');var t0=Date.now();
  function done(s){setTimeout(function(){if(!fd.hidden)state(s)},Math.max(0,800-(Date.now()-t0)))}
  post(body).then(function(){done('ok')},function(){setTimeout(function(){post(body).then(function(){done('ok')},function(){done('err')})},1500)})}
@@ -3926,7 +3930,7 @@ if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.datase
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='122';
+window.APP_VER='123';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}

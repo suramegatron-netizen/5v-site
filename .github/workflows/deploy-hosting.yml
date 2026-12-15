@@ -47,3 +47,33 @@ jobs:
             CNAME
             .nojekyll
             README.md
+            _private_out/**
+
+      # Настройки приёмщика заявок кладём ВНЕ папки сайта (~/5v-private/). Пароль страницы заявок — только хешем.
+      - name: Готовлю настройки приёмщика заявок
+        if: steps.check.outputs.ok == '1'
+        env:
+          LP: ${{ secrets.LEADS_PASSWORD }}
+          EP: https://script.google.com/macros/s/AKfycbxq_DQy-mQzj8h6E_uhskrn_JFNDoGBalTPQDgIDsGay1ynNb7J6RJ43vpjfESkBJ9Y/exec
+        run: |
+          mkdir -p _private_out
+          php -r '$h = getenv("LP") !== "" ? password_hash(getenv("LP"), PASSWORD_DEFAULT) : "";
+            file_put_contents("_private_out/config.php", "<?php\nreturn " . var_export(["admin_hash" => $h, "sheet_endpoint" => getenv("EP"), "site" => "https://5vkvadrate.ru"], true) . ";\n");'
+          [ -n "$LP" ] && echo "Пароль страницы заявок: задан" || echo "Пароль страницы заявок: НЕ задан (секрет LEADS_PASSWORD)"
+
+      - name: Кладу настройки на хостинг
+        if: steps.check.outputs.ok == '1'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ vars.FTP_HOST || 'server262.hosting.reg.ru' }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./_private_out/
+          server-dir: 5v-private/
+
+      - name: Проверяю приёмщик на хостинге
+        if: steps.check.outputs.ok == '1'
+        run: |
+          curl -sS --max-time 20 --resolve 5vkvadrate.ru:80:31.31.196.9 "http://5vkvadrate.ru/api/lead.php?check=1" || true
+          echo
