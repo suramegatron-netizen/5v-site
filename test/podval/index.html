@@ -4022,27 +4022,39 @@ f.addEventListener('click',function(e){var a=e.target.closest('[data-soon]');if(
  box.textContent=a.dataset.soon==='документы'?'Тестовая версия: документы появятся вместе с подвалом':'Тестовая версия: сюда встанут ссылки на ваши мессенджеры';
  box.hidden=false;clearTimeout(t);t=setTimeout(function(){box.hidden=true},2600)});
 })();</script><script>(function(){
-/* «Далее» как на главной: человек сам долистал почти до конца и остановился,
-   страница плавно (0,8 с, та же кривая, что на главной) доезжает, и «Далее» встаёт над нижней плашкой.
-   Только Как учимся / Программа / Цены. Любое касание, колесо или клавиша сразу отменяют доводку. */
-var PAGES={kak:1,programma:1,cena:1},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
-var lastY=scrollY,dir=0,timer=0,anim=0,touching=false,done=false;
+/* Конец страниц Как учимся / Программа / Цены, как на главной:
+   1) листаешь сам до «Далее»; если остановился чуть не долистав, страница доезжает, и «Далее» встаёт над нижней плашкой;
+   2) когда «Далее» уже на месте, следующий скролл вниз сам плавно увозит страницу до подвала (до самого низа).
+   Скорость и кривая как на главной (0,8 с). Скролл вверх или касание сразу отменяют доводку. */
+var PAGES={kak:1,programma:1,cena:1};if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var lastY=scrollY,dir=0,timer=0,anim=0,animDir=0,touching=false,near=false;
 function inOut(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
-function stop(){if(anim){cancelAnimationFrame(anim);anim=0}}
-function target(){var pg=document.body.dataset.page;if(!PAGES[pg])return null;
+function stop(){if(anim){cancelAnimationFrame(anim);anim=0;animDir=0}}
+function on(){return PAGES[document.body.dataset.page]&&!document.documentElement.classList.contains('hero-lock')}
+function maxY(){return document.documentElement.scrollHeight-innerHeight}
+function target(){if(!on())return null;var pg=document.body.dataset.page;
  var m=document.querySelector('main.page[data-page="'+pg+'"]')||document,nx=m.querySelector('.sc-foot .next')||m.querySelector('a.next[data-go]');
  if(!nx||!nx.offsetHeight)return null;var r=nx.getBoundingClientRect(),bar=document.querySelector('.sbar'),b=innerHeight-16;
  if(bar){var br=bar.getBoundingClientRect();if(br.height&&br.top<b)b=br.top}
- var max=document.documentElement.scrollHeight-innerHeight;return Math.min(max,Math.round(scrollY+r.bottom+24-b))}
-function glide(y,ms){var y0=scrollY,t0=performance.now();stop();
- (function f(now){var k=Math.min(1,(now-t0)/ms);window.scrollTo(0,Math.round(y0+(y-y0)*inOut(k)));lastY=scrollY;anim=k<1?requestAnimationFrame(f):0})(t0)}
-function settle(){timer=0;if(touching||anim||dir<=0)return;var y=target();if(y==null)return;var d=y-scrollY;
- if(d>8&&d<innerHeight*.6&&!done){done=true;glide(y,800)}}
+ return Math.min(maxY(),Math.round(scrollY+r.bottom+24-b))}
+function glide(y,ms){var y0=scrollY,t0=performance.now();stop();animDir=y>y0?1:-1;
+ (function f(now){var k=Math.min(1,(now-t0)/ms);window.scrollTo(0,Math.round(y0+(y-y0)*inOut(k)));lastY=scrollY;
+  if(k<1)anim=requestAnimationFrame(f);else{anim=0;animDir=0}})(t0)}
+function toEnd(){var m=maxY();if(m-scrollY>4)glide(m,800)}
+/* колесо/трекпад: «Далее» на месте и крутят вниз — увозим до подвала, хвост того же взмаха глушим */
+addEventListener('wheel',function(e){if(!on())return;var dy=e.deltaY;
+ if(anim){if(animDir>0&&dy>0){e.preventDefault();return}stop();return}
+ if(dy<=0)return;var t=target();if(t==null)return;
+ if(scrollY>=t-8&&maxY()-scrollY>4){e.preventDefault();toEnd()}},{passive:false});
+function settle(){timer=0;if(touching||anim||dir<=0)return;var t=target();if(t==null)return;var y=scrollY,d=t-y;
+ if(d>8&&d<innerHeight*.6&&!near){near=true;glide(t,800);return}   /* чуть не долистал до «Далее» */
+ if(y>t+8&&maxY()-y>4)toEnd()}                                      /* проскочил «Далее», остановился в подвале — довозим до низа */
 addEventListener('scroll',function(){if(anim)return;var y=scrollY;if(y!==lastY){dir=y>lastY?1:-1;lastY=y}
- var t=target();if(t!=null&&t-y>innerHeight*.8)done=false; /* ушёл вверх далеко — в следующий раз снова доведём */
+ var t=target();if(t!=null&&t-y>innerHeight*.8)near=false;
  clearTimeout(timer);timer=setTimeout(settle,160)},{passive:true});
-['wheel','keydown','mousedown'].forEach(function(e){addEventListener(e,stop,{passive:true})});
+['keydown','mousedown'].forEach(function(e){addEventListener(e,stop,{passive:true})});
 addEventListener('touchstart',function(){touching=true;stop()},{passive:true});
 addEventListener('touchend',function(){touching=false;clearTimeout(timer);timer=setTimeout(settle,260)},{passive:true});
-addEventListener('hashchange',function(){stop();done=false;dir=0});
-})();</script></body></html>
+addEventListener('hashchange',function(){stop();near=false;dir=0});
+})();</script>
+</body></html>
