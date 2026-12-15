@@ -8,6 +8,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      test_lead:
+        description: 'Отправить тестовую заявку (да/нет)'
+        default: 'нет'
 
 concurrency:
   group: deploy-hosting
@@ -76,4 +80,12 @@ jobs:
         if: steps.check.outputs.ok == '1'
         run: |
           curl -sS --max-time 20 --resolve 5vkvadrate.ru:80:31.31.196.9 "http://5vkvadrate.ru/api/lead.php?check=1" || true
+          echo
+
+      - name: Тестовая заявка
+        if: steps.check.outputs.ok == '1' && github.event.inputs.test_lead == 'да'
+        run: |
+          curl -sS --max-time 30 --resolve 5vkvadrate.ru:80:31.31.196.9 -X POST -H 'Content-Type: text/plain;charset=utf-8' \
+            --data '{"name":"Тест (проверка)","contact":"+7 (900) 000-00-00","how":"","app":"wa","format":"group","grade":"9","mark":"4","utm_source":"test","utm_campaign":"proverka","ref":"","page":"/"}' \
+            "http://5vkvadrate.ru/api/lead.php" || true
           echo
