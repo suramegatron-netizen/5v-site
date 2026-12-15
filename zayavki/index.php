@@ -81,7 +81,7 @@ function card($L, $hl, $HOW, $FMT) {
 ?><!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Заявки · 5 в квадрате</title>
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="stylesheet" href="/fonts/manrope.css">
+<link rel="icon" href="/favicon-tech.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon-tech.svg"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-tech-192.png"><link rel="stylesheet" href="/fonts/manrope.css">
 <style>
 :root{--ink:#0F1E45;--soft:#4A5472;--mute:#666E8A;--line:#E4E7EE;--y:#FFD028;--bg:#EEF0F4}
 *{box-sizing:border-box;margin:0}
