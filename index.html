@@ -3959,6 +3959,10 @@ build();window.Rolik.start=startShow;
 
 </script>
 <script>(function(){
+/* возврат «Назад» с документа: на внутренних страницах ставим прокрутку туда, где человек был */
+addEventListener('pagehide',function(){try{sessionStorage.setItem('5v-y',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}});
+try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],py=JSON.parse(sessionStorage.getItem('5v-y')||'null');
+ if(nv&&nv.type==='back_forward'&&py&&py.h&&py.h===location.hash&&py.y>0){var n=0,f=function(){scrollTo(0,py.y);if(++n<8&&Math.abs(scrollY-py.y)>4)setTimeout(f,250)};setTimeout(f,500)}}catch(e){}
 var c=document.getElementById('f-consent');if(c)c.addEventListener('change',function(){if(c.checked){var e=document.getElementById('e-consent');if(e)e.hidden=true;c.classList.remove('bad')}});
 })();</script><script>(function(){
 var K='5v_src';
@@ -4014,7 +4018,7 @@ if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.datase
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='124';
+window.APP_VER='125';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
