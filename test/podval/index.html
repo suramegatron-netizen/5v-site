@@ -38,6 +38,11 @@
 main.page .sc-foot{padding-bottom:40px}
 @media (min-width:960px){main.page .sc-foot{padding-bottom:48px}}
 @media (prefers-reduced-motion:reduce){.pv *{transition:none!important}}
+/* Мягкое притяжение к концу страницы (Как учимся / Программа / Цены): встроено в браузер, срабатывает,
+   только когда человек сам остановился рядом с концом; главную и «Запись» не трогает */
+html:has(body:is([data-page="kak"],[data-page="programma"],[data-page="cena"])){scroll-snap-type:y proximity}
+body:is([data-page="kak"],[data-page="programma"],[data-page="cena"]) .foot{scroll-snap-align:end}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none!important}}
 </style><style>[hidden]{display:none!important}</style></head><body><title>5 в квадрате</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css">
