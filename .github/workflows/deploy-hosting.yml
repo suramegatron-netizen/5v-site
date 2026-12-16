@@ -59,12 +59,14 @@ jobs:
         if: steps.check.outputs.ok == '1'
         env:
           LP: ${{ secrets.LEADS_PASSWORD }}
+          YP: ${{ secrets.YADISK_PASSWORD }}
           EP: https://script.google.com/macros/s/AKfycbxq_DQy-mQzj8h6E_uhskrn_JFNDoGBalTPQDgIDsGay1ynNb7J6RJ43vpjfESkBJ9Y/exec
         run: |
           mkdir -p _private_out
           php -r '$h = getenv("LP") !== "" ? password_hash(getenv("LP"), PASSWORD_DEFAULT) : "";
-            file_put_contents("_private_out/config.php", "<?php\nreturn " . var_export(["admin_hash" => $h, "sheet_endpoint" => getenv("EP"), "site" => "https://5vkvadrate.ru"], true) . ";\n");'
+            file_put_contents("_private_out/config.php", "<?php\nreturn " . var_export(["admin_hash" => $h, "sheet_endpoint" => getenv("EP"), "site" => "https://5vkvadrate.ru", "yadisk_user" => "info@5vkvadrate.ru", "yadisk_pass" => (string)getenv("YP")], true) . ";\n");'
           [ -n "$LP" ] && echo "Пароль страницы заявок: задан" || echo "Пароль страницы заявок: НЕ задан (секрет LEADS_PASSWORD)"
+          [ -n "$YP" ] && echo "Копии на Яндекс Диск: пароль приложения задан" || echo "Копии на Яндекс Диск: выключены (нет секрета YADISK_PASSWORD)"
 
       - name: Кладу настройки на хостинг
         if: steps.check.outputs.ok == '1'

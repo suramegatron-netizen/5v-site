@@ -10,6 +10,12 @@ if (($_GET['check'] ?? '') === '1') {
   $r = ['php' => PHP_VERSION, 'sqlite' => extension_loaded('pdo_sqlite'), 'curl' => function_exists('curl_init'),
     'config' => $c['admin_hash'] !== '', 'sheet' => $c['sheet_endpoint'] !== ''];
   try { v5_db(); $r['db'] = true; } catch (Throwable $e) { $r['db'] = false; }
+  // Резервная копия: сделать, если пора, и показать только время и счётчики.
+  try { v5_backup(); } catch (Throwable $e) {}
+  $b = v5_backup_status();
+  $r['backup'] = ['local_at' => $b['local_at'] ?? null, 'local_count' => $b['local_count'] ?? 0,
+    'disk_set' => !empty($c['yadisk_pass']), 'disk_ok' => $b['disk_ok'] ?? null, 'disk_at' => $b['disk_at'] ?? null,
+    'disk_code' => $b['disk_code'] ?? null];
   v5_json($r);
   exit;
 }
@@ -63,6 +69,7 @@ try {
   $ok = v5_notify($L);
   $db->prepare('UPDATE leads SET notified = ?, tries = 1 WHERE id = ?')->execute([$ok ? 1 : 0, $L['id']]);
   v5_flush(3);
+  v5_backup();
 } catch (Throwable $e) {
   if (!headers_sent()) v5_json(['ok' => false, 'error' => 'server'], 500);
 }

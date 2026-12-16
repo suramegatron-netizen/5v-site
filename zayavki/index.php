@@ -72,6 +72,7 @@ $rows = []; $one = null;
 if (!empty($_SESSION['ok'])) {
   $db = v5_db();
   v5_flush(3);
+  try { v5_backup(false, false); } catch (Throwable $e) {} // только копия на хостинге, без Диска, чтобы страница не ждала
   if ($id) { $q = $db->prepare('SELECT * FROM leads WHERE id = ?'); $q->execute([$id]); $one = $q->fetch() ?: null; }
   $rows = $db->query('SELECT * FROM leads ORDER BY id DESC LIMIT 100')->fetchAll();
 }

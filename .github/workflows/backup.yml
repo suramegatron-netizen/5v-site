@@ -1,0 +1,18 @@
+# Раз в сутки будим сайт, чтобы он сделал резервную копию базы заявок (сама копия делается на хостинге,
+# данные никуда, кроме хостинга и Яндекс Диска info@, не уходят). Здесь видно только время и счётчики.
+name: Резервная копия заявок
+
+on:
+  schedule:
+    - cron: '30 0 * * *'   # 03:30 по Москве
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверка и копия
+        run: |
+          r=$(curl -sS --max-time 90 "https://5vkvadrate.ru/api/lead.php?check=1" || true)
+          echo "$r"
+          echo "$r" | grep -q '"local_at":"' || { echo "Копия на хостинге не сделана"; exit 1; }

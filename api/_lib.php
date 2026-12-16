@@ -124,3 +124,91 @@ function v5_json($a, $code = 200) {
   header('Cache-Control: no-store');
   echo json_encode($a, JSON_UNESCAPED_UNICODE);
 }
+
+// Резервные копии базы заявок (политика, п. 9.1).
+// 1) Раз в сутки копия в ~/5v-private/backups/ (вне сайта), хранятся 14 последних.
+// 2) Если задан пароль приложения Яндекса (секрет YADISK_PASSWORD), та же копия уходит на Яндекс Диск
+//    ящика info@ в папку 5v-backups, имя по дню месяца (не больше 31 файла, старые перезаписываются).
+// Запускается попутно (проверка выкладки, новая заявка, страница заявок) и раз в сутки по расписанию GitHub.
+function v5_backup_dir() { return v5_private_dir() . '/backups'; }
+
+function v5_backup_status() {
+  $f = v5_backup_dir() . '/status.json';
+  $s = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
+  return is_array($s) ? $s : [];
+}
+
+function v5_backup($force = false, $disk = true) {
+  $dir = v5_backup_dir();
+  if (!is_dir($dir)) @mkdir($dir, 0700, true);
+  $lock = @fopen($dir . '/.lock', 'c');
+  if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) return false;
+  try {
+    $st = v5_backup_status();
+    $files = glob($dir . '/leads-*.sqlite*') ?: [];
+    sort($files);
+    $last = $files ? filemtime(end($files)) : 0;
+    if ($force || time() - $last >= 20 * 3600) {
+      $tmp = $dir . '/.tmp-' . getmypid() . '.sqlite';
+      @unlink($tmp);
+      try { v5_db()->exec('VACUUM INTO ' . v5_db()->quote($tmp)); }
+      catch (Throwable $e) { @copy(v5_private_dir() . '/leads.sqlite', $tmp); }
+      if (!is_file($tmp) || filesize($tmp) === 0) { @unlink($tmp); return false; }
+      $raw = file_get_contents($tmp);
+      @unlink($tmp);
+      $gz = function_exists('gzencode');
+      $data = $gz ? gzencode($raw, 9) : $raw;
+      $name = 'leads-' . date('Y-m-d_His') . ($gz ? '.sqlite.gz' : '.sqlite');
+      file_put_contents($dir . '/' . $name, $data);
+      @chmod($dir . '/' . $name, 0600);
+      $files = glob($dir . '/leads-*.sqlite*') ?: [];
+      sort($files);
+      while (count($files) > 14) @unlink(array_shift($files));
+      $st['local_at'] = date('Y-m-d H:i:s');
+      $st['local_count'] = count($files);
+      $st['disk_ok'] = null; // эту копию на Диск ещё не отправляли
+    }
+    // Диск: отправляем свежую копию; если не вышло, пробуем снова не чаще раза в час.
+    $cfg = v5_config();
+    if ($disk && !empty($cfg['yadisk_pass']) && empty($st['disk_ok'])
+        && (empty($st['disk_try']) || time() - strtotime($st['disk_try']) >= 3600 || $st['disk_ok'] === null)) {
+      $files = glob($dir . '/leads-*.sqlite*') ?: [];
+      sort($files);
+      if ($files) {
+        $f = end($files);
+        $ext = substr($f, -3) === '.gz' ? '.sqlite.gz' : '.sqlite';
+        $code = v5_disk_put('leads-' . date('d') . $ext, (string)file_get_contents($f));
+        $st['disk_try'] = date('Y-m-d H:i:s');
+        $st['disk_code'] = $code;
+        $st['disk_ok'] = $code >= 200 && $code < 300;
+        if ($st['disk_ok']) $st['disk_at'] = $st['disk_try'];
+      }
+    }
+    file_put_contents($dir . '/status.json', json_encode($st, JSON_UNESCAPED_UNICODE));
+    return true;
+  } finally {
+    flock($lock, LOCK_UN);
+    fclose($lock);
+  }
+}
+
+// Кладём файл на Яндекс Диск по WebDAV. Возвращает HTTP-код (0 — нет связи).
+function v5_disk_put($name, $data) {
+  $cfg = v5_config();
+  if (empty($cfg['yadisk_pass']) || !function_exists('curl_init')) return 0;
+  $user = $cfg['yadisk_user'] ?: 'info@5vkvadrate.ru';
+  $base = rtrim($cfg['yadisk_url'] ?? 'https://webdav.yandex.ru', '/') . '/5v-backups/';
+  $req = function ($method, $url, $body = null) use ($user, $cfg) {
+    $ch = curl_init($url);
+    $o = [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_USERPWD => $user . ':' . $cfg['yadisk_pass'],
+      CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 60, CURLOPT_CONNECTTIMEOUT => 10];
+    if ($body !== null) { $o[CURLOPT_POSTFIELDS] = $body; $o[CURLOPT_HTTPHEADER] = ['Content-Type: application/octet-stream']; }
+    curl_setopt_array($ch, $o);
+    curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $code;
+  };
+  $req('MKCOL', $base); // папка уже есть — Диск ответит 405, это нормально
+  return $req('PUT', $base . rawurlencode($name), $data);
+}
