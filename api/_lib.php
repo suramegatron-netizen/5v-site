@@ -128,7 +128,8 @@ function v5_json($a, $code = 200) {
 // Резервные копии базы заявок (политика, п. 9.1).
 // 1) Раз в сутки копия в ~/5v-private/backups/ (вне сайта), хранятся 14 последних.
 // 2) Если задан пароль приложения Яндекса (секрет YADISK_PASSWORD), та же копия уходит на Яндекс Диск
-//    ящика info@ в папку 5v-backups, имя по дню месяца (не больше 31 файла, старые перезаписываются).
+//    ящика info@ в папку 5v-backups: 28 файлов по кругу (leads-01 … leads-28), каждый перезаписывается ровно через 28 дней.
+//    Так удалённая заявка гарантированно исчезает из всех копий не позже чем через 28 дней (152-ФЗ: 30 дней).
 // Запускается попутно (проверка выкладки, новая заявка, страница заявок) и раз в сутки по расписанию GitHub.
 function v5_backup_dir() { return v5_private_dir() . '/backups'; }
 
@@ -177,7 +178,8 @@ function v5_backup($force = false, $disk = true) {
       if ($files) {
         $f = end($files);
         $ext = substr($f, -3) === '.gz' ? '.sqlite.gz' : '.sqlite';
-        $code = v5_disk_put('leads-' . date('d') . $ext, (string)file_get_contents($f));
+        $slot = intdiv(time() + 3 * 3600, 86400) % 28 + 1; // номер дня по кругу 1…28, по московскому времени
+        $code = v5_disk_put(sprintf('leads-%02d', $slot) . $ext, (string)file_get_contents($f));
         $st['disk_try'] = date('Y-m-d H:i:s');
         $st['disk_code'] = $code;
         $st['disk_ok'] = $code >= 200 && $code < 300;
