@@ -3973,11 +3973,13 @@ try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigatio
  if(nv&&nv.type==='back_forward'&&py&&py.h&&py.h===location.hash&&py.y>0){var n=0,f=function(){scrollTo(0,py.y);if(++n<8&&Math.abs(scrollY-py.y)>4)setTimeout(f,250)};setTimeout(f,500)}}catch(e){}
 var c=document.getElementById('f-consent');if(c)c.addEventListener('change',function(){if(c.checked){var e=document.getElementById('e-consent');if(e)e.hidden=true;c.classList.remove('bad')}});
 })();</script><script>(function(){
-/* v128: Яндекс Метрика только после «Принять» в плашке про cookie (политика, п. 7.2).
-   Работает только на 5vkvadrate.ru (не на тестовых /test/ и не на github.io). Выбор хранится в localStorage '5v_ck'. */
+/* v130: Яндекс Метрика включается сразу при входе (политика, п. 7.2, редакция 20.12.2026).
+   Внизу слева маленькое уведомление с кнопкой «ОК»; после «ОК» оно больше не показывается (localStorage '5v_ck', 1 год).
+   Кто раньше нажал «Отказаться» в старой плашке (v128), тому Метрика по-прежнему не включается.
+   Работает только на 5vkvadrate.ru (не на тестовых /test/ и не на github.io). */
 var ID=115151892,K='5v_ck',H=location.hostname;
 if(!/^(www\.)?5vkvadrate\.ru$/.test(H)||/^\/test\//.test(location.pathname))return;
-function get(){try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&(v.v==='yes'||v.v==='no')&&Date.now()-v.t<31536e6)return v.v}catch(e){}return ''}
+function get(){try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&v.v&&Date.now()-v.t<31536e6)return v.v}catch(e){}return ''}
 function put(v){try{localStorage.setItem(K,JSON.stringify({v:v,t:Date.now()}))}catch(e){}}
 var on=false;
 function load(){if(on)return;on=true;
@@ -3989,37 +3991,30 @@ function load(){if(on)return;on=true;
 function hide(){var f=document.getElementById('lead-form');if(!f)return;
  [].forEach.call(f.querySelectorAll('input[type=text],input:not([type]),input[type=tel],input[type=email],textarea'),function(i){i.classList.add('ym-disable-keys','ym-hide-content')})}
 hide();
-var css='.ck{position:fixed;z-index:70;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));box-sizing:border-box;'+
- 'padding:18px 18px 16px 20px;background:#fff;color:var(--ink,#0F1E45);border-radius:24px;box-shadow:0 2px 6px rgba(15,30,69,.06),0 18px 44px -10px rgba(15,30,69,.32);'+
- 'font:500 14px/1.45 var(--sans,system-ui,sans-serif);animation:ckIn .45s cubic-bezier(.22,1,.36,1) both}'+
- '.ck[hidden]{display:none}.ck p{margin:0 0 14px}.ck a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(15,30,69,.35)}.ck a:hover{text-decoration-color:currentColor}'+
- '.ck-b{display:flex;gap:8px}.ck button{flex:1;height:44px;border-radius:999px;font:800 15px/1 var(--sans,system-ui,sans-serif);letter-spacing:-.01em;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}'+
- '.ck-y{background:var(--ink,#0F1E45);color:#fff;border:0}.ck-y:hover{background:#1B2F63}'+
- '.ck-n{background:#fff;color:var(--ink,#0F1E45);border:1.5px solid #CCD2DE}.ck-n:hover{border-color:var(--ink-muted,#5B6680)}'+
- '.ck button:active{transform:scale(.97)}.ck button:focus-visible,.ck a:focus-visible{outline:2px solid var(--ink,#0F1E45);outline-offset:3px}'+
- '.pv-ck{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.pv-ck:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}'+
- '@keyframes ckIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}'+
- '@media (max-width:599px){.ck{left:12px;right:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:16px 16px 14px 18px;font-size:13.5px}}'+
+var c=get();
+if(c!=='no')load();
+window.v5goal=function(g){if(on&&window.ym)ym(ID,'reachGoal',g)};
+if(c)return;
+var css='.ck{position:fixed;z-index:70;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));box-sizing:border-box;'+
+ 'display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;background:rgba(255,255,255,.96);color:var(--ink-soft,#4A5472);border:1px solid rgba(15,30,69,.08);border-radius:16px;'+
+ 'box-shadow:0 1px 3px rgba(15,30,69,.06),0 10px 28px -12px rgba(15,30,69,.28);font:500 12px/1.4 var(--sans,system-ui,sans-serif);animation:ckIn .35s cubic-bezier(.22,1,.36,1) both}'+
+ '.ck[hidden]{display:none}.ck p{margin:0;flex:1}.ck a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(15,30,69,.35)}.ck a:hover{color:var(--ink,#0F1E45);text-decoration-color:currentColor}'+
+ '.ck button{flex:none;min-width:52px;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--ink,#0F1E45);color:#fff;font:800 13px/1 var(--sans,system-ui,sans-serif);cursor:pointer;transition:background .15s,transform .15s}'+
+ '.ck button:hover{background:#1B2F63}.ck button:active{transform:scale(.96)}.ck button:focus-visible,.ck a:focus-visible{outline:2px solid var(--ink,#0F1E45);outline-offset:2px}'+
+ '@keyframes ckIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'+
+ '@media (max-width:599px){.ck{left:12px;width:min(340px,calc(100vw - 24px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}}'+
  '@media (prefers-reduced-motion:reduce){.ck{animation:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var box;
-function show(){if(!box){box=document.createElement('div');box.className='ck';box.setAttribute('role','dialog');box.setAttribute('aria-label','Cookie');
-  box.innerHTML='<p>Мы используем cookie и Яндекс Метрику, чтобы понимать, что на сайте удобно, а что нет. Подробнее в <a href="politika/" target="_blank">политике</a>.</p>'+
-   '<div class="ck-b"><button class="ck-y" type="button">Принять</button><button class="ck-n" type="button">Отказаться</button></div>';
-  document.body.appendChild(box);
-  box.querySelector('.ck-y').addEventListener('click',function(){put('yes');box.hidden=true;load()});
-  box.querySelector('.ck-n').addEventListener('click',function(){var was=on;put('no');box.hidden=true;
-   if(was){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ym/.test(n)){['',';domain=.5vkvadrate.ru',';domain=5vkvadrate.ru'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})}});location.reload()}})}
- box.hidden=false;fit()}
-/* на ноутбуках плашка не наезжает на нижнюю кнопку «Пробный урок»: поднимаем её над кнопкой */
-function fit(){if(!box||box.hidden)return;box.style.bottom='';if(innerWidth<600)return;var b=document.querySelector('.bar');if(!b)return;
+var box=document.createElement('div');box.className='ck';box.setAttribute('role','region');box.setAttribute('aria-label','Уведомление о cookie');
+box.innerHTML='<p>Мы используем cookie и Яндекс Метрику. Оставаясь на сайте, вы с этим соглашаетесь. <a href="politika/#7-использование-cookie-и-сервиса-яндекс-метрика" target="_blank">Подробнее</a></p><button type="button">ОК</button>';
+document.body.appendChild(box);
+box.querySelector('button').addEventListener('click',function(){put('ok');box.hidden=true});
+/* уведомление не наезжает на нижнюю кнопку «Пробный урок»: поднимаем его над кнопкой */
+function fit(){if(box.hidden)return;box.style.bottom='';var b=document.querySelector('.bar');if(!b)return;
  var r=b.getBoundingClientRect(),k=box.getBoundingClientRect();if(!r.height||getComputedStyle(b).visibility==='hidden'||+getComputedStyle(b).opacity<.1)return;
  if(r.left<k.right+12&&r.top<k.bottom)box.style.bottom=(innerHeight-r.top+12)+'px'}
 addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});addEventListener('wheel',function(){setTimeout(fit,700)},{passive:true});[300,900,1800,3500].forEach(function(t){setTimeout(fit,t)});addEventListener('hashchange',function(){setTimeout(fit,400)});
-/* «Настройки cookie» в подвале: открыть плашку ещё раз и поменять выбор */
-[].forEach.call(document.querySelectorAll('.pv-docs'),function(n){var b=document.createElement('button');b.type='button';b.className='pv-ck';b.textContent='Настройки cookie';b.addEventListener('click',show);n.appendChild(b)});
-var c=get();if(c==='yes')load();else if(c!=='no')show();
-window.v5goal=function(g){if(on&&window.ym)ym(ID,'reachGoal',g)};
+fit();
 })();</script>
 <script>(function(){
 var K='5v_src';
@@ -4075,7 +4070,7 @@ if(fd)new MutationObserver(function(){if(!fd.hidden&&!fd.dataset.sent){fd.datase
 <script>
 /* автообновление (как в Dash): пока вкладка открыта, раз в 30 с проверяем, нет ли на сайте версии новее;
    если есть — перезагружаемся на том же месте страницы. Не трогаем, пока открыт ролик или меню. Только на github.io. */
-window.APP_VER='128';
+window.APP_VER='130';
 (function(){if(!/github\.io$/.test(location.hostname))return;var K='5v-pos',busy=false,pending=false;
   try{var p=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);
     if(p&&p.h===location.hash&&p.y>0){var n=0,f=function(){window.scrollTo(0,p.y);if(++n<8&&Math.abs((window.scrollY||0)-p.y)>4)setTimeout(f,250)};setTimeout(f,700)}}catch(e){}
