@@ -99,7 +99,7 @@ jobs:
       - name: Тестовая заявка
         if: steps.check.outputs.ok == '1' && github.event.inputs.test_lead == 'да'
         run: |
-          curl -sS --max-time 30 -X POST -H 'Content-Type: text/plain;charset=utf-8' \
+          curl -sS --max-time 30 -X POST -H 'Content-Type: text/plain;charset=utf-8' -H 'Origin: https://5vkvadrate.ru' \
             --data '{"name":"Тест (проверка)","contact":"+7 (900) 000-00-00","how":"","app":"wa","format":"group","grade":"9","mark":"4","utm_source":"test","utm_campaign":"proverka","ref":"","page":"/"}' \
             "https://5vkvadrate.ru/api/lead.php" || true
           echo

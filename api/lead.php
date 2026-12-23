@@ -41,6 +41,9 @@ try {
   $name = v5_clip($d['name'] ?? '', 80);
   $contact = v5_clip($d['contact'] ?? '', 40);
   if ($name === '' || $contact === '') { v5_json(['ok' => false, 'error' => 'empty'], 400); exit; }
+  // Не через форму (скрипт шлёт прямо на сервер, например «бомбер» с чужим номером): молча не принимаем.
+  $why = v5_lead_check($d, $_SERVER['HTTP_ORIGIN'] ?? '');
+  if ($why !== '') { v5_spam_log($why); v5_json(['ok' => true]); exit; }
   if (v5_hit('lead', 3600) >= 10) { v5_json(['ok' => false, 'error' => 'often'], 429); exit; }
 
   $how = ($d['how'] ?? '') === 'call' ? 'call' : '';

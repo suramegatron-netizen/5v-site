@@ -118,6 +118,27 @@ function v5_flush($limit = 5) {
   foreach ($q->fetchAll() as $D) v5_sync_delete($D['id']);
 }
 
+// Заявка настоящая, только если пришла со страницы нашего сайта и заполнена так, как это делает форма.
+// Возвращает '' если всё в порядке, иначе короткую причину (без личных данных).
+function v5_lead_check($d, $origin) {
+  if (!preg_match('~^https://(www\.)?5vkvadrate\.ru$~', (string)$origin)) return 'origin';
+  $how = $d['how'] ?? ''; $app = $d['app'] ?? '';
+  if ($how !== 'call' && !in_array($app, ['tg', 'wa', 'max'], true)) return 'how';
+  $c = trim((string)($d['contact'] ?? ''));
+  if (!preg_match('/^@[A-Za-z0-9_]{5,32}$/', $c) && strlen(preg_replace('/\D/', '', $c)) !== 11) return 'contact';
+  return '';
+}
+
+// Отклонённые заявки: только время и причина, без имени и телефона; храним 90 дней.
+function v5_spam_log($why) {
+  try {
+    $db = v5_db();
+    $db->exec('CREATE TABLE IF NOT EXISTS spam (t INTEGER NOT NULL, why TEXT NOT NULL)');
+    $db->prepare('INSERT INTO spam (t, why) VALUES (?, ?)')->execute([time(), $why]);
+    $db->prepare('DELETE FROM spam WHERE t < ?')->execute([time() - 90 * 86400]);
+  } catch (Throwable $e) {}
+}
+
 function v5_json($a, $code = 200) {
   http_response_code($code);
   header('Content-Type: application/json; charset=utf-8');
