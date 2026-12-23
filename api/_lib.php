@@ -33,6 +33,8 @@ function v5_db() {
     ref TEXT, page TEXT, notified INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0)');
   $db->exec('CREATE TABLE IF NOT EXISTS deleted (id INTEGER PRIMARY KEY, at TEXT NOT NULL, synced INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0)');
   $db->exec('CREATE TABLE IF NOT EXISTS hits (k TEXT NOT NULL, t INTEGER NOT NULL)');
+  // Что было после заявки (кнопки в карточке): шаг 0–4, причина отказа, тариф и сумма в месяц. Без имён и телефонов.
+  $db->exec('CREATE TABLE IF NOT EXISTS fun (id INTEGER PRIMARY KEY, fs INTEGER NOT NULL DEFAULT 0, fx INTEGER NOT NULL DEFAULT 0, fp TEXT NOT NULL DEFAULT \'\', fr INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)');
   $db->exec('CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)');
   return $db;
 }
@@ -73,6 +75,7 @@ function v5_post_sheet(array $d) {
 function v5_delete($id) {
   $db = v5_db();
   $db->prepare('DELETE FROM leads WHERE id = ?')->execute([(int)$id]);
+  $db->prepare('DELETE FROM fun WHERE id = ?')->execute([(int)$id]);
   $db->prepare('INSERT OR IGNORE INTO deleted(id, at) VALUES(?, ?)')->execute([(int)$id, date('Y-m-d H:i:s')]);
   return v5_sync_delete($id);
 }
@@ -116,6 +119,28 @@ function v5_flush($limit = 5) {
   // и удаления, которые не дошли до таблицы/Telegram
   $q = $db->query('SELECT id FROM deleted WHERE synced = 0 AND tries < 40 ORDER BY id LIMIT 3');
   foreach ($q->fetchAll() as $D) v5_sync_delete($D['id']);
+}
+
+// Шаги после заявки. До разговора отказ бывает только «не отвечает» или «другое»: остальные причины узнают в разговоре.
+const V5_FUN_REASON = [1 => 'не отвечает', 2 => 'дорого', 3 => 'не подошло время', 4 => 'не тот класс', 5 => 'передумали', 6 => 'другое'];
+const V5_FUN_STEP = [1 => 'Связались', 2 => 'Пробный назначен', 3 => 'Пробный прошёл', 4 => 'Оплатил'];
+function v5_fun_price($fp) {
+  if ($fp === 'g') return 10800;
+  if (preg_match('/^i([2-7])$/', (string)$fp, $m)) { $n = (int)$m[1]; return [2 => 2000, 3 => 1800, 4 => 1700, 5 => 1650, 6 => 1600, 7 => 1550][$n] * $n * 4; }
+  return 0;
+}
+// Записать шаг по заявке. Возвращает новое состояние или null, если так нельзя (нет заявки, неверные данные).
+function v5_fun_set($id, $fs, $fx, $fp) {
+  $id = (int)$id; $fs = (int)$fs; $fx = (int)$fx; $fp = (string)$fp;
+  if ($fs < 0 || $fs > 4 || ($fx !== 0 && !isset(V5_FUN_REASON[$fx]))) return null;
+  if ($fx !== 0 && $fs === 0 && $fx !== 1 && $fx !== 6) return null;
+  if ($fs === 4) { if ($fx !== 0 || !v5_fun_price($fp)) return null; } else $fp = '';
+  $fr = v5_fun_price($fp);
+  $db = v5_db();
+  $q = $db->prepare('SELECT 1 FROM leads WHERE id = ?'); $q->execute([$id]); $ok = (bool)$q->fetchColumn(); $q->closeCursor();
+  if (!$ok) return null;
+  $db->prepare('INSERT OR REPLACE INTO fun (id, fs, fx, fp, fr, at) VALUES (?, ?, ?, ?, ?, ?)')->execute([$id, $fs, $fx, $fp, $fr, date('Y-m-d H:i:s')]);
+  return ['fs' => $fs, 'fx' => $fx, 'fp' => $fp, 'fr' => $fr];
 }
 
 // Заявка настоящая, только если пришла со страницы нашего сайта и заполнена так, как это делает форма.
