@@ -35,6 +35,12 @@ function v5_db() {
   $db->exec('CREATE TABLE IF NOT EXISTS hits (k TEXT NOT NULL, t INTEGER NOT NULL)');
   // Что было после заявки (кнопки в карточке): шаг 0–4, причина отказа, тариф и сумма в месяц. Без имён и телефонов.
   $db->exec('CREATE TABLE IF NOT EXISTS fun (id INTEGER PRIMARY KEY, fs INTEGER NOT NULL DEFAULT 0, fx INTEGER NOT NULL DEFAULT 0, fp TEXT NOT NULL DEFAULT \'\', fr INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)');
+  // Журнал нажатий: каждое нажатие — новая строчка (номер заявки, шаг, причина, тариф, сумма, когда). Ничего не стирается, кроме удаления самой заявки.
+  $db->exec('CREATE TABLE IF NOT EXISTS fun_log (n INTEGER PRIMARY KEY AUTOINCREMENT, id INTEGER NOT NULL, fs INTEGER NOT NULL, fx INTEGER NOT NULL, fp TEXT NOT NULL, fr INTEGER NOT NULL, at TEXT NOT NULL)');
+  $db->exec('CREATE INDEX IF NOT EXISTS fun_log_id ON fun_log(id, n)');
+  // Один раз: отметки, сделанные до появления журнала, переносим в него с их датой.
+  if (!(int)$db->query('SELECT COUNT(*) FROM fun_log')->fetchColumn())
+    $db->exec('INSERT INTO fun_log (id, fs, fx, fp, fr, at) SELECT id, fs, fx, fp, fr, at FROM fun ORDER BY at, id');
   $db->exec('CREATE INDEX IF NOT EXISTS hits_k ON hits(k, t)');
   return $db;
 }
@@ -76,6 +82,7 @@ function v5_delete($id) {
   $db = v5_db();
   $db->prepare('DELETE FROM leads WHERE id = ?')->execute([(int)$id]);
   $db->prepare('DELETE FROM fun WHERE id = ?')->execute([(int)$id]);
+  $db->prepare('DELETE FROM fun_log WHERE id = ?')->execute([(int)$id]);
   $db->prepare('INSERT OR IGNORE INTO deleted(id, at) VALUES(?, ?)')->execute([(int)$id, date('Y-m-d H:i:s')]);
   return v5_sync_delete($id);
 }
@@ -139,7 +146,11 @@ function v5_fun_set($id, $fs, $fx, $fp) {
   $db = v5_db();
   $q = $db->prepare('SELECT 1 FROM leads WHERE id = ?'); $q->execute([$id]); $ok = (bool)$q->fetchColumn(); $q->closeCursor();
   if (!$ok) return null;
-  $db->prepare('INSERT OR REPLACE INTO fun (id, fs, fx, fp, fr, at) VALUES (?, ?, ?, ?, ?, ?)')->execute([$id, $fs, $fx, $fp, $fr, date('Y-m-d H:i:s')]);
+  $at = date('Y-m-d H:i:s');
+  $db->beginTransaction();
+  $db->prepare('INSERT OR REPLACE INTO fun (id, fs, fx, fp, fr, at) VALUES (?, ?, ?, ?, ?, ?)')->execute([$id, $fs, $fx, $fp, $fr, $at]);
+  $db->prepare('INSERT INTO fun_log (id, fs, fx, fp, fr, at) VALUES (?, ?, ?, ?, ?, ?)')->execute([$id, $fs, $fx, $fp, $fr, $at]);
+  $db->commit();
   return ['fs' => $fs, 'fx' => $fx, 'fp' => $fp, 'fr' => $fr];
 }
 
